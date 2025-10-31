@@ -1,13 +1,12 @@
 package ebanking.model.users;
 
-public class Business extends  User {
+public class Business extends User {
     private String businessName;
 
-    public Business(String username, String password, String businessName, String taxId) {
+    public Business(String username, String password, String businessName) {
         super(username, password);
         this.businessName = businessName;
     }
-
 
     public String getBusinessName() {
         return businessName;
@@ -16,4 +15,13 @@ public class Business extends  User {
         this.businessName = businessName;
     }
 
+    @Override
+    public String toString() {
+        return "Business{" +
+                "userId='" + userId + '\'' +
+                "businessName='" + businessName + '\'' +
+                ", username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                '}';
+    }
 }

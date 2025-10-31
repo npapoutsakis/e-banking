@@ -1,10 +1,10 @@
 package ebanking.model.transactions;
 
 import ebanking.model.accounts.Account;
+import ebanking.model.statement.Statement;
 
 public class Deposit extends Transaction {
     private Account target;
-
     public Deposit(Account target, double amount, String description) {
         super(amount, description);
         this.target = target;
@@ -21,9 +21,13 @@ public class Deposit extends Transaction {
     public boolean execute() {
         boolean result = this.target.addBalance(this.amount);
         if (result) {
-            System.out.println("Creating Statement for Deposit transaction...");
-            // we have to create a statement
-            // this.target.addStatement(new Statement(this.date, this.amount, "Deposit: " + this.description));
+            Statement statement = new Statement(
+                    this.getDate(),
+                    this.getDescription(),
+                    this.getAmount(),
+                    this.target.getBalance()
+            );
+            this.target.addStatement(statement);
             return true;
         }
         return false;

@@ -1,8 +1,6 @@
 package ebanking.model.statement;
 
 public class Statement {
-
-    // immutable fields
     private final String date;
     private final String description;
     private final double amount;

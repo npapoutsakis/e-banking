@@ -1,6 +1,7 @@
 package ebanking.model.transactions;
 
 import ebanking.model.accounts.Account;
+import ebanking.model.statement.Statement;
 
 public class Withdrawal extends Transaction {
     private Account source;
@@ -21,9 +22,13 @@ public class Withdrawal extends Transaction {
     public boolean execute() {
         boolean result = this.source.removeBalance(this.amount);
         if (result) {
-            System.out.println("Creating Statement for Withdrawal transaction...");
-            // we have to create a statement
-            // this.source.addStatement(new Statement(this.date, -this.amount, "Withdrawal: " + this.description));
+            Statement statement = new Statement(
+                    this.getDate(),
+                    this.getDescription(),
+                    -this.getAmount(),
+                    this.source.getBalance()
+            );
+            this.source.addStatement(statement);
             return true;
         }
         return false;

@@ -1,6 +1,7 @@
 package ebanking.model.transactions;
 
 import ebanking.model.accounts.Account;
+import ebanking.model.statement.Statement;
 
 public class SimpleTransfer extends Transaction {
     private Account source;
@@ -29,9 +30,20 @@ public class SimpleTransfer extends Transaction {
     public boolean execute() {
         boolean result = this.source.removeBalance(this.amount);
         if (result) {
+            this.source.addStatement(new Statement(
+                    this.getDate(),
+                    this.getDescription(),
+                    -this.getAmount(),
+                    this.source.getBalance()
+            ));
+
             this.destination.addBalance(this.amount);
-            System.out.println("Creating Statement for Simple Transfer transaction...");
-            // we have to create a statement for both accounts!!!!!
+            this.destination.addStatement(new Statement(
+                    this.getDate(),
+                    this.getDescription(),
+                    this.getAmount(),
+                    this.destination.getBalance()
+            ));
             return true;
         }
         return false;

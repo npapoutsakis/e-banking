@@ -1,6 +1,7 @@
 package ebanking.model.transactions;
 
 import ebanking.model.accounts.Account;
+import ebanking.model.statement.Statement;
 
 // Concrete Command & Abstraction of Bridge Pattern
 public class InterBankTransfer extends Transaction {
@@ -47,13 +48,16 @@ public class InterBankTransfer extends Transaction {
         // if the gateway succeeds return true
         boolean result = this.source.removeBalance(this.amount);
         if (result) {
-            boolean gatewayResult = this.gateway.transfer(this.externalIban, this.amount, this.description);
-            if (gatewayResult) {
-                System.out.println("Creating Statement for InterBank Transfer transaction...");
-                return true;
-            }
+            this.source.addStatement(new Statement(
+                    this.getDate(),
+                    this.getDescription(),
+                    -this.getAmount(),
+                    this.source.getBalance()
+            ));
+
+            // send transfer
+            return this.gateway.transfer(this.externalIban, this.amount, this.description);
         }
         return false;
     }
-
 }

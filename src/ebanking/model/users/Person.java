@@ -10,7 +10,6 @@ public class Person extends  User {
         this.lastName = lastName;
     }
 
-
     public String getFirstName() {
         return firstName;
     }
@@ -23,5 +22,16 @@ public class Person extends  User {
     }
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    @Override
+    public String toString() {
+        return "Person{" +
+                "userId='" + userId + '\'' +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                '}';
     }
 }
