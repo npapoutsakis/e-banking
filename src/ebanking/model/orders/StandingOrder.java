@@ -1,118 +1,149 @@
 package ebanking.model.orders;
 
-import ebanking.model.accounts.Account;
-import ebanking.model.accounts.PersonalAccount;
-import ebanking.model.transactions.Deposit;
-import ebanking.model.transactions.Transaction;
-import ebanking.model.users.Person;
-import ebanking.model.users.User;
+import ebanking.model.transactions.Transaction; // 1. Import το "Command"
+import java.time.LocalDate;
 
-import java.util.Date;
-
+/**
+ * Υλοποιεί την Πάγια Εντολή, σύμφωνα με την εκφώνηση.
+ *
+ * Αυτή η κλάση είναι ένας "Invoker" στο πλαίσιο του Command Pattern.
+ * "Κρατάει" (encapsulates) ένα αντικείμενο Transaction
+ * και το εκτελεί σε τακτά χρονικά διαστήματα, όπως απαιτεί η
+ * προσομοίωση του συστήματος.
+ */
 public class StandingOrder {
 
+    // --- 1. ATTRIBUTES (Χαρακτηριστικά) ---
+
+    /**
+     * Μοναδικό ID για την πάγια εντολή (για χρήση από το DAO).
+     */
     private final String orderId;
-    private final Transaction transaction;
+
+    /**
+     * Η συχνότητα επανάληψης σε ημέρες (π.χ. 30 για μηνιαία).
+     */
     private final int frequencyInDays;
-    private Date nextExecutionDate;
+
+    /**
+     * Η ημερομηνία που ο χρήστης όρισε ως πρώτη εκτέλεση.
+     */
+    private final LocalDate startDate;
+
+    /**
+     * Η *επόμενη* προγραμματισμένη ημερομηνία εκτέλεσης.
+     * Αυτό το πεδίο αλλάζει κάθε φορά που η εντολή εκτελείται.
+     */
+    private LocalDate nextExecutionDate;
+
+    /**
+     * Σημαία (flag) που δείχνει αν η εντολή είναι ενεργή.
+     * Γίνεται false αν ο χρήστης την ακυρώσει ή αν αποτύχει (π.χ. λόγω υπολοίπου).
+     */
     private boolean isActive;
 
-    public StandingOrder(String orderId, Date startDate, Transaction transaction, int frequencyInDays, Date nextExecutionDate) {
+    /**
+     * Η "καρδιά" του Command Pattern:
+     * Η αποθηκευμένη συναλλαγή (το "Command") που θα εκτελεστεί.
+     * Η StandingOrder δεν ξέρει τι είναι (Payment, SimpleTransfer, κλπ),
+     * ξέρει μόνο ότι έχει μια μέθοδο .execute().
+     */
+    private final Transaction transactionToExecute;
+
+    // --- 2. CONSTRUCTOR (Δημιουργία) ---
+
+    /**
+     * Constructor για τη δημιουργία μιας νέας πάγιας εντολής.
+     *
+     * @param orderId Ένα μοναδικό ID (π.χ. "so-001")
+     * @param transactionToExecute Το έτοιμο αντικείμενο Transaction (Command) προς εκτέλεση
+     * @param startDate Η ημερομηνία πρώτης εκτέλεσης
+     * @param frequencyInDays Η συχνότητα επανάληψης σε ημέρες (π.χ. 30)
+     */
+    public StandingOrder(String orderId, Transaction transactionToExecute, LocalDate startDate, int frequencyInDays) {
         this.orderId = orderId;
-        this.transaction = transaction;
+        this.transactionToExecute = transactionToExecute;
+        this.startDate = startDate;
         this.frequencyInDays = frequencyInDays;
-        this.nextExecutionDate = nextExecutionDate;
-        this.isActive = true;
+
+        // Αρχικοποίηση των μεταβλητών κατάστασης
+        this.nextExecutionDate = startDate; // Η πρώτη εκτέλεση είναι στην ημερομηνία έναρξης
+        this.isActive = true;           // Ξεκινάει ως ενεργή
     }
+
+    // --- 3. LOGIC (Η Κύρια Λογική) ---
+
+    /**
+     * Αυτή είναι η βασική μέθοδος-λογική της κλάσης.
+     * Καλείται από την υπηρεσία προσομοίωσης (SimulationService)
+     * *κάθε μέρα* που περνάει.
+     *
+     * @param currentDate Η τρέχουσα ημερομηνία της προσομοίωσης
+     */
+    public void checkAndExecute(LocalDate currentDate) {
+
+        // Έλεγχος 1: Αν η εντολή είναι ανενεργή, μην κάνεις τίποτα.
+        if (!this.isActive) {
+            return;
+        }
+
+        // Έλεγχος 2: Έχει έρθει η ώρα;
+        // (Είναι η σημερινή ημερομηνία ίση ή μεταγενέστερη της προγραμματισμένης;)
+        if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
+
+            // Έλεγχος 3: Εκτέλεση του "Command"
+            boolean success = this.transactionToExecute.execute();
+
+            // Έλεγχος 4: Ενημέρωση κατάστασης
+            if (success) {
+                // Αν πέτυχε (π.χ. υπήρχε υπόλοιπο),
+                // προγραμμάτισε την επόμενη εκτέλεση.
+                updateNextExecutionDate();
+            } else {
+                // Αν απέτυχε (π.χ. ανεπαρκές υπόλοιπο),
+                // απενεργοποίησέ την για να μην προσπαθεί ξανά κάθε μέρα.
+                this.cancelOrder();
+            }
+        }
+    }
+
+    /**
+     * Βοηθητική μέθοδος που υπολογίζει την επόμενη ημερομηνία εκτέλεσης.
+     */
+    private void updateNextExecutionDate() {
+        this.nextExecutionDate = this.nextExecutionDate.plusDays(this.frequencyInDays);
+    }
+
+    /**
+     * Ακυρώνει (απενεργοποιεί) την πάγια εντολή.
+     */
+    public void cancelOrder() {
+        this.isActive = false;
+    }
+
+    // --- 4. GETTERS (Για τα DAOs και το View) ---
 
     public String getOrderId() {
         return orderId;
     }
-    public Transaction getTransaction() {
-        return transaction;
+
+    public Transaction getTransactionToExecute() {
+        return transactionToExecute;
     }
+
     public int getFrequencyInDays() {
         return frequencyInDays;
     }
-    public Date getNextExecutionDate() {
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public LocalDate getNextExecutionDate() {
         return nextExecutionDate;
     }
+
     public boolean isActive() {
         return isActive;
     }
-    public void setActive(boolean active) {
-        this.isActive = active;
-    }
-
-    public void checkAndExecute(Date currentDate) {
-        // Pseudo-code for checking and executing the standing order
-        /*
-            // TRY - CATCH
-            1. Check if isActive istrue
-            2. If currentDate matches nextExecutionDate:
-                a. Execute the transaction
-                b. Update nextExecutionDate by adding frequencyInDays
-            3. Else, check,
-                if the transaction has completed successfully
-                    log success
-                else
-                    log failure
-            4. Handle any exceptions or errors during execution
-
-        */
-
-        if (!isActive) {
-            return;
-        }
-
-        // if dates match
-        if (currentDate.compareTo(nextExecutionDate) == 0) {
-            // Execute the transaction
-            boolean success = this.transaction.execute();
-            if (success) {
-                System.out.println("Standing order " + orderId + " executed successfully on " + currentDate);
-                updateNextExecutionDate();
-            }
-            else {
-                System.err.println("Standing order " + orderId + " failed to execute on " + currentDate);
-            }
-        }
-        return;
-    }
-
-    private void updateNextExecutionDate() {
-        this.nextExecutionDate = new Date(this.nextExecutionDate.getTime() + (long) frequencyInDays * 24 * 60 * 60 * 1000);
-    }
-
-
-    public String toString() {
-        return "StandingOrder{" +
-                "orderId='" + orderId + '\'' +
-                ", transaction=" + transaction +
-                ", frequencyInDays=" + frequencyInDays +
-                ", nextExecutionDate=" + nextExecutionDate +
-                ", isActive=" + isActive +
-                '}';
-    }
-
-    public static void main(String[] args) {
-        // Example usage (pseudo-code, as Transaction is abstract)
-        Person testUser = new Person("teestuser", "password", "Test", "User");
-        Account targetAccount = new PersonalAccount("123456", testUser, 1000.0);
-        Transaction transaction = new Deposit(targetAccount, 100.0, "Monthly Deposit");
-        StandingOrder standingOrder = new StandingOrder("SO123", new Date(), transaction, 1, new Date());
-        standingOrder.checkAndExecute(new Date());
-
-        // next execution date
-        System.out.println("Next execution date: " + standingOrder.getNextExecutionDate());
-        // simulate execution - add 1 day (24 hours in milliseconds)
-        Date dateOneDayLater = new Date(System.currentTimeMillis() + 24 * 60 * 60 * 1000);
-        standingOrder.checkAndExecute(dateOneDayLater);
-
-        // verify
-        System.out.println("Account balance after standing order execution: " + targetAccount.getBalance());
-
-
-    }
-
 }

@@ -11,13 +11,13 @@ public class Bill {
 
     private boolean isPaid;
 
-    public Bill(String billId, double amount, String dueDate, Business issuer, String payerIban) {
-        this.billId = billId;
-        this.amount = amount;
-        this.dueDate = dueDate;
+    public Bill(BillBuilder builder) {
+        this.billId = builder.billId;
+        this.amount = builder.amount;
+        this.dueDate = builder.dueDate;
+        this.issuer = builder.issuer;
+        this.payerIban = builder.payerIban;
         this.isPaid = false;
-        this.issuer = issuer;
-        this.payerIban = payerIban;
     }
 
     // Getters and Setters

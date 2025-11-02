@@ -2,7 +2,6 @@ package ebanking.model.accounts;
 
 import ebanking.model.statement.Statement;
 import ebanking.model.users.User;
-
 import java.util.ArrayList;
 import java.util.List;
 

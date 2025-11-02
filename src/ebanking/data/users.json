@@ -1,9 +1,13 @@
 [
   {
-    "firstName": "John",
-    "lastName": "Doe",
-    "userId": "4977",
-    "username": "jdoe",
-    "password": "password123"
+    "firstName": "Nikos",
+    "lastName": "Papoutsakis",
+    "username": "papou",
+    "password": "pass123"
+  },
+  {
+    "businessName": "TUC Market",
+    "username": "tuc_market",
+    "password": "pass456"
   }
 ]

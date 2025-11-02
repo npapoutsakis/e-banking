@@ -1,0 +1,73 @@
+[
+  {
+    "accountNumber": "GR12345",
+    "owner": {
+      "firstName": "Nikos",
+      "lastName": "Papoutsakis",
+      "username": "papou",
+      "password": "pass123"
+    },
+    "balance": 400.0,
+    "statements": [
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": -150.0,
+        "balanceAfter": 850.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": -150.0,
+        "balanceAfter": 700.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": -150.0,
+        "balanceAfter": 550.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": -150.0,
+        "balanceAfter": 400.0
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR98765",
+    "owner": {
+      "businessName": "TUC Market",
+      "username": "tuc_market",
+      "password": "pass456"
+    },
+    "balance": 5600.0,
+    "statements": [
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": 150.0,
+        "balanceAfter": 5150.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": 150.0,
+        "balanceAfter": 5300.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": 150.0,
+        "balanceAfter": 5450.0
+      },
+      {
+        "date": "2025-11-02",
+        "description": "Daily Payment",
+        "amount": 150.0,
+        "balanceAfter": 5600.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+package ebanking.model.dao;
+
+import com.google.gson.*;
+import ebanking.model.bill.Bill;
+import ebanking.model.bill.BillBuilder;
+import ebanking.model.users.Business;
+import ebanking.model.users.Person;
+import ebanking.model.users.User;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BillDAO implements DAO<Bill, String> {
+
+    private final String FILE_PATH = "src/ebanking/data/bills.json";
+    private static BillDAO instance;
+    private final Gson gson;
+    private List<Bill> bills;
+
+    private BillDAO() {
+        this.bills = new ArrayList<>();
+
+        JsonDeserializer<User> userDeserializer = (json, typeOfT, context) -> {
+            JsonObject jsonObject = json.getAsJsonObject();
+
+            if (jsonObject.has("firstName"))
+                return context.deserialize(jsonObject, Person.class);
+            else if (jsonObject.has("businessName"))
+                return context.deserialize(jsonObject, Business.class);
+
+            return null;
+        };
+
+        JsonDeserializer<Bill> billDeserializer = (json, typeOfT, context) -> {
+            JsonObject obj = json.getAsJsonObject();
+
+            String billId = obj.get("billId").getAsString();
+            double amount = obj.get("amount").getAsDouble();
+            String dueDate = obj.get("dueDate").getAsString();
+            Business issuer = context.deserialize(obj.get("issuer"), Business.class);
+            String payerIban = obj.get("payerIban").getAsString();
+
+            Bill bill = new BillBuilder(billId)
+                    .withAmount(amount)
+                    .withDueDate(dueDate)
+                    .fromBusiness(issuer)
+                    .toPerson(payerIban)
+                    .build();
+
+            bill.setIsPaid(obj.get("isPaid").getAsBoolean());
+            return bill;
+        };
+
+        // 3. Ρύθμιση του Gson
+        this.gson = new GsonBuilder()
+                .registerTypeAdapter(User.class, userDeserializer)
+                .registerTypeAdapter(Bill.class, billDeserializer)
+                .setPrettyPrinting()
+                .create();
+
+        this.load();
+    }
+
+    public static BillDAO getInstance() {
+        if (instance == null) {
+            instance = new BillDAO();
+        }
+        return instance;
+    }
+
+    @Override
+    public void load() {
+        try {
+            FileReader reader = new FileReader(FILE_PATH);
+            Bill[] loadedBills = gson.fromJson(reader, Bill[].class);
+
+            if (loadedBills != null) {
+                this.bills = new ArrayList<>(List.of(loadedBills));
+            } else {
+                this.bills = new ArrayList<>();
+            }
+            reader.close();
+        } catch (Exception e) {
+            this.bills = new ArrayList<>();
+            System.err.println("Could not load Bills from " + FILE_PATH + ". Creating new file." + e.getMessage());
+        }
+    }
+
+    @Override
+    public void save() {
+        try {
+            FileWriter writer = new FileWriter(FILE_PATH);
+            gson.toJson(this.bills, writer);
+            writer.flush();
+            writer.close();
+        }
+        catch (Exception e) {
+            System.err.println("Could not save Bills to " + FILE_PATH + ": " + e.getMessage());
+        }
+    }
+
+    @Override
+    public void insert(Bill entity) {
+        this.bills.add(entity);
+    }
+
+    @Override
+    public void remove(Bill entity) {
+        this.bills.remove(entity);
+    }
+
+    @Override
+    public Bill getEntity(String billId) {
+        for (Bill bill : this.bills) {
+            if (bill.getBillId().equals(billId)) {
+                return bill;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Bill> getEntities() {
+        return this.bills;
+    }
+
+
+    public List<Bill> getUnpaidBillsByPayerIban(String payerIban) {
+        List<Bill> unpaid = new ArrayList<>();
+        for (Bill bill : this.bills) {
+            if (bill.getPayer().equals(payerIban) && !bill.getIsPaid()) {
+                unpaid.add(bill);
+            }
+        }
+        return unpaid;
+    }
+}
