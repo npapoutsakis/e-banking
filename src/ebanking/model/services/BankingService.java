@@ -30,9 +30,9 @@ import java.util.List;
  * Φορτώνει τα πάντα 1 φορά στην αρχή (μέσω των Singleton DAO).
  * Αποθηκεύει τα πάντα 1 φορά στο τέλος, όταν κληθεί η .shutdown().
  */
-public class BankService {
+public class BankingService {
 
-    private static BankService instance;
+    private static BankingService instance;
 
     // Οι "κρυμμένες" υπηρεσίες
     private final UserDAO userDAO;
@@ -44,7 +44,7 @@ public class BankService {
     private final SimulationService simulationService;
 
     // Private constructor (Singleton)
-    private BankService() {
+    private BankingService() {
         this.userDAO = UserDAO.getInstance();
         this.accountDAO = AccountDAO.getInstance();
         this.billDAO = BillDAO.getInstance();
@@ -54,9 +54,9 @@ public class BankService {
         this.simulationService = new SimulationService();
     }
 
-    public static synchronized BankService getInstance() {
+    public static synchronized BankingService getInstance() {
         if (instance == null) {
-            instance = new BankService();
+            instance = new BankingService();
         }
         return instance;
     }

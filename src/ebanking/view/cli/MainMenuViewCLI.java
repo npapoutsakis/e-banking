@@ -6,16 +6,10 @@ import ebanking.model.statement.Statement;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Αυτή είναι η "χαζή" κλάση View (V) για το CLI.
- * Η δουλειά της είναι ΜΟΝΟ να τυπώνει και να διαβάζει.
- * Δεν ξέρει τίποτα για το BankingService.
- */
 public class MainMenuViewCLI {
 
     private final Scanner scanner;
@@ -24,9 +18,6 @@ public class MainMenuViewCLI {
         this.scanner = new Scanner(System.in);
     }
 
-    /**
-     * Τυπώνει το κυρίως μενού και επιστρέφει την επιλογή του χρήστη.
-     */
     public String showMainMenu(User currentUser) {
         System.out.println("\n--- ΚΥΡΙΩΣ ΜΕΝΟΥ (Χρήστης: " + currentUser.getUsername() + ") ---");
         System.out.println("1. Προβολή Λογαριασμών & Κινήσεων");
@@ -37,26 +28,24 @@ public class MainMenuViewCLI {
 
         // Δείχνει διαφορετικές επιλογές ανάλογα με τον τύπο χρήστη
         if (currentUser instanceof Person) {
-            System.out.println("P1. Πληρωμή Λογαριασμού");
-            System.out.println("P2. Δημιουργία Πάγιας Εντολής");
-            System.out.println("P3. Άνοιγμα Νέου Λογαριασμού");
+            System.out.println("6. Πληρωμή Λογαριασμού");
+            System.out.println("7. Δημιουργία Πάγιας Εντολής");
+            System.out.println("8. Άνοιγμα Νέου Λογαριασμού");
         }
         else if (currentUser instanceof Business) {
-            System.out.println("B1. Ανάρτηση Νέου Λογαριασμού (Bill)");
+            System.out.println("9. Ανάρτηση Νέου Λογαριασμού (Bill)");
         }
 
         System.out.println("--- (Σύστημα) ---");
-        System.out.println("S1. Προσομοίωση Χρόνου");
-        System.out.println("9. Logout");
+        System.out.println("10. Προσομοίωση Χρόνου");
+        System.out.println("11. Logout");
         System.out.println("0. Έξοδος");
         System.out.print("Επιλογή: ");
 
         return scanner.nextLine().toUpperCase();
     }
 
-    // --- Βοηθητικές Μέθοδοι Εμφάνισης (Display) ---
-
-        public void showAccounts(List<Account> accounts) {
+    public void showAccounts(List<Account> accounts) {
         System.out.println("\n--- Οι Λογαριασμοί σας ---");
         if (accounts.isEmpty()) {
             System.out.println("Δεν βρέθηκαν λογαριασμοί.");
@@ -89,8 +78,6 @@ public class MainMenuViewCLI {
                     (i + 1), b.getBillId(), b.getDueDate(), b.getAmount(), b.getIssuer().getBusinessName());
         }
     }
-
-    // --- Βοηθητικές Μέθοδοι Εισόδου (Input) ---
 
     public String ask(String prompt) {
         System.out.print(prompt + " ");

@@ -61,29 +61,19 @@ public class SimulationService {
      */
     private void executeInterestCalculation(LocalDate currentDate) {
         System.out.println("  > Applying daily interest for all accounts...");
-
-        // Παίρνουμε ΟΛΟΥΣ τους λογαριασμούς από το DAO
         List<Account> allAccounts = accountDAO.getEntities();
-
         for (Account acc : allAccounts) {
-            // Καλεί την μέθοδο applyInterest() που φτιάξαμε
-            // η οποία υπολογίζει τον ΗΜΕΡΗΣΙΟ τόκο.
             acc.applyInterest();
         }
     }
 
-    /**
-     * Η λογική που "τρέχει" τις πάγιες εντολές κάθε μέρα.
-     */
     private void executeStandingOrders(LocalDate currentDate) {
         List<StandingOrder> allOrders = standingOrderDAO.getEntities();
 
-        if (allOrders.isEmpty()) {
+        if (allOrders.isEmpty())
             return;
-        }
 
         System.out.println("  > Checking " + allOrders.size() + " standing order(s)...");
-
         for (StandingOrder order : allOrders) {
             // Καλεί τη λογική της ίδιας της εντολής!
             order.checkAndExecute(currentDate);

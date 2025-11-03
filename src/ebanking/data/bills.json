@@ -24,5 +24,31 @@
     },
     "payerIban": "PTUC000000000000007",
     "isPaid": true
+  },
+  {
+    "billId": "bill-006",
+    "amount": 4000.0,
+    "dueDate": "2021-10-10",
+    "issuer": {
+      "businessName": "TUC Market",
+      "userId": "1008",
+      "username": "tuc_market",
+      "password": "pass456"
+    },
+    "payerIban": "0",
+    "isPaid": false
+  },
+  {
+    "billId": "bill-007",
+    "amount": 133.0,
+    "dueDate": "2025-12-12",
+    "issuer": {
+      "businessName": "TUC Market",
+      "userId": "1008",
+      "username": "tuc_market",
+      "password": "pass456"
+    },
+    "payerIban": "PTUC000000000000007",
+    "isPaid": true
   }
 ]

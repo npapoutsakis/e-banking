@@ -2,45 +2,30 @@ package ebanking.controller;
 
 import ebanking.model.accounts.Account;
 import ebanking.model.bill.Bill;
-import ebanking.model.services.BankService;
+import ebanking.model.services.BankingService;
 import ebanking.model.statement.Statement;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
-import ebanking.view.cli.MainMenuViewCLI; // <-- 1. Import το "Χαζό" View
-
+import ebanking.view.cli.MainMenuViewCLI;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * (ΔΙΟΡΘΩΜΕΝΗ ΕΚΔΟΣΗ MVC)
- * Υλοποιεί τον Controller
- * για το Command Line Interface (CLI).
- * Αυτός είναι ο "εγκέφαλος" που μιλάει με το Model (BankingService)
- * και δίνει εντολές στο View (MainMenuViewCLI).
- */
-public class CLIController {
+public class MainCliController {
 
-    private final BankService model;
-    private final MainMenuViewCLI view; // <-- 2. Ο Controller "κατέχει" το View
+    private final BankingService model;
+    private final MainMenuViewCLI view;
 
-    public CLIController() {
-        this.model = BankService.getInstance();
-        this.view = new MainMenuViewCLI(); // <-- 3. Δημιουργεί το View
+    public MainCliController() {
+        this.model = BankingService.getInstance();
+        this.view = new MainMenuViewCLI();
     }
 
-    /**
-     * Η κύρια μέθοδος που ξεκινά την εφαρμογή CLI.
-     * Αυτός είναι ο ΚΕΝΤΡΙΚΟΣ ΒΡΟΧΟΣ (LOOP) της εφαρμογής.
-     */
     public void start() {
         view.showWelcome();
         boolean appIsRunning = true;
 
         while (appIsRunning) {
-
-            // --- 1. ΒΡΟΧΟΣ LOGIN ---
-            // (Περιμένει εδώ μέχρι ο χρήστης να συνδεθεί)
             while (!model.isUserLoggedIn()) {
                 String username = view.ask("Username:");
                 String password = view.ask("Password:");
@@ -50,72 +35,77 @@ public class CLIController {
                     view.showError("Λάθος στοιχεία. Προσπαθήστε ξανά.");
                 }
             }
-
-            // --- 2. ΒΡΟΧΟΣ ΚΥΡΙΩΣ ΜΕΝΟΥ ---
-            // (Όταν ο χρήστης συνδεθεί, μπαίνει εδώ)
-            // Η mainMenuLoop() επιστρέφει:
-            // true = ο χρήστης έκανε Logout (επιστροφή στο Login)
-            // false = ο χρήστης πάτησε Έξοδο (τέρμα η εφαρμογή)
             appIsRunning = mainMenuLoop();
         }
-
         view.showMessage("Έξοδος από την εφαρμογή...");
     }
 
-    /**
-     * Ο κεντρικός βρόχος (loop) του κυρίως μενού.
-     * @return true (Logout) ή false (Exit)
-     */
     private boolean mainMenuLoop() {
-        while (true) { // Άπειρος βρόχος
-
+        while (true) {
             User currentUser = this.model.getCurrentUser();
-            String choice = view.showMainMenu(currentUser); // Το View δείχνει το μενού
+            String choice = view.showMainMenu(currentUser);
 
             switch (choice) {
-                // Κοινές
-                case "1": handleShowAccountsAndStatements(); break;
-                case "2": handleDeposit(); break;
-                case "3": handleWithdrawal(); break;
-                case "4.": handleSimpleTransfer(); break;
-                case "5": handleInterbankTransfer(); break;
-                // Πελάτη
-                case "P1": if (currentUser instanceof Person) handlePayBill(); break;
-                case "P2": if (currentUser instanceof Person) handleCreateStandingOrder(); break;
-                case "P3": if (currentUser instanceof Person) handleCreateNewAccount(); break;
-                // Επιχείρησης
-                case "B1": if (currentUser instanceof Business) handleCreateBill(); break;
-                // Συστήματος
-                case "S1": handleRunSimulation(); break;
-
-                case "9": // 9. Logout (Επιστροφή στο Login)
+                case "1":
+                    handleShowAccountsAndStatements();
+                    break;
+                case "2":
+                    handleDeposit();
+                    break;
+                case "3":
+                    handleWithdrawal();
+                    break;
+                case "4":
+                    handleSimpleTransfer();
+                    break;
+                case "5":
+                    handleInterbankTransfer();
+                    break;
+                case "6":
+                    if (currentUser instanceof Person)
+                        handlePayBill();
+                    break;
+                case "7":
+                    if (currentUser instanceof Person)
+                        handleCreateStandingOrder();
+                    break;
+                case "8":
+                    if (currentUser instanceof Person)
+                        handleCreateNewAccount();
+                    break;
+                case "9":
+                    if (currentUser instanceof Business)
+                        handleCreateBill();
+                    break;
+                case "10":
+                    handleRunSimulation();
+                    break;
+                case "11":
                     this.model.logout();
                     view.showGoodbye();
-                    return true; // Σπάει το mainMenuLoop, αλλά το appIsRunning = true
-
-                case "0": // (Αν προσθέσουμε "0. Έξοδος")
+                    return true;
+                case "0":
                     return false;
-
                 default:
                     view.showError("Άκυρη επιλογή.");
             }
         }
     }
 
-    // --- HANDLERS ΓΙΑ ΟΛΕΣ ΤΙΣ ΛΕΙΤΟΥΡΓΙΕΣ ---
-    // (Αυτά είναι καθαρή λογική Controller)
-
     private void handleShowAccountsAndStatements() {
         List<Account> accounts = model.getAccountsForCurrentUser();
-        view.showAccounts(accounts); // Δώσε εντολή στο View
-        if (accounts.isEmpty()) return;
+        view.showAccounts(accounts);
+
+        if (accounts.isEmpty())
+            return;
 
         int choice = view.askForChoice("Επιλέξτε λογαριασμό για κινήσεις (0 για έξοδο):", accounts.size());
-        if (choice == -1) return; // (Αν ο χρήστης επιλέξει 0)
+        if (choice == -1)
+            return;
 
         Account selectedAccount = accounts.get(choice);
         List<Statement> statements = model.getStatementsForAccount(selectedAccount);
-        view.showStatements(statements); // Δώσε εντολή στο View
+        view.showStatements(statements);
     }
 
     private void handleDeposit() {
