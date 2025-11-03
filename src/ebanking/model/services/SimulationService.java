@@ -1,5 +1,7 @@
 package ebanking.model.services; // (Ή ebanking.model)
 
+import ebanking.model.accounts.Account;
+import ebanking.model.dao.AccountDAO;
 import ebanking.model.dao.StandingOrderDAO;
 import ebanking.model.orders.StandingOrder;
 import java.time.LocalDate;
@@ -12,9 +14,10 @@ import java.util.List;
 public class SimulationService {
 
     private final StandingOrderDAO standingOrderDAO;
-
+    private final AccountDAO accountDAO;
     public SimulationService() {
         this.standingOrderDAO = StandingOrderDAO.getInstance();
+        this.accountDAO = AccountDAO.getInstance();
     }
 
     /**
@@ -38,13 +41,35 @@ public class SimulationService {
             executeStandingOrders(currentDate);
 
             // --- 2. Εκτέλεση Τοκισμού (Προσεχώς) ---
-            // executeInterestCalculation(currentDate);
+             executeInterestCalculation(currentDate);
 
             // --- 3. Προχώρα στην επόμενη μέρα ---
             currentDate = currentDate.plusDays(1);
         }
 
         System.out.println("\n--- SIMULATION FINISHED ---");
+    }
+
+    // -----------------------------------------------------------------
+    // --- ΝΕΑ ΜΕΘΟΔΟΣ ΓΙΑ ΤΟΝ ΤΟΚΙΣΜΟ (ΒΗΜΑ 2) ---
+    // -----------------------------------------------------------------
+
+    /**
+     * Εκτελεί τον ημερήσιο τοκισμό για ΟΛΟΥΣ τους λογαριασμούς,
+     * καλώντας την .applyInterest() σε κάθε λογαριασμό.
+     * @param currentDate Η τρέχουσα ημερομηνία
+     */
+    private void executeInterestCalculation(LocalDate currentDate) {
+        System.out.println("  > Applying daily interest for all accounts...");
+
+        // Παίρνουμε ΟΛΟΥΣ τους λογαριασμούς από το DAO
+        List<Account> allAccounts = accountDAO.getEntities();
+
+        for (Account acc : allAccounts) {
+            // Καλεί την μέθοδο applyInterest() που φτιάξαμε
+            // η οποία υπολογίζει τον ΗΜΕΡΗΣΙΟ τόκο.
+            acc.applyInterest();
+        }
     }
 
     /**

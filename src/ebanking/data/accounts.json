@@ -1,73 +1,382 @@
 [
   {
-    "accountNumber": "GR12345",
+    "accountNumber": "PTUC000000000000007",
     "owner": {
       "firstName": "Nikos",
       "lastName": "Papoutsakis",
+      "userId": "1007",
       "username": "papou",
       "password": "pass123"
     },
-    "balance": 400.0,
+    "balance": 10002.040020224333,
     "statements": [
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": -150.0,
-        "balanceAfter": 850.0
+        "date": "2025-11-03",
+        "description": "Κατάθεση από CLI",
+        "amount": 5000.0,
+        "balanceAfter": 6000.0
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
+        "date": "2025-11-03",
+        "description": "Πληρωμή Λογαριασμού: bill-004",
         "amount": -150.0,
-        "balanceAfter": 700.0
+        "balanceAfter": 5850.0
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": -150.0,
-        "balanceAfter": 550.0
+        "date": "2025-11-03",
+        "description": "Κατάθεση από CLI",
+        "amount": 10000.0,
+        "balanceAfter": 15850.0
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": -150.0,
-        "balanceAfter": 400.0
+        "date": "2025-11-03",
+        "description": "Ανάληψη από CLI",
+        "amount": -400.0,
+        "balanceAfter": 15450.0
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Έμβασμα από CLI",
+        "amount": -1300.0,
+        "balanceAfter": 14150.0
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Προμήθεια Εμβάσματος",
+        "amount": -1.5,
+        "balanceAfter": 14148.5
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3876301369863014,
+        "balanceAfter": 14148.887630136986
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3876407569900544,
+        "balanceAfter": 14149.275270893975
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.38765137728476645,
+        "balanceAfter": 14149.66292227126
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.38766199787044553,
+        "balanceAfter": 14150.050584269131
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3876726187470995,
+        "balanceAfter": 14150.438256887877
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3876832399147364,
+        "balanceAfter": 14150.825940127792
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.38769386137336415,
+        "balanceAfter": 14151.213633989166
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877044831229909,
+        "balanceAfter": 14151.601338472288
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877151051636244,
+        "balanceAfter": 14151.989053577452
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877257274952727,
+        "balanceAfter": 14152.376779304946
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877363501179438,
+        "balanceAfter": 14152.764515655064
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877469730316456,
+        "balanceAfter": 14153.152262628097
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.3877575962363862,
+        "balanceAfter": 14153.540020224333
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Πληρωμή Λογαριασμού: bill-005",
+        "amount": -400.0,
+        "balanceAfter": 13753.540020224333
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Έμβασμα από CLI",
+        "amount": -3750.0,
+        "balanceAfter": 10003.540020224333
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Προμήθεια Εμβάσματος",
+        "amount": -1.5,
+        "balanceAfter": 10002.040020224333
       }
     ]
   },
   {
-    "accountNumber": "GR98765",
+    "accountNumber": "BTUC000000000000008",
     "owner": {
       "businessName": "TUC Market",
+      "userId": "1008",
       "username": "tuc_market",
       "password": "pass456"
     },
-    "balance": 5600.0,
+    "balance": 5501.816736978768,
     "statements": [
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
+        "date": "2025-11-03",
+        "description": "Πληρωμή Λογαριασμού: bill-004",
         "amount": 150.0,
         "balanceAfter": 5150.0
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": 150.0,
-        "balanceAfter": 5300.0
+        "date": "2025-11-03",
+        "description": "Κατάθεση από CLI",
+        "amount": 1.0E8,
+        "balanceAfter": 1.0000515E8
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": 150.0,
-        "balanceAfter": 5450.0
+        "date": "2025-11-03",
+        "description": "Ανάληψη από CLI",
+        "amount": -1.0E7,
+        "balanceAfter": 9.000515E7
       },
       {
-        "date": "2025-11-02",
-        "description": "Daily Payment",
-        "amount": 150.0,
-        "balanceAfter": 5600.0
+        "date": "2025-11-03",
+        "description": "Ανάληψη από CLI",
+        "amount": -9000000.0,
+        "balanceAfter": 8.100515E7
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Ανάληψη από CLI",
+        "amount": -8.1E7,
+        "balanceAfter": 5150.0
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Ανάληψη από CLI",
+        "amount": -50.0,
+        "balanceAfter": 5100.0
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13972602739726028,
+        "balanceAfter": 5100.139726027397
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13972985550759992,
+        "balanceAfter": 5100.279455882905
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397336837228193,
+        "balanceAfter": 5100.419189566627
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13973751204292129,
+        "balanceAfter": 5100.55892707867
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397413404679088,
+        "balanceAfter": 5100.698668419138
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397451689977846,
+        "balanceAfter": 5100.838413588136
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397489976325517,
+        "balanceAfter": 5100.978162585769
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13975282637221284,
+        "balanceAfter": 5101.117915412141
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13975665521677097,
+        "balanceAfter": 5101.257672067358
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.139760484166229,
+        "balanceAfter": 5101.397432551524
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397643132205897,
+        "balanceAfter": 5101.537196864744
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.13976814237985602,
+        "balanceAfter": 5101.676965007124
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.1397719716440308,
+        "balanceAfter": 5101.816736978768
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Πληρωμή Λογαριασμού: bill-005",
+        "amount": 400.0,
+        "balanceAfter": 5501.816736978768
       }
     ]
+  },
+  {
+    "accountNumber": "PTUC000000000000009",
+    "owner": {
+      "firstName": "Nikos",
+      "lastName": "Papoutsakis",
+      "userId": "1007",
+      "username": "papou",
+      "password": "pass123"
+    },
+    "balance": 1000.3562229370136,
+    "statements": [
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.0273972602739726,
+        "balanceAfter": 1000.027397260274
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.02739801088384312,
+        "balanceAfter": 1000.0547952711579
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.0273987615142783,
+        "balanceAfter": 1000.0821940326722
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.02739951216527869,
+        "balanceAfter": 1000.1095935448375
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027400262836844862,
+        "balanceAfter": 1000.1369938076743
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.02740101352897738,
+        "balanceAfter": 1000.1643948212034
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027401764241676802,
+        "balanceAfter": 1000.191796585445
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027402514974943698,
+        "balanceAfter": 1000.2191991004199
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027403265728778627,
+        "balanceAfter": 1000.2466023661487
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027404016503182155,
+        "balanceAfter": 1000.2740063826519
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.02740476729815485,
+        "balanceAfter": 1000.3014111499501
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027405518113697264,
+        "balanceAfter": 1000.3288166680638
+      },
+      {
+        "date": "2025-11-03",
+        "description": "Απόδοση Τόκων",
+        "amount": 0.027406268949809968,
+        "balanceAfter": 1000.3562229370136
+      }
+    ]
+  },
+  {
+    "accountNumber": "PTUC000000000000010",
+    "owner": {
+      "firstName": "Nikos",
+      "lastName": "Papoutsakis",
+      "userId": "1007",
+      "username": "papou",
+      "password": "pass123"
+    },
+    "balance": 1.0,
+    "statements": []
   }
 ]

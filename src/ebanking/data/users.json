@@ -2,11 +2,13 @@
   {
     "firstName": "Nikos",
     "lastName": "Papoutsakis",
+    "userId": "1007",
     "username": "papou",
     "password": "pass123"
   },
   {
     "businessName": "TUC Market",
+    "userId": "1008",
     "username": "tuc_market",
     "password": "pass456"
   }
