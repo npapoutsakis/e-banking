@@ -8,6 +8,14 @@ public class InterBankTransfer extends Transaction {
     private Account source;
     private String externalIban;
 
+    // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Σταθερά για το τέλος εμβάσματος ---
+    /**
+     * Σταθερή προμήθεια (τέλος) για την εκτέλεση εμβάσματος,
+     * υλοποιώντας την απαίτηση.
+     */
+
+    private static final double INTERBANK_FEE = 1.50; // 1.50 EUR
+
     // connect with implementor gateway
     private TransferGateway gateway;
 
@@ -42,12 +50,21 @@ public class InterBankTransfer extends Transaction {
 
     @Override
     public boolean execute() {
-        // we talk again about a transfer so if we want to send to an external account
-        // 1. withdraw from source account
-        // 2. use the gateway to transfer to external account
-        // if the gateway succeeds return true
-        boolean result = this.source.removeBalance(this.amount);
+        // add extra fee
+        double total = this.amount + INTERBANK_FEE;
+
+        // check sufficient funds
+        if (this.source.getBalance() < total) {
+            System.err.println("InterBank Transfer Failed: No money (Need " + total + ")");
+            return false;
+        }
+
+        // send via gateway
+        boolean result = this.gateway.transfer(this.externalIban, this.amount, this.description);
         if (result) {
+            // remove amount from source account
+            this.source.removeBalance(this.amount);
+            // add statement for that
             this.source.addStatement(new Statement(
                     this.getDate(),
                     this.getDescription(),
@@ -55,8 +72,14 @@ public class InterBankTransfer extends Transaction {
                     this.source.getBalance()
             ));
 
-            // send transfer
-            return this.gateway.transfer(this.externalIban, this.amount, this.description);
+            this.source.removeBalance(INTERBANK_FEE);
+            this.source.addStatement(new Statement(
+                    this.getDate(),
+                    "Προμήθεια Εμβάσματος", // Ξεχωριστή αιτιολογία
+                    -INTERBANK_FEE,
+                    this.source.getBalance()
+            ));
+            return true;
         }
         return false;
     }

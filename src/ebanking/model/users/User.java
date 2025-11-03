@@ -1,11 +1,12 @@
 package ebanking.model.users;
 
 public abstract class User {
-    protected String userId;
+    protected final String userId;
     protected String username;
     protected String password;
 
-    public User(String username, String password) {
+    public User(String userId, String username, String password) {
+        this.userId = userId;
         this.username = username;
         this.password = password;
     }
@@ -26,10 +27,6 @@ public abstract class User {
 
     public String getUserId() {
         return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
     }
 
     public abstract String toString();

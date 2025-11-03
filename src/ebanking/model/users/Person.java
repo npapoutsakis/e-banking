@@ -4,8 +4,8 @@ public class Person extends  User {
     private String firstName;
     private String lastName;
 
-    public Person(String username, String password, String firstName, String lastName) {
-        super(username, password);
+    public Person(String userId, String username, String password, String firstName, String lastName) {
+        super(userId, username, password);
         this.firstName = firstName;
         this.lastName = lastName;
     }

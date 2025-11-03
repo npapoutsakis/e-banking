@@ -3,8 +3,8 @@ package ebanking.model.users;
 public class Business extends User {
     private String businessName;
 
-    public Business(String username, String password, String businessName) {
-        super(username, password);
+    public Business(String userId, String username, String password, String businessName) {
+        super(userId, username, password);
         this.businessName = businessName;
     }
 
