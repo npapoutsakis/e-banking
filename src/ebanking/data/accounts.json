@@ -8,7 +8,7 @@
       "username": "papou",
       "password": "pass123"
     },
-    "balance": 9758.040020224333,
+    "balance": 4668.040020224333,
     "statements": [
       {
         "date": "2025-11-03",
@@ -153,6 +153,30 @@
         "description": "Πληρωμή Λογαριασμού: bill-007",
         "amount": -133.0,
         "balanceAfter": 9758.040020224333
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": 344.0,
+        "balanceAfter": 10102.040020224333
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": 566.0,
+        "balanceAfter": 10668.040020224333
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": -1000.0,
+        "balanceAfter": 9668.040020224333
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": -5000.0,
+        "balanceAfter": 4668.040020224333
       }
     ]
   },
@@ -321,7 +345,7 @@
       "username": "papou",
       "password": "pass123"
     },
-    "balance": 1000.3562229370136,
+    "balance": 1090.3562229370136,
     "statements": [
       {
         "date": "2025-11-03",
@@ -400,6 +424,24 @@
         "description": "Απόδοση Τόκων",
         "amount": 0.027406268949809968,
         "balanceAfter": 1000.3562229370136
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": -344.0,
+        "balanceAfter": 656.3562229370136
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": -566.0,
+        "balanceAfter": 90.35622293701363
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": 1000.0,
+        "balanceAfter": 1090.3562229370136
       }
     ]
   },
@@ -412,13 +454,38 @@
       "username": "papou",
       "password": "pass123"
     },
-    "balance": 112.0,
+    "balance": 5112.0,
     "statements": [
       {
         "date": "2025-11-04",
         "description": "Μεταφορά από GUI",
         "amount": 111.0,
         "balanceAfter": 112.0
+      },
+      {
+        "date": "2025-11-04",
+        "description": "Μεταφορά από GUI",
+        "amount": 5000.0,
+        "balanceAfter": 5112.0
+      }
+    ]
+  },
+  {
+    "accountNumber": "PTUC000000000000011",
+    "owner": {
+      "firstName": "Nikos",
+      "lastName": "Papoutsakis",
+      "userId": "1007",
+      "username": "papou",
+      "password": "pass123"
+    },
+    "balance": 11000.0,
+    "statements": [
+      {
+        "date": "2025-11-04",
+        "description": "Κατάθεση από GUI",
+        "amount": 10000.0,
+        "balanceAfter": 11000.0
       }
     ]
   }

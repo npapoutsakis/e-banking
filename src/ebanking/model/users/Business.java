@@ -1,10 +1,13 @@
 package ebanking.model.users;
 
+import ebanking.model.enums.UserType;
+
 public class Business extends User {
     private String businessName;
 
     public Business(String userId, String username, String password, String businessName) {
         super(userId, username, password);
+        super.userType = UserType.BUSINESS;
         this.businessName = businessName;
     }
 

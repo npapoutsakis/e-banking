@@ -3,13 +3,20 @@ package ebanking.view.cli;
 import ebanking.model.accounts.Account;
 import ebanking.model.bill.Bill;
 import ebanking.model.statement.Statement;
+import ebanking.model.users.Admin;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Αυτή είναι η "χαζή" κλάση View (V) για το CLI.
+ * Η δουλειά της είναι ΜΟΝΟ να τυπώνει και να διαβάζει.
+ * Δεν ξέρει τίποτα για το BankService.
+ */
 public class MainMenuViewCLI {
 
     private final Scanner scanner;
@@ -21,37 +28,42 @@ public class MainMenuViewCLI {
     public String showMainMenu(User currentUser) {
         System.out.println("\n--- ΚΥΡΙΩΣ ΜΕΝΟΥ (Χρήστης: " + currentUser.getUsername() + ") ---");
         System.out.println("1. Προβολή Λογαριασμών & Κινήσεων");
-        System.out.println("2. Κατάθεση");
-        System.out.println("3. Ανάληψη");
-        System.out.println("4. Μεταφορά Εντός Τράπεζας");
-        System.out.println("5. Έμβασμα (Σε άλλη τράπεζα)");
 
-        // Δείχνει διαφορετικές επιλογές ανάλογα με τον τύπο χρήστη
-        if (currentUser instanceof Person) {
-            System.out.println("6. Πληρωμή Λογαριασμού");
-            System.out.println("7. Δημιουργία Πάγιας Εντολής");
-            System.out.println("8. Άνοιγμα Νέου Λογαριασμού");
-        }
-        else if (currentUser instanceof Business) {
-            System.out.println("9. Ανάρτηση Νέου Λογαριασμού (Bill)");
+        switch (currentUser) {
+            case Person person -> {
+                System.out.println("P1. Κατάθεση");
+                System.out.println("P2. Ανάληψη");
+                System.out.println("P3. Μεταφορά (Εντός Τράπεζας)");
+                System.out.println("P4. Έμβασμα (Σε άλλη τράπεζα)");
+                System.out.println("P5. Πληρωμή Λογαριασμού");
+                System.out.println("P6. Δημιουργία Πάγιας Εντολής");
+                System.out.println("P7. Άνοιγμα Νέου Λογαριασμού");
+            }
+            case Business business -> {
+                System.out.println("B1. Ανάρτηση Νέου Λογαριασμού (Bill)");
+            }
+            case Admin admin -> {
+                System.out.println("A1. Προσομοίωση Χρόνου");
+            }
+            default -> {
+            }
         }
 
-        System.out.println("--- (Σύστημα) ---");
-        System.out.println("10. Προσομοίωση Χρόνου");
-        System.out.println("11. Logout");
-        System.out.println("0. Έξοδος");
+        System.out.println("9. Logout (Επιστροφή στο Login)");
         System.out.print("Επιλογή: ");
 
         return scanner.nextLine().toUpperCase();
     }
 
     public void showAccounts(List<Account> accounts) {
-        System.out.println("\n--- Οι Λογαριασμοί σας ---");
         if (accounts.isEmpty()) {
             System.out.println("Δεν βρέθηκαν λογαριασμοί.");
+            return;
         }
-        for (Account acc : accounts) {
-            System.out.printf("  > IBAN: %s | Υπόλοιπο: %.2f EUR\n", acc.getAccountNumber(), acc.getBalance());
+        System.out.println("\n--- Οι Λογαριασμοί σας ---");
+        for (int i = 0; i < accounts.size(); i++) {
+            Account acc = accounts.get(i);
+            System.out.printf("  %d. %s | Υπόλοιπο: %.2f EUR\n", (i+1), acc.getAccountNumber(), acc.getBalance());
         }
     }
 
@@ -59,6 +71,7 @@ public class MainMenuViewCLI {
         System.out.println("\n--- Κινήσεις Λογαριασμού ---");
         if (statements.isEmpty()) {
             System.out.println("(Δεν υπάρχουν κινήσεις)");
+            return;
         }
         for (Statement s : statements) {
             System.out.printf("  > %s | %-30s | %10.2f EUR | Υπόλοιπο: %.2f EUR\n",
@@ -67,7 +80,7 @@ public class MainMenuViewCLI {
     }
 
     public void showUnpaidBills(List<Bill> bills) {
-        System.out.println("Ανεξόφλητοι Λογαριασμοί:");
+        System.out.println("--- Ανεξόφλητοι Λογαριασμοί ---");
         if (bills.isEmpty()) {
             System.out.println("(Δεν βρέθηκαν)");
             return;
@@ -127,14 +140,10 @@ public class MainMenuViewCLI {
         }
     }
 
-
-
     public boolean askForConfirmation(String prompt) {
         System.out.print(prompt + " (Y/N): ");
-        return scanner.nextLine().equalsIgnoreCase("Y");
+        return !scanner.nextLine().equalsIgnoreCase("Y");
     }
-
-    // --- Βοηθητικές Μέθοδοι Εξόδου (Output) ---
 
     public void showMessage(String message) {
         System.out.println(message);
@@ -149,6 +158,6 @@ public class MainMenuViewCLI {
     }
 
     public void showGoodbye() {
-        System.out.println("Έχετε αποσυνδεθεί.");
+        System.out.println("Έχετε αποσυνδεθεί. Επιστροφή στην οθόνη Login.");
     }
 }

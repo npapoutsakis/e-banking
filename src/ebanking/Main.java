@@ -1,49 +1,33 @@
 package ebanking;
 
-import ebanking.controller.MainCliController;
-import ebanking.controller.gui.LoginController; // <-- Import τον GUI Controller
-import ebanking.model.services.BankingService;
-
-import javax.swing.*;
+import ebanking.controller.cli.MainCliController;
+import ebanking.model.services.BankService;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        try {
-            // Αυτή η γραμμή λέει στο Swing να "μιμηθεί"
-            // το τοπικό Look & Feel (Windows, macOS, Linux)
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            System.err.println("Failed to set system Look and Feel.");
-        }
-        BankingService bankingService = BankingService.getInstance();
 
+        BankService bankService = BankService.getInstance();
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("\nΕφαρμογή τερματίζεται... Αποθήκευση δεδομένων.");
-            bankingService.shutdown();
+            bankService.shutdownSystem();
         }));
 
         System.out.println("Επιλέξτε τρόπο λειτουργίας:");
         System.out.println("1. Γραφικό Περιβάλλον (GUI)");
         System.out.println("2. Γραμμή Εντολών (CLI)");
-
         Scanner scanner = new Scanner(System.in);
         String choice = scanner.nextLine();
 
         if (choice.equals("1")) {
-            // --- ΕΚΚΙΝΗΣΗ ΤΟΥ GUI ---
+            System.out.println("GUI Mode not implemented yet. Starting CLI...");
 
-            // Η εκκίνηση του Swing πρέπει ΠΑΝΤΑ να γίνεται
-            // μέσα σε αυτό το ειδικό Thread (invokeLater)
-            javax.swing.SwingUtilities.invokeLater(() -> {
-                // Φτιάχνουμε τον *πρώτο* Controller,
-                // και αυτός αναλαμβάνει από 'δω και πέρα
-                new LoginController().start();
-            });
+            MainCliController cliController = new MainCliController();
+            cliController.start();
 
-        } else {
-            // --- ΕΚΚΙΝΗΣΗ ΤΟΥ CLI ---
+        }
+        else {
             MainCliController cliController = new MainCliController();
             cliController.start();
         }

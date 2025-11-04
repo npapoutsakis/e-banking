@@ -1,9 +1,12 @@
 package ebanking.model.users;
 
+import ebanking.model.enums.UserType;
+
 public abstract class User {
     protected final String userId;
     protected String username;
     protected String password;
+    protected UserType userType;
 
     public User(String userId, String username, String password) {
         this.userId = userId;
@@ -27,6 +30,10 @@ public abstract class User {
 
     public String getUserId() {
         return userId;
+    }
+
+    public UserType getUserType() {
+        return userType;
     }
 
     public abstract String toString();
