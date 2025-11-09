@@ -60,6 +60,7 @@ public class InterBankTransfer extends Transaction {
             // add statement for that
             this.source.addStatement(new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     -this.getAmount(),
                     this.source.getBalance()
@@ -68,6 +69,7 @@ public class InterBankTransfer extends Transaction {
             this.source.removeBalance(INTERBANK_FEE);
             this.source.addStatement(new Statement(
                     this.getDate(),
+                    this.getTime(),
                     "Προμήθεια Εμβάσματος",
                     -INTERBANK_FEE,
                     this.source.getBalance()

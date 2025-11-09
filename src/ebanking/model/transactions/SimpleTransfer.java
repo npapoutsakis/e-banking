@@ -32,6 +32,7 @@ public class SimpleTransfer extends Transaction {
         if (result) {
             this.source.addStatement(new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     -this.getAmount(),
                     this.source.getBalance()
@@ -40,6 +41,7 @@ public class SimpleTransfer extends Transaction {
             this.destination.addBalance(this.amount);
             this.destination.addStatement(new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     this.getAmount(),
                     this.destination.getBalance()

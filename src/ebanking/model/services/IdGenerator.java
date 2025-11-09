@@ -91,6 +91,13 @@ public class IdGenerator {
         return instance;
     }
 
+    public void resetIDs() {
+        lastUserId = 1000;
+        lastBillId = 0;
+        lastOrderId = 0;
+        lastAccountNumber = 0L;
+    }
+
     public String generateUserID() {
         lastUserId++;
         return String.valueOf(lastUserId); // "1001"

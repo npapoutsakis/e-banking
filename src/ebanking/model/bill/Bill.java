@@ -7,7 +7,7 @@ public class Bill {
     private final double amount;
     private final String dueDate;
     private final Business issuer;
-    private final String payerIban;
+    private final String payerUserId;
 
     private boolean isPaid;
 
@@ -16,7 +16,7 @@ public class Bill {
         this.amount = builder.amount;
         this.dueDate = builder.dueDate;
         this.issuer = builder.issuer;
-        this.payerIban = builder.payerIban;
+        this.payerUserId = builder.payerUserId;
         this.isPaid = false;
     }
 
@@ -44,8 +44,8 @@ public class Bill {
         return this.issuer;
     }
 
-    public String getPayer() {
-        return this.payerIban;
+    public String getPayerUserId() {
+        return this.payerUserId;
     }
 
     @Override
@@ -55,7 +55,7 @@ public class Bill {
                 ", amount=" + amount +
                 ", dueDate='" + dueDate + '\'' +
                 ", issuer=" + issuer.getBusinessName() +
-                ", payerIban='" + payerIban + '\'' +
+                ", payerUserId='" + payerUserId + '\'' +
                 ", isPaid=" + isPaid +
                 '}';
     }

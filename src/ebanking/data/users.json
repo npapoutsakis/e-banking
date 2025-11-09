@@ -1,15 +1,38 @@
 [
   {
-    "firstName": "Nikos",
-    "lastName": "Papoutsakis",
-    "userId": "1007",
-    "username": "papou",
-    "password": "pass123"
+    "userId": "1001",
+    "username": "admin",
+    "password": "admin",
+    "userType": "ADMIN"
   },
   {
-    "businessName": "TUC Market",
-    "userId": "1008",
-    "username": "tuc_market",
-    "password": "pass456"
+    "firstName": "Nikolaos",
+    "lastName": "Papoutsakis",
+    "userId": "1002",
+    "username": "papou",
+    "password": "123",
+    "userType": "PERSON"
+  },
+  {
+    "firstName": "Sokratis",
+    "lastName": "Siganos",
+    "userId": "1003",
+    "username": "swkos",
+    "password": "123",
+    "userType": "PERSON"
+  },
+  {
+    "businessName": "Super Shop",
+    "userId": "1004",
+    "username": "tuc",
+    "password": "123",
+    "userType": "BUSINESS"
+  },
+  {
+    "businessName": "Power Company",
+    "userId": "1005",
+    "username": "deh",
+    "password": "123",
+    "userType": "BUSINESS"
   }
 ]

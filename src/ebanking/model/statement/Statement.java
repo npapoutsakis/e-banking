@@ -2,12 +2,14 @@ package ebanking.model.statement;
 
 public class Statement {
     private final String date;
+    private final String time;
     private final String description;
     private final double amount;
     private final double balanceAfter;
 
-    public Statement(String date, String description, double amount, double balanceAfter) {
+    public Statement(String date, String time, String description, double amount, double balanceAfter) {
         this.date = date;
+        this.time = time;
         this.description = description;
         this.amount = amount;
         this.balanceAfter = balanceAfter;
@@ -16,6 +18,14 @@ public class Statement {
     // Getters
     public String getDate() {
         return this.date;
+    }
+    
+    public String getTime() {
+        return this.time;
+    }
+    
+    public String getDateTime() {
+        return this.date + " " + this.time;
     }
 
     public String getDescription() {
@@ -34,6 +44,7 @@ public class Statement {
     public String toString() {
         return "Statement{" +
                 "date='" + date + '\'' +
+                ", time='" + time + '\'' +
                 ", description='" + description + '\'' +
                 ", amount=" + amount +
                 ", balanceAfter=" + balanceAfter +

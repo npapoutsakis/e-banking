@@ -109,6 +109,169 @@ public class BankService {
         return this.authService.getSessionUser();
     }
 
+    // 1.5 Create New User (Admin Only)
+    public User createUser(String username, String password, UserType userType, String... extraInfo) {
+        // Check if admin is logged in
+        User currentUser = this.getCurrentUser();
+        if (currentUser == null || currentUser.getUserType() != UserType.ADMIN) {
+            return null; // Only admin can create users
+        }
+
+        // Check if username already exists
+        for (User user : this.userDAO.getEntities()) {
+            if (user.getUsername().equals(username)) {
+                return null; // Username already exists
+            }
+        }
+
+        // Generate new user ID
+        String userId = this.idService.generateUserID();
+
+        User newUser = null;
+        switch (userType) {
+            case PERSON -> {
+                String firstName = (extraInfo.length > 0) ? extraInfo[0] : "Unknown";
+                String lastName = (extraInfo.length > 1) ? extraInfo[1] : "User";
+                newUser = new Person(userId, username, password, firstName, lastName);
+            }
+            case BUSINESS -> {
+                String businessName = (extraInfo.length > 0) ? extraInfo[0] : "Unknown Business";
+                newUser = new Business(userId, username, password, businessName);
+            }
+            default -> {
+                return null; // Cannot create ADMIN users
+            }
+        }
+
+        if (newUser != null) {
+            this.userDAO.insert(newUser);
+        }
+        return newUser;
+    }
+
+    // 1.6 Delete User (Admin Only)
+    public boolean deleteUser(String userId) {
+        try {
+            // Check if admin is logged in
+            User currentUser = this.getCurrentUser();
+            if (currentUser == null || currentUser.getUserType() != UserType.ADMIN) {
+                return false; // Only admin can delete users
+            }
+
+            // Validate input
+            if (userId == null || userId.trim().isEmpty()) {
+                return false;
+            }
+
+            // Find user
+            User userToDelete = this.userDAO.getEntity(userId);
+            if (userToDelete == null) {
+                return false; // User not found
+            }
+
+            // Cannot delete admin users
+            if (userToDelete.getUserType() == UserType.ADMIN) {
+                return false;
+            }
+
+            // Step 1: Collect all account numbers owned by this user
+            List<String> userAccountNumbers = new ArrayList<>();
+            for (Account account : this.accountDAO.getEntities()) {
+                if (account != null && account.getOwner() != null && 
+                    account.getOwner().getUserId().equals(userId)) {
+                    userAccountNumbers.add(account.getAccountNumber());
+                }
+            }
+            
+            // Step 2: Delete the accounts by their numbers
+            for (String accountNumber : userAccountNumbers) {
+                Account account = this.accountDAO.getEntity(accountNumber);
+                if (account != null) {
+                    this.accountDAO.remove(account);
+                }
+            }
+
+            // Step 3: Collect bill IDs to delete
+            List<String> billIdsToDelete = new ArrayList<>();
+            
+            // Delete all bills related to person users (as payer)
+            if (userToDelete.getUserType() == UserType.PERSON) {
+                for (Bill bill : this.billDAO.getEntities()) {
+                    if (bill != null && bill.getPayerUserId() != null) {
+                        // Check if the bill is for this user
+                        if (bill.getPayerUserId().equals(userToDelete.getUserId())) {
+                            billIdsToDelete.add(bill.getBillId());
+                        }
+                    }
+                }
+            }
+
+            // Delete all bills issued by business users
+            if (userToDelete.getUserType() == UserType.BUSINESS) {
+                for (Bill bill : this.billDAO.getEntities()) {
+                    if (bill != null && bill.getIssuer() != null && 
+                        bill.getIssuer().getUserId().equals(userId)) {
+                        billIdsToDelete.add(bill.getBillId());
+                    }
+                }
+            }
+            
+            // Step 4: Delete the bills by their IDs
+            for (String billId : billIdsToDelete) {
+                Bill bill = this.billDAO.getEntity(billId);
+                if (bill != null) {
+                    this.billDAO.remove(bill);
+                }
+            }
+
+            // Step 5: Delete standing orders owned by the user or using user's accounts
+            List<String> orderIdsToDelete = new ArrayList<>();
+            for (StandingOrder order : this.standingOrderDAO.getEntities()) {
+                if (order == null) continue;
+                
+                // Delete if owned by the user being deleted
+                if (order.getOwner().getUserId().equals(userToDelete.getUserId())) {
+                    orderIdsToDelete.add(order.getOrderId());
+                    continue;
+                }
+                
+                // Delete if using any of the user's accounts
+                for (String accountNumber : userAccountNumbers) {
+                    if (order.getSourceAccountNumber().equals(accountNumber) ||
+                        order.getDestinationIdentifier().equals(accountNumber)) {
+                        orderIdsToDelete.add(order.getOrderId());
+                        break;
+                    }
+                }
+            }
+            
+            // Step 6: Delete the standing orders by their IDs
+            for (String orderId : orderIdsToDelete) {
+                StandingOrder order = this.standingOrderDAO.getEntity(orderId);
+                if (order != null) {
+                    this.standingOrderDAO.remove(order);
+                }
+            }
+
+            // Finally, delete the user
+            this.userDAO.remove(userToDelete);
+            
+            // Persist all changes to JSON files
+            this.accountDAO.save();
+            this.billDAO.save();
+            this.standingOrderDAO.save();
+            this.userDAO.save();
+            
+            return true;
+            
+        } catch (Exception e) {
+            // Log the error and return false
+            System.err.println("Error deleting user: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 
     // 2. Account Related Methods
     // 2.1 List Accounts for Current User
@@ -257,6 +420,12 @@ public class BankService {
 
     // 3.3 Transfer between Accounts
     public boolean initiateSimpleTransfer(Account sourceAccount, Account targetAccount, double amount, String description) {
+        // Validate that source and target accounts are different
+        if (sourceAccount.getAccountNumber().equals(targetAccount.getAccountNumber())) {
+            System.out.println("Error: Cannot transfer to the same account.");
+            return false;
+        }
+        
         Transaction transferTransaction = TransactionFactory.createTransfer(
                 sourceAccount,
                 targetAccount,
@@ -308,17 +477,12 @@ public class BankService {
     // 4. Bill Related Methods
     // 4.1 List Bills for Current User (unpaid)
     public List<Bill> getUserBills() {
-        List<Account> userAccounts = getUserAccounts();
-        List<Bill> unpaidBills = new ArrayList<>();
-
-        for (Account acc : userAccounts) {
-            unpaidBills.addAll(this.billDAO.getUnpaidBillsByPayerIban(acc.getAccountNumber()));
-        }
-        return unpaidBills;
+        User currentUser = this.getCurrentUser();
+        return this.billDAO.getUnpaidBillsByPayerUserId(currentUser.getUserId());
     }
 
     // 4.2 Create New Bill for Current User
-    public Bill createNewBill(double amount, String payerIban, String dueDate) {
+    public Bill createNewBill(double amount, String payerUserId, String dueDate) {
         User currentUser = this.getCurrentUser();
 
         // only business are issuers
@@ -329,7 +493,7 @@ public class BankService {
         Bill bill = new BillBuilder(getIdService().generateBillID())
                 .withAmount(amount)
                 .fromBusiness((Business) currentUser)
-                .toPerson(payerIban)
+                .toPerson(payerUserId)
                 .withDueDate(dueDate)
                 .build();
 
@@ -339,21 +503,75 @@ public class BankService {
 
 
     // 5. Standing Order Related Methods
+    // Create Simple Transfer Standing Order
     public StandingOrder createNewStandingOrder(Account source, Account destination, double amount, String description, LocalDate startDate, int frequencyDays) {
-        Transaction txCommand = TransactionFactory.createTransfer(
-                source,
-                destination,
-                amount,
-                description
-        );
+        // Validate that source and destination accounts are different
+        if (source.getAccountNumber().equals(destination.getAccountNumber())) {
+            System.out.println("Error: Cannot create standing order to the same account.");
+            return null;
+        }
+        
         StandingOrder order = new StandingOrder(
                 getIdService().generateOrderID(),
-                txCommand,
+                ebanking.model.enums.OrderType.SIMPLE_TRANSFER,
+                getCurrentUser(),
+                source.getAccountNumber(),
+                destination.getAccountNumber(),
+                amount,
+                description,
                 startDate,
                 frequencyDays
         );
         this.standingOrderDAO.insert(order);
         return order;
+    }
+
+    // Create Interbank Transfer Standing Order
+    public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, LocalDate startDate, int frequencyDays) {
+        StandingOrder order = new StandingOrder(
+                getIdService().generateOrderID(),
+                ebanking.model.enums.OrderType.INTERBANK_TRANSFER,
+                getCurrentUser(),
+                source.getAccountNumber(),
+                destinationIban,
+                amount,
+                description,
+                startDate,
+                frequencyDays
+        );
+        this.standingOrderDAO.insert(order);
+        return order;
+    }
+
+    // Create Recurring Bill Payment Standing Order (to business account)
+    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyDays) {
+        // Validate that source and business accounts are different
+        if (source.getAccountNumber().equals(businessAccount.getAccountNumber())) {
+            System.out.println("Error: Cannot create recurring payment to the same account.");
+            return null;
+        }
+        
+        StandingOrder order = new StandingOrder(
+                getIdService().generateOrderID(),
+                ebanking.model.enums.OrderType.BILL_PAYMENT,
+                getCurrentUser(),
+                source.getAccountNumber(),
+                businessAccount.getAccountNumber(),
+                amount,
+                description,
+                startDate,
+                frequencyDays
+        );
+        this.standingOrderDAO.insert(order);
+        return order;
+    }
+
+    // Get user's standing orders
+    public List<StandingOrder> getUserStandingOrders() {
+        User currentUser = getCurrentUser();
+        return this.standingOrderDAO.getEntities().stream()
+                .filter(order -> order.getOwner().getUserId().equals(currentUser.getUserId()))
+                .toList();
     }
 
 
@@ -371,6 +589,15 @@ public class BankService {
         this.accountDAO.save();
         this.billDAO.save();
         this.standingOrderDAO.save();
+    }
+
+
+    // Dont Use - Reset System (For Testing Only)
+    public void resetSystem() {
+        this.userDAO.getEntities().clear();
+        this.accountDAO.getEntities().clear();
+        this.billDAO.getEntities().clear();
+        this.standingOrderDAO.getEntities().clear();
     }
 
 }

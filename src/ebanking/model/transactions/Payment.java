@@ -57,20 +57,33 @@ public class Payment extends Transaction {
         bill.setIsPaid(true);
 
         // create statement for source account
-        Statement payer_record = new Statement(this.getDate(), this.getDescription(), -this.getAmount(), this.payerAccount.getBalance());
+        Statement payer_record = new Statement(
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                -this.getAmount(),
+                this.payerAccount.getBalance()
+        );
         this.payerAccount.addStatement(payer_record);
 
         // create fee record
         Statement fee_record = new Statement(
                 this.getDate(),
-                "Payment Fee",
+                this.getTime(),
+                "Προμήθεια Πληρωμής",
                 -PAYMENT_FEE,
                 this.payerAccount.getBalance()
         );
         this.payerAccount.addStatement(fee_record);
 
         // create statement for business account
-        Statement bill_record = new Statement(this.getDate(), this.getDescription(), this.getAmount(), this.billAccount.getBalance());
+        Statement bill_record = new Statement(
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                this.getAmount(),
+                this.billAccount.getBalance()
+        );
         this.billAccount.addStatement(bill_record);
 
         return true;

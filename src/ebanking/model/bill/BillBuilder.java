@@ -7,7 +7,7 @@ public class BillBuilder {
     public double amount;
     public String dueDate;
     public Business issuer;
-    public String payerIban;
+    public String payerUserId;
 
     public BillBuilder(String billId) {
         this.billId = billId;
@@ -28,8 +28,8 @@ public class BillBuilder {
         return this;
     }
 
-    public BillBuilder toPerson(String payerIban) {
-        this.payerIban = payerIban;
+    public BillBuilder toPerson(String payerUserId) {
+        this.payerUserId = payerUserId;
         return this;
     }
 
