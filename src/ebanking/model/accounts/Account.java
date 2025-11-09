@@ -78,8 +78,8 @@ public abstract class Account {
         // (Απλοποιημένος υπολογισμός, δεν λαμβάνει υπόψη σύνθετο τοκισμό)
         double dailyInterest = (this.balance * ANNUAL_INTEREST_RATE) / 365.0;
 
-        // 2. Εκτέλεση μόνο αν ο τόκος είναι 1 λεπτό (0.01) ή περισσότερο
-        if (dailyInterest >= 0.01) {
+        // 2. Εκτέλεση μόνο αν το υπόλοιπο είναι θετικό και ο τόκος > 0
+        if (this.balance > 0 && dailyInterest > 0) {
 
             // 3. Χρήση του Factory και του Command pattern
             // Δεν αλλάζουμε το balance απευθείας.
@@ -93,10 +93,11 @@ public abstract class Account {
             // 4. Η .execute() θα προσθέσει τα χρήματα ΚΑΙ
             // θα δημιουργήσει το Statement
             interestDeposit.execute();
-
-            // (Προαιρετικά, για να βλέπουμε τι γίνεται στο test)
-            System.out.println("      > Interest applied to " + this.accountNumber + ": +" + String.format("%.2f", dailyInterest));
         }
     }
 
+    @Override
+    public String toString() {
+        return accountNumber + " (" + String.format("%.2f €", balance) + ")";
+    }
 }

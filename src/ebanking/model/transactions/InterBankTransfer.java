@@ -7,13 +7,6 @@ import ebanking.model.statement.Statement;
 public class InterBankTransfer extends Transaction {
     private Account source;
     private String externalIban;
-
-    // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Σταθερά για το τέλος εμβάσματος ---
-    /**
-     * Σταθερή προμήθεια (τέλος) για την εκτέλεση εμβάσματος,
-     * υλοποιώντας την απαίτηση.
-     */
-
     private static final double INTERBANK_FEE = 1.50; // 1.50 EUR
 
     // connect with implementor gateway
@@ -67,6 +60,7 @@ public class InterBankTransfer extends Transaction {
             // add statement for that
             this.source.addStatement(new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     -this.getAmount(),
                     this.source.getBalance()
@@ -75,7 +69,8 @@ public class InterBankTransfer extends Transaction {
             this.source.removeBalance(INTERBANK_FEE);
             this.source.addStatement(new Statement(
                     this.getDate(),
-                    "Προμήθεια Εμβάσματος", // Ξεχωριστή αιτιολογία
+                    this.getTime(),
+                    "Προμήθεια Εμβάσματος",
                     -INTERBANK_FEE,
                     this.source.getBalance()
             ));

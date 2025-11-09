@@ -13,12 +13,13 @@ import java.util.List;
 
 public class BillDAO implements DAO<Bill, String> {
 
-    private final String FILE_PATH = "src/ebanking/data/bills.json";
+    private final String FILE_PATH;
     private static BillDAO instance;
     private final Gson gson;
     private List<Bill> bills;
 
     private BillDAO() {
+        this.FILE_PATH = DataPathHelper.getDataPath("bills.json");
         this.bills = new ArrayList<>();
 
         JsonDeserializer<User> userDeserializer = (json, typeOfT, context) -> {
@@ -39,13 +40,22 @@ public class BillDAO implements DAO<Bill, String> {
             double amount = obj.get("amount").getAsDouble();
             String dueDate = obj.get("dueDate").getAsString();
             Business issuer = context.deserialize(obj.get("issuer"), Business.class);
-            String payerIban = obj.get("payerIban").getAsString();
+            
+            // Handle both old (payerIban) and new (payerUserId) format for backward compatibility
+            String payerUserId;
+            if (obj.has("payerUserId")) {
+                payerUserId = obj.get("payerUserId").getAsString();
+            } else if (obj.has("payerIban")) {
+                payerUserId = obj.get("payerIban").getAsString();
+            } else {
+                payerUserId = "";
+            }
 
             Bill bill = new BillBuilder(billId)
                     .withAmount(amount)
                     .withDueDate(dueDate)
                     .fromBusiness(issuer)
-                    .toPerson(payerIban)
+                    .toPerson(payerUserId)
                     .build();
 
             bill.setIsPaid(obj.get("isPaid").getAsBoolean());
@@ -126,10 +136,10 @@ public class BillDAO implements DAO<Bill, String> {
     }
 
 
-    public List<Bill> getUnpaidBillsByPayerIban(String payerIban) {
+    public List<Bill> getUnpaidBillsByPayerUserId(String payerUserId) {
         List<Bill> unpaid = new ArrayList<>();
         for (Bill bill : this.bills) {
-            if (bill.getPayer().equals(payerIban) && !bill.getIsPaid()) {
+            if (bill.getPayerUserId().equals(payerUserId) && !bill.getIsPaid()) {
                 unpaid.add(bill);
             }
         }

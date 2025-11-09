@@ -1,5 +1,6 @@
 package ebanking.model.dao;
 
+import ebanking.model.users.Admin;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
@@ -11,25 +12,26 @@ import java.util.List;
 
 // Singleton DAO class for User entities
 public class UserDAO implements DAO<User, String> {
-    private final String FILE_PATH = "src/ebanking/data/users.json";
+    private final String FILE_PATH;
     private static UserDAO instance;
     private final Gson gson;
     private List<User> users;
 
     private UserDAO() {
+        this.FILE_PATH = DataPathHelper.getDataPath("users.json");
         this.users = new ArrayList<>();
 
         JsonDeserializer<User> deserializer = (json, typeOfT, context) -> {
             JsonObject jsonObject = json.getAsJsonObject();
 
-            // person or business
-            if (jsonObject.has("firstName"))
+            // determine type of object
+            if (jsonObject.get("userType").getAsString().equals("ADMIN"))
+                return context.deserialize(jsonObject, Admin.class);
+            else if (jsonObject.get("userType").getAsString().equals("PERSON"))
                 return context.deserialize(jsonObject, Person.class);
-            else if (jsonObject.has("businessName"))
+            else if (jsonObject.get("userType").getAsString().equals("BUSINESS"))
                 return context.deserialize(jsonObject, Business.class);
 
-            // else error
-            System.err.println("Could not deserialize User: Unknown type");
             return null;
         };
 

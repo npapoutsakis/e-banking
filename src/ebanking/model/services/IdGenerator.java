@@ -1,4 +1,4 @@
-package ebanking.model.utils;
+package ebanking.model.services;
 
 import ebanking.model.accounts.Account; // <-- Νέο Import
 import ebanking.model.bill.Bill;
@@ -34,7 +34,6 @@ public class IdGenerator {
      * Σκανάρει ΟΛΑ τα DAOs για να βρει τα τελευταία IDs.
      */
     private IdGenerator() {
-        // --- 1. Σκανάρισμα Users ---
         try {
             for (User user : UserDAO.getInstance().getEntities()) {
                 int id = Integer.parseInt(user.getUserId());
@@ -44,8 +43,6 @@ public class IdGenerator {
             System.err.println("IdGenerator Info: No numeric User IDs found to scan.");
         }
 
-        // --- 2. Σκανάρισμα Bills ---
-        // Pattern για να εξάγουμε μόνο νούμερα από τα IDs
         Pattern numberPattern = Pattern.compile("(\\d+)");
         try {
             for (Bill bill : BillDAO.getInstance().getEntities()) {
@@ -59,7 +56,6 @@ public class IdGenerator {
             System.err.println("IdGenerator Info: No numeric Bill IDs found to scan.");
         }
 
-        // --- 3. Σκανάρισμα StandingOrders ---
         try {
             for (StandingOrder order : StandingOrderDAO.getInstance().getEntities()) {
                 Matcher m = numberPattern.matcher(order.getOrderId());
@@ -68,11 +64,11 @@ public class IdGenerator {
                     if (id > lastOrderId) lastOrderId = id;
                 }
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             System.err.println("IdGenerator Info: No numeric Order IDs found to scan.");
         }
 
-        // --- 4. Σκανάρισμα Accounts (IBANs) ---
         try {
             for (Account acc : AccountDAO.getInstance().getEntities()) {
                 Matcher m = numberPattern.matcher(acc.getAccountNumber()); // π.χ. "PTUC000000000000001"
@@ -93,6 +89,13 @@ public class IdGenerator {
             instance = new IdGenerator();
         }
         return instance;
+    }
+
+    public void resetIDs() {
+        lastUserId = 1000;
+        lastBillId = 0;
+        lastOrderId = 0;
+        lastAccountNumber = 0L;
     }
 
     public String generateUserID() {

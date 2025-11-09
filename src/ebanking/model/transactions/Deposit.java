@@ -23,6 +23,7 @@ public class Deposit extends Transaction {
         if (result) {
             Statement statement = new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     this.getAmount(),
                     this.target.getBalance()

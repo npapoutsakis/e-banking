@@ -1,51 +1,91 @@
 package ebanking;
 
-import ebanking.controller.MainCliController;
-import ebanking.controller.gui.LoginController; // <-- Import τον GUI Controller
-import ebanking.model.services.BankingService;
+import ebanking.controllers.SwingController;
+import ebanking.controllers.TerminalController;
 
 import javax.swing.*;
-import java.util.Scanner;
 
+/**
+ * Main Entry Point for Bank of TUC E-Banking System
+ * PLH302 - Information Systems Design & Development
+ * Technical University of Crete
+ */
 public class Main {
-
     public static void main(String[] args) {
+        showModeSelectionDialog();
+    }
+
+    /**
+     * Show a dialog to select between GUI and Terminal modes
+     */
+    private static void showModeSelectionDialog() {
         try {
-            // Αυτή η γραμμή λέει στο Swing να "μιμηθεί"
-            // το τοπικό Look & Feel (Windows, macOS, Linux)
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
-            System.err.println("Failed to set system Look and Feel.");
+            // Continue with default look and feel
         }
-        BankingService bankingService = BankingService.getInstance();
 
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            System.out.println("\nΕφαρμογή τερματίζεται... Αποθήκευση δεδομένων.");
-            bankingService.shutdown();
-        }));
+        String[] options = {"GUI Mode", "Terminal Mode", "Cancel"};
+        int choice = JOptionPane.showOptionDialog(
+                null,
+                "Choose Mode:",
+                "Bank of TUC - Mode Selection",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
 
-        System.out.println("Επιλέξτε τρόπο λειτουργίας:");
-        System.out.println("1. Γραφικό Περιβάλλον (GUI)");
-        System.out.println("2. Γραμμή Εντολών (CLI)");
-
-        Scanner scanner = new Scanner(System.in);
-        String choice = scanner.nextLine();
-
-        if (choice.equals("1")) {
-            // --- ΕΚΚΙΝΗΣΗ ΤΟΥ GUI ---
-
-            // Η εκκίνηση του Swing πρέπει ΠΑΝΤΑ να γίνεται
-            // μέσα σε αυτό το ειδικό Thread (invokeLater)
-            javax.swing.SwingUtilities.invokeLater(() -> {
-                // Φτιάχνουμε τον *πρώτο* Controller,
-                // και αυτός αναλαμβάνει από 'δω και πέρα
-                new LoginController().start();
-            });
-
-        } else {
-            // --- ΕΚΚΙΝΗΣΗ ΤΟΥ CLI ---
-            MainCliController cliController = new MainCliController();
-            cliController.start();
+        switch (choice) {
+            case 0: // GUI Mode
+                startGUI();
+                break;
+            case 1: // Terminal Mode
+                startTerminal();
+                break;
+            default: // Cancel or close
+                System.out.println("Application cancelled by user.");
+                System.exit(0);
         }
     }
+
+    /**
+     * Start the application in GUI mode
+     */
+    private static void startGUI() {
+        SwingUtilities.invokeLater(() -> {
+            try {
+                SwingController controller = new SwingController();
+                controller.start();
+                System.out.println("GUI mode started successfully.");
+            } catch (Exception e) {
+                System.err.println("Error starting GUI mode: " + e.getMessage());
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Failed to start GUI mode:\n" + e.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                System.exit(1);
+            }
+        });
+    }
+
+    /**
+     * Start the application in Terminal mode
+     */
+    private static void startTerminal() {
+        try {
+            TerminalController controller = new TerminalController();
+            controller.start();
+            System.out.println("Terminal mode started successfully.");
+        } catch (Exception e) {
+            System.err.println("Error starting Terminal mode: " + e.getMessage());
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
 }

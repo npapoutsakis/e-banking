@@ -17,12 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AccountDAO implements DAO<Account, String> {
-    private final String FILE_PATH = "src/ebanking/data/accounts.json";
+    private final String FILE_PATH;
     private static AccountDAO instance;
     private List<Account> accounts;
     private final Gson gson;
 
     private AccountDAO() {
+        this.FILE_PATH = DataPathHelper.getDataPath("accounts.json");
         this.accounts = new ArrayList<>();
 
         JsonDeserializer<User> userDeserializer = (json, typeOfT, context) -> {
@@ -47,10 +48,22 @@ public class AccountDAO implements DAO<Account, String> {
             }
             return null;
         };
+        
+        // Backward compatibility for Statement - handle old format without time field
+        JsonDeserializer<ebanking.model.statement.Statement> statementDeserializer = (json, typeOfT, context) -> {
+            JsonObject obj = json.getAsJsonObject();
+            String date = obj.get("date").getAsString();
+            String time = obj.has("time") ? obj.get("time").getAsString() : "00:00:00"; // Default time for old data
+            String description = obj.get("description").getAsString();
+            double amount = obj.get("amount").getAsDouble();
+            double balanceAfter = obj.get("balanceAfter").getAsDouble();
+            return new ebanking.model.statement.Statement(date, time, description, amount, balanceAfter);
+        };
 
         this.gson = new GsonBuilder()
                 .registerTypeAdapter(Account.class, accountDeserializer)
                 .registerTypeAdapter(User.class, userDeserializer)
+                .registerTypeAdapter(ebanking.model.statement.Statement.class, statementDeserializer)
                 .setPrettyPrinting()
                 .create();
 

@@ -24,6 +24,7 @@ public class Withdrawal extends Transaction {
         if (result) {
             Statement statement = new Statement(
                     this.getDate(),
+                    this.getTime(),
                     this.getDescription(),
                     -this.getAmount(),
                     this.source.getBalance()

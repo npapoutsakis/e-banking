@@ -1,134 +1,72 @@
 package ebanking.model.orders;
 
-import ebanking.model.transactions.Transaction; // 1. Import το "Command"
+import ebanking.model.enums.OrderType;
+import ebanking.model.transactions.Transaction;
+import ebanking.model.transactions.TransactionFactory;
+import ebanking.model.accounts.Account;
+import ebanking.model.dao.AccountDAO;
+import ebanking.model.users.User;
 import java.time.LocalDate;
 
-/**
- * Υλοποιεί την Πάγια Εντολή, σύμφωνα με την εκφώνηση.
- *
- * Αυτή η κλάση είναι ένας "Invoker" στο πλαίσιο του Command Pattern.
- * "Κρατάει" (encapsulates) ένα αντικείμενο Transaction
- * και το εκτελεί σε τακτά χρονικά διαστήματα, όπως απαιτεί η
- * προσομοίωση του συστήματος.
- */
 public class StandingOrder {
-
-    // --- 1. ATTRIBUTES (Χαρακτηριστικά) ---
-
-    /**
-     * Μοναδικό ID για την πάγια εντολή (για χρήση από το DAO).
-     */
     private final String orderId;
-
-    /**
-     * Η συχνότητα επανάληψης σε ημέρες (π.χ. 30 για μηνιαία).
-     */
     private final int frequencyInDays;
-
-    /**
-     * Η ημερομηνία που ο χρήστης όρισε ως πρώτη εκτέλεση.
-     */
     private final LocalDate startDate;
-
-    /**
-     * Η *επόμενη* προγραμματισμένη ημερομηνία εκτέλεσης.
-     * Αυτό το πεδίο αλλάζει κάθε φορά που η εντολή εκτελείται.
-     */
     private LocalDate nextExecutionDate;
-
-    /**
-     * Σημαία (flag) που δείχνει αν η εντολή είναι ενεργή.
-     * Γίνεται false αν ο χρήστης την ακυρώσει ή αν αποτύχει (π.χ. λόγω υπολοίπου).
-     */
     private boolean isActive;
+    
+    // Store transaction parameters instead of Transaction object
+    private final OrderType orderType;
+    private final String sourceAccountNumber;
+    private final String destinationIdentifier; // IBAN for transfers, Bill ID for payments
+    private final double amount;
+    private final String description;
+    private final User owner; // Owner of the standing order
 
-    /**
-     * Η "καρδιά" του Command Pattern:
-     * Η αποθηκευμένη συναλλαγή (το "Command") που θα εκτελεστεί.
-     * Η StandingOrder δεν ξέρει τι είναι (Payment, SimpleTransfer, κλπ),
-     * ξέρει μόνο ότι έχει μια μέθοδο .execute().
-     */
-    private final Transaction transactionToExecute;
-
-    // --- 2. CONSTRUCTOR (Δημιουργία) ---
-
-    /**
-     * Constructor για τη δημιουργία μιας νέας πάγιας εντολής.
-     *
-     * @param orderId Ένα μοναδικό ID (π.χ. "so-001")
-     * @param transactionToExecute Το έτοιμο αντικείμενο Transaction (Command) προς εκτέλεση
-     * @param startDate Η ημερομηνία πρώτης εκτέλεσης
-     * @param frequencyInDays Η συχνότητα επανάληψης σε ημέρες (π.χ. 30)
-     */
-    public StandingOrder(String orderId, Transaction transactionToExecute, LocalDate startDate, int frequencyInDays) {
+    public StandingOrder(String orderId, OrderType orderType, User owner, 
+                        String sourceAccountNumber, String destinationIdentifier, 
+                        double amount, String description, 
+                        LocalDate startDate, int frequencyInDays) {
         this.orderId = orderId;
-        this.transactionToExecute = transactionToExecute;
+        this.orderType = orderType;
+        this.owner = owner;
+        this.sourceAccountNumber = sourceAccountNumber;
+        this.destinationIdentifier = destinationIdentifier;
+        this.amount = amount;
+        this.description = description;
         this.startDate = startDate;
         this.frequencyInDays = frequencyInDays;
-
-        // Αρχικοποίηση των μεταβλητών κατάστασης
-        this.nextExecutionDate = startDate; // Η πρώτη εκτέλεση είναι στην ημερομηνία έναρξης
-        this.isActive = true;           // Ξεκινάει ως ενεργή
+        this.nextExecutionDate = startDate;
+        this.isActive = true;
     }
 
-    // --- 3. LOGIC (Η Κύρια Λογική) ---
-
-    /**
-     * Αυτή είναι η βασική μέθοδος-λογική της κλάσης.
-     * Καλείται από την υπηρεσία προσομοίωσης (SimulationService)
-     * *κάθε μέρα* που περνάει.
-     *
-     * @param currentDate Η τρέχουσα ημερομηνία της προσομοίωσης
-     */
-    public void checkAndExecute(LocalDate currentDate) {
-
-        // Έλεγχος 1: Αν η εντολή είναι ανενεργή, μην κάνεις τίποτα.
-        if (!this.isActive) {
-            return;
-        }
-
-        // Έλεγχος 2: Έχει έρθει η ώρα;
-        // (Είναι η σημερινή ημερομηνία ίση ή μεταγενέστερη της προγραμματισμένης;)
-        if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
-
-            // Έλεγχος 3: Εκτέλεση του "Command"
-            boolean success = this.transactionToExecute.execute();
-
-            // Έλεγχος 4: Ενημέρωση κατάστασης
-            if (success) {
-                // Αν πέτυχε (π.χ. υπήρχε υπόλοιπο),
-                // προγραμμάτισε την επόμενη εκτέλεση.
-                updateNextExecutionDate();
-            } else {
-                // Αν απέτυχε (π.χ. ανεπαρκές υπόλοιπο),
-                // απενεργοποίησέ την για να μην προσπαθεί ξανά κάθε μέρα.
-                this.cancelOrder();
-            }
-        }
-    }
-
-    /**
-     * Βοηθητική μέθοδος που υπολογίζει την επόμενη ημερομηνία εκτέλεσης.
-     */
-    private void updateNextExecutionDate() {
-        this.nextExecutionDate = this.nextExecutionDate.plusDays(this.frequencyInDays);
-    }
-
-    /**
-     * Ακυρώνει (απενεργοποιεί) την πάγια εντολή.
-     */
-    public void cancelOrder() {
-        this.isActive = false;
-    }
-
-    // --- 4. GETTERS (Για τα DAOs και το View) ---
-
+    // Getters
     public String getOrderId() {
         return orderId;
     }
 
-    public Transaction getTransactionToExecute() {
-        return transactionToExecute;
+    public OrderType getOrderType() {
+        return orderType;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public String getSourceAccountNumber() {
+        return sourceAccountNumber;
+    }
+
+    public String getDestinationIdentifier() {
+        return destinationIdentifier;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public int getFrequencyInDays() {
@@ -146,4 +84,94 @@ public class StandingOrder {
     public boolean isActive() {
         return isActive;
     }
+
+
+    // Methods
+    public void checkAndExecute(LocalDate currentDate) {
+
+        if (!this.isActive) {
+            return;
+        }
+
+        if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
+            // Create fresh transaction based on order type
+            Transaction transaction = createTransaction(currentDate);
+            
+            if (transaction == null) {
+                System.out.println("    ✗ Order " + this.orderId + " FAILED (invalid accounts) - Cancelled");
+                this.cancelOrder();
+                return;
+            }
+            
+            boolean success = transaction.execute();
+            if (success) {
+                System.out.println("    → Order " + this.orderId + " executed: €" + 
+                                 String.format("%.2f", this.amount) + " | Next: " + 
+                                 this.nextExecutionDate.plusDays(this.frequencyInDays));
+                updateNextExecutionDate();
+            } else {
+                System.out.println("    ✗ Order " + this.orderId + " FAILED - Cancelled");
+                this.cancelOrder();
+            }
+        }
+    }
+
+    /**
+     * Creates a fresh transaction based on order type
+     */
+    private Transaction createTransaction(LocalDate currentDate) {
+        AccountDAO accountDAO = AccountDAO.getInstance();
+        Account sourceAccount = accountDAO.getEntity(this.sourceAccountNumber);
+        
+        if (sourceAccount == null) {
+            return null;
+        }
+
+        Transaction transaction = null;
+        
+        switch (this.orderType) {
+            case SIMPLE_TRANSFER:
+                Account destinationAccount = accountDAO.getEntity(this.destinationIdentifier);
+                if (destinationAccount != null) {
+                    transaction = TransactionFactory.createTransfer(
+                        sourceAccount, destinationAccount, this.amount, this.description
+                    );
+                }
+                break;
+                
+            case INTERBANK_TRANSFER:
+                transaction = TransactionFactory.createInterBankTransfer(
+                    sourceAccount, this.destinationIdentifier, this.amount, this.description
+                );
+                break;
+                
+            case BILL_PAYMENT:
+                // For recurring bill payments, we don't use actual Bill objects
+                // Instead, this represents a recurring payment to a business account
+                Account businessAccount = accountDAO.getEntity(this.destinationIdentifier);
+                if (businessAccount != null) {
+                    transaction = TransactionFactory.createTransfer(
+                        sourceAccount, businessAccount, this.amount, this.description
+                    );
+                }
+                break;
+        }
+        
+        // Set the transaction date and time to current simulation date
+        if (transaction != null) {
+            transaction.setDate(currentDate.toString());
+            transaction.setTime("00:00:00"); // Standing orders execute at midnight during simulation
+        }
+        
+        return transaction;
+    }
+
+    private void updateNextExecutionDate() {
+        this.nextExecutionDate = this.nextExecutionDate.plusDays(this.frequencyInDays);
+    }
+
+    public void cancelOrder() {
+        this.isActive = false;
+    }
+
 }

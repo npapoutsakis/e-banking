@@ -1,54 +1,30 @@
 [
   {
-    "billId": "bill-004",
-    "amount": 150.0,
-    "dueDate": "2025-12-01",
+    "billId": "bill-001",
+    "amount": 100.0,
+    "dueDate": "2025-11-24",
     "issuer": {
-      "businessName": "TUC Market",
-      "userId": "1008",
-      "username": "tuc_market",
-      "password": "pass456"
+      "businessName": "Power Company",
+      "userId": "1005",
+      "username": "deh",
+      "password": "123",
+      "userType": "BUSINESS"
     },
-    "payerIban": "PTUC000000000000007",
-    "isPaid": true
-  },
-  {
-    "billId": "bill-005",
-    "amount": 400.0,
-    "dueDate": "2025-11-10",
-    "issuer": {
-      "businessName": "TUC Market",
-      "userId": "1008",
-      "username": "tuc_market",
-      "password": "pass456"
-    },
-    "payerIban": "PTUC000000000000007",
-    "isPaid": true
-  },
-  {
-    "billId": "bill-006",
-    "amount": 4000.0,
-    "dueDate": "2021-10-10",
-    "issuer": {
-      "businessName": "TUC Market",
-      "userId": "1008",
-      "username": "tuc_market",
-      "password": "pass456"
-    },
-    "payerIban": "0",
+    "payerUserId": "1002",
     "isPaid": false
   },
   {
-    "billId": "bill-007",
-    "amount": 133.0,
-    "dueDate": "2025-12-12",
+    "billId": "bill-002",
+    "amount": 50.0,
+    "dueDate": "2025-11-19",
     "issuer": {
-      "businessName": "TUC Market",
-      "userId": "1008",
-      "username": "tuc_market",
-      "password": "pass456"
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
     },
-    "payerIban": "PTUC000000000000007",
-    "isPaid": true
+    "payerUserId": "1003",
+    "isPaid": false
   }
 ]
