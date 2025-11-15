@@ -54,6 +54,23 @@ public class BillPanel extends JPanel {
         }
 
         add(mainContent, BorderLayout.CENTER);
+        add(createFooter(), BorderLayout.SOUTH);
+    }
+    
+    private JPanel createFooter() {
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        footer.setBackground(new Color(248, 249, 250));
+        footer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        dateLabel.setForeground(new Color(108, 117, 125));
+        footer.add(dateLabel);
+        
+        return footer;
     }
 
     private JPanel createTopBar() {
@@ -70,7 +87,11 @@ public class BillPanel extends JPanel {
         titleLabel.setForeground(DARK_COLOR);
 
         JButton backButton = createButton("Back", PRIMARY_COLOR);
-        backButton.addActionListener(e -> controller.showDashboard());
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showDashboard();
+            }
+        });
 
         topBar.add(titleLabel, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -115,7 +136,11 @@ public class BillPanel extends JPanel {
         JButton browseButton = new JButton("Browse Users");
         browseButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         browseButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        browseButton.addActionListener(e -> showUserSelectionDialog(ibanField));
+        browseButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                showUserSelectionDialog(ibanField);
+            }
+        });
         ibanPanel.add(ibanField, BorderLayout.CENTER);
         ibanPanel.add(browseButton, BorderLayout.EAST);
         form.add(ibanPanel, gbc);
@@ -132,29 +157,41 @@ public class BillPanel extends JPanel {
 
         gbc.gridx = 1; gbc.gridy = 3;
         JButton createButton = createStyledButton("Create Bill", SUCCESS_COLOR);
-        createButton.addActionListener(e -> {
-            try {
-                double amount = Double.parseDouble(amountField.getText());
-                String iban = ibanField.getText().trim();
-                String date = dateField.getText().trim();
+        createButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                try {
+                    double amount = Double.parseDouble(amountField.getText());
+                    String iban = ibanField.getText().trim();
+                    String date = dateField.getText().trim();
 
-                if (iban.isEmpty() || date.isEmpty()) {
-                    controller.showErrorMessage("Please fill all fields.");
-                    return;
-                }
+                    if (iban.isEmpty() || date.isEmpty()) {
+                        controller.showErrorMessage("Please fill all fields.");
+                        return;
+                    }
+                    
+                    // Validate due date is not in the past
+                    java.time.LocalDate dueDate = java.time.LocalDate.parse(date);
+                    if (dueDate.isBefore(controller.getBankService().getSystemDate())) {
+                        controller.showErrorMessage("Due date cannot be before current system date (" + 
+                            controller.getBankService().getSystemDate() + ").");
+                        return;
+                    }
 
-                Bill bill = controller.getBankService().createNewBill(amount, iban, date);
-                if (bill != null) {
-                    controller.showSuccessMessage("Bill created: " + bill.getBillId());
-                    refreshData();
-                    amountField.setText("");
-                    ibanField.setText("");
-                    dateField.setText("2025-12-31");
-                } else {
-                    controller.showErrorMessage("Failed to create bill.");
+                    Bill bill = controller.getBankService().createNewBill(amount, iban, date);
+                    if (bill != null) {
+                        controller.showSuccessMessage("Bill created: " + bill.getBillId());
+                        refreshData();
+                        amountField.setText("");
+                        ibanField.setText("");
+                        dateField.setText(controller.getBankService().getSystemDate().toString());
+                    } else {
+                        controller.showErrorMessage("Failed to create bill.");
+                    }
+                } catch (NumberFormatException ex) {
+                    controller.showErrorMessage("Invalid amount format.");
+                } catch (java.time.format.DateTimeParseException ex) {
+                    controller.showErrorMessage("Invalid date format. Use YYYY-MM-DD.");
                 }
-            } catch (NumberFormatException ex) {
-                controller.showErrorMessage("Invalid amount format.");
             }
         });
         form.add(createButton, gbc);
@@ -533,9 +570,14 @@ public class BillPanel extends JPanel {
 
         List<Bill> bills;
         if (isIssuer) {
-            bills = controller.getBankService().getBillDAO().getEntities().stream()
-                    .filter(b -> b.getIssuer().getUserId().equals(user.getUserId()))
-                    .toList();
+            // Filter bills for this issuer
+            bills = new java.util.ArrayList<>();
+            List<Bill> allBills = controller.getBankService().getBillDAO().getEntities();
+            for (Bill b : allBills) {
+                if (b.getIssuer().getUserId().equals(user.getUserId())) {
+                    bills.add(b);
+                }
+            }
         } else {
             bills = controller.getBankService().getUserBills();
         }

@@ -41,6 +41,23 @@ public class StandingOrderPanel extends JPanel {
         split.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         add(split, BorderLayout.CENTER);
+        add(createFooter(), BorderLayout.SOUTH);
+    }
+    
+    private JPanel createFooter() {
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        footer.setBackground(new Color(248, 249, 250));
+        footer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        dateLabel.setForeground(new Color(108, 117, 125));
+        footer.add(dateLabel);
+        
+        return footer;
     }
 
     private JPanel createTopBar() {
@@ -56,7 +73,11 @@ public class StandingOrderPanel extends JPanel {
         title.setForeground(DARK_COLOR);
 
         JButton backButton = createButton("Back", PRIMARY_COLOR);
-        backButton.addActionListener(e -> controller.showDashboard());
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showDashboard();
+            }
+        });
 
         topBar.add(title, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -79,7 +100,8 @@ public class StandingOrderPanel extends JPanel {
         gbc.gridx = 0; gbc.gridy = 0;
         form.add(new JLabel("Order Type:"), gbc);
         gbc.gridx = 1;
-        String[] orderTypes = {"Simple Transfer", "Interbank Transfer", "Recurring Payment"};
+        // Only Simple Transfer and Interbank Transfer available
+        String[] orderTypes = new String[]{"Simple Transfer", "Interbank Transfer"};
         JComboBox<String> typeCombo = new JComboBox<>(orderTypes);
         typeCombo.setPreferredSize(new Dimension(250, 35));
         form.add(typeCombo, gbc);
@@ -88,9 +110,11 @@ public class StandingOrderPanel extends JPanel {
         form.add(new JLabel("From Account:"), gbc);
         gbc.gridx = 1;
         // Show account with balance
-        String[] accountsWithBalance = accounts.stream()
-                .map(acc -> acc.getAccountNumber() + " (Balance: €" + String.format("%.2f", acc.getBalance()) + ")")
-                .toArray(String[]::new);
+        String[] accountsWithBalance = new String[accounts.size()];
+        for (int i = 0; i < accounts.size(); i++) {
+            Account acc = accounts.get(i);
+            accountsWithBalance[i] = acc.getAccountNumber() + " (Balance: €" + String.format("%.2f", acc.getBalance()) + ")";
+        }
         JComboBox<String> sourceCombo = new JComboBox<>(accountsWithBalance);
         sourceCombo.setPreferredSize(new Dimension(250, 35));
         form.add(sourceCombo, gbc);
@@ -149,13 +173,8 @@ public class StandingOrderPanel extends JPanel {
             populateAccountComboExcluding(accountCombo, sourceAcc);
         }
         
-        // Bill selector for Recurring Payment
-        JComboBox<String> billCombo = new JComboBox<>();
-        billCombo.setPreferredSize(new Dimension(250, 35));
-        
         targetPanel.add(accountCombo, "accountCombo");
         targetPanel.add(targetField, "textField");
-        targetPanel.add(billCombo, "billCombo");
         
         // Show accountCombo by default (Simple Transfer is default)
         CardLayout cardLayout = (CardLayout) targetPanel.getLayout();
@@ -180,7 +199,7 @@ public class StandingOrderPanel extends JPanel {
         gbc.gridx = 0; gbc.gridy = 5;
         form.add(new JLabel("Start Date:"), gbc);
         gbc.gridx = 1;
-        JTextField dateField = new JTextField(LocalDate.now().toString(), 15);
+        JTextField dateField = new JTextField(controller.getBankService().getSystemDate().toString(), 15);
         dateField.setPreferredSize(new Dimension(250, 35));
         form.add(dateField, gbc);
 
@@ -190,6 +209,14 @@ public class StandingOrderPanel extends JPanel {
         JSpinner freqSpinner = new JSpinner(new SpinnerNumberModel(30, 1, 365, 1));
         freqSpinner.setPreferredSize(new Dimension(250, 35));
         form.add(freqSpinner, gbc);
+
+        gbc.gridx = 0; gbc.gridy = 7;
+        form.add(new JLabel("End Date (optional):"), gbc);
+        gbc.gridx = 1;
+        JTextField endDateField = new JTextField("", 15);
+        endDateField.setPreferredSize(new Dimension(250, 35));
+        endDateField.setToolTipText("Leave empty for indefinite, or enter YYYY-MM-DD");
+        form.add(endDateField, gbc);
 
         // Update label and fields based on order type
         typeCombo.addActionListener(e -> {
@@ -208,46 +235,12 @@ public class StandingOrderPanel extends JPanel {
             } else if (selectedIndex == 1) { // Interbank Transfer
                 targetLabel.setText("To External IBAN:");
                 cl.show(targetPanel, "textField");
-            } else { // Recurring Payment
-                targetLabel.setText("Select Bill/Business:");
-                cl.show(targetPanel, "billCombo");
-                
-                // Populate bill combo with user's unpaid bills
-                billCombo.removeAllItems();
-                List<ebanking.model.bill.Bill> bills = controller.getBankService().getUserBills();
-                if (bills.isEmpty()) {
-                    billCombo.addItem("No bills available");
-                } else {
-                    for (ebanking.model.bill.Bill bill : bills) {
-                        String businessName = bill.getIssuer().getBusinessName();
-                        String billInfo = String.format("%s - €%.2f (Due: %s)", 
-                            businessName, bill.getAmount(), bill.getDueDate());
-                        billCombo.addItem(billInfo);
-                    }
-                    
-                    // Auto-populate amount when bill is selected
-                    billCombo.addActionListener(billSelectEvent -> {
-                        int idx = billCombo.getSelectedIndex();
-                        if (idx >= 0 && idx < bills.size()) {
-                            ebanking.model.bill.Bill bill = bills.get(idx);
-                            amountField.setText(String.format("%.2f", bill.getAmount()));
-                            descField.setText("Recurring payment to " + bill.getIssuer().getBusinessName());
-                        }
-                    });
-                    
-                    // Set initial values from first bill
-                    if (!bills.isEmpty()) {
-                        ebanking.model.bill.Bill firstBill = bills.get(0);
-                        amountField.setText(String.format("%.2f", firstBill.getAmount()));
-                        descField.setText("Recurring payment to " + firstBill.getIssuer().getBusinessName());
-                    }
-                }
             }
             targetPanel.revalidate();
             targetPanel.repaint();
         });
 
-        gbc.gridx = 1; gbc.gridy = 7;
+        gbc.gridx = 1; gbc.gridy = 8;
         JButton createButton = createStyledButton("Create Order", SUCCESS_COLOR);
         createButton.addActionListener(e -> {
             try {
@@ -259,7 +252,28 @@ public class StandingOrderPanel extends JPanel {
                 double amount = Double.parseDouble(amountField.getText());
                 String desc = descField.getText();
                 LocalDate startDate = LocalDate.parse(dateField.getText());
+                LocalDate systemDate = controller.getBankService().getSystemDate();
                 int frequency = (int) freqSpinner.getValue();
+                
+                // Validate start date is not in the past
+                if (startDate.isBefore(systemDate)) {
+                    JOptionPane.showMessageDialog(this,
+                        "Start date cannot be before current system date (" + systemDate + ").",
+                        "Invalid Date",
+                        JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
+                // Parse optional end date
+                LocalDate endDate = null;
+                String endDateText = endDateField.getText().trim();
+                if (!endDateText.isEmpty()) {
+                    endDate = LocalDate.parse(endDateText);
+                    if (endDate.isBefore(startDate)) {
+                        controller.showErrorMessage("End date cannot be before start date.");
+                        return;
+                    }
+                }
 
                 Account source = controller.getBankService().getUserAccountById(sourceAcc);
                 StandingOrder order = null;
@@ -275,7 +289,7 @@ public class StandingOrderPanel extends JPanel {
                                 
                                 if (target != null) {
                                     order = controller.getBankService()
-                                            .createNewStandingOrder(source, target, amount, desc, startDate, frequency);
+                                            .createNewStandingOrder(source, target, amount, desc, startDate, frequency, endDate);
                                 } else {
                                     controller.showErrorMessage("Target account not found.");
                                     return;
@@ -295,50 +309,16 @@ public class StandingOrderPanel extends JPanel {
                             }
                             if (targetIban.length() >= 2) {
                                 order = controller.getBankService()
-                                        .createInterbankStandingOrder(source, targetIban, amount, desc, startDate, frequency);
+                                        .createInterbankStandingOrder(source, targetIban, amount, desc, startDate, frequency, endDate);
                             } else {
                                 controller.showErrorMessage("Invalid IBAN format.");
-                                return;
-                            }
-                            break;
-
-                        case 2: // Recurring Payment
-                            List<ebanking.model.bill.Bill> userBills = controller.getBankService().getUserBills();
-                            int selectedBillIndex = billCombo.getSelectedIndex();
-                            
-                            if (userBills.isEmpty() || selectedBillIndex < 0) {
-                                controller.showErrorMessage("Please select a valid bill.");
-                                return;
-                            }
-                            
-                            ebanking.model.bill.Bill selectedBill = userBills.get(selectedBillIndex);
-                            
-                            // Get the business account from the bill issuer
-                            List<Account> systemAccounts = controller.getBankService().getAccountDAO().getEntities();
-                            Account businessAccount = null;
-                            for (Account acc : systemAccounts) {
-                                if (acc.getOwner().getUserId().equals(selectedBill.getIssuer().getUserId())) {
-                                    businessAccount = acc;
-                                    break;
-                                }
-                            }
-                            
-                            if (businessAccount != null) {
-                                // Use the bill amount as default, but allow user override
-                                double recurringAmount = amount > 0 ? amount : selectedBill.getAmount();
-                                String recurringDesc = desc.isEmpty() ? 
-                                    "Recurring payment to " + selectedBill.getIssuer().getBusinessName() : desc;
-                                
-                                order = controller.getBankService()
-                                        .createRecurringPaymentOrder(source, businessAccount, recurringAmount, recurringDesc, startDate, frequency);
-                            } else {
-                                controller.showErrorMessage("Business account not found for selected bill.");
                                 return;
                             }
                             break;
                     }
 
                     if (order != null) {
+                        controller.getBankService().getStandingOrderDAO().save(); // Save to disk
                         controller.showSuccessMessage("Standing order created! ID: " + order.getOrderId());
                         refreshData();
                         amountField.setText("0.00");
@@ -408,19 +388,24 @@ public class StandingOrderPanel extends JPanel {
     public void refreshData() {
         tableModel.setRowCount(0);
 
-        // Get only current user's ACTIVE orders (filter out cancelled ones)
+        // Get only current user's orders
         List<StandingOrder> orders = controller.getBankService().getUserStandingOrders();
         for (StandingOrder order : orders) {
-            // Skip cancelled orders
-            if (!order.isActive()) {
-                continue;
-            }
-            
             String orderTypeDisplay = switch (order.getOrderType()) {
                 case SIMPLE_TRANSFER -> "Simple Transfer";
                 case INTERBANK_TRANSFER -> "Interbank Transfer";
                 case BILL_PAYMENT -> "Recurring Payment";
             };
+
+            // Determine status
+            String status;
+            if (order.isActive()) {
+                status = "ACTIVE";
+            } else if (order.getEndDate() != null && controller.getBankService().getSystemDate().isAfter(order.getEndDate())) {
+                status = "COMPLETED";
+            } else {
+                status = "CANCELLED";
+            }
 
             tableModel.addRow(new Object[]{
                     order.getOrderId(),
@@ -428,7 +413,7 @@ public class StandingOrderPanel extends JPanel {
                     String.format("€%.2f", order.getAmount()),
                     order.getNextExecutionDate().toString(),
                     order.getFrequencyInDays() + " days",
-                    "ACTIVE"
+                    status
             });
         }
     }

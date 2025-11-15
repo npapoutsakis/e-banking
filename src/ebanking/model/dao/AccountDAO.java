@@ -23,7 +23,7 @@ public class AccountDAO implements DAO<Account, String> {
     private final Gson gson;
 
     private AccountDAO() {
-        this.FILE_PATH = DataPathHelper.getDataPath("accounts.json");
+        this.FILE_PATH = "src/ebanking/data/accounts.json";
         this.accounts = new ArrayList<>();
 
         JsonDeserializer<User> userDeserializer = (json, typeOfT, context) -> {

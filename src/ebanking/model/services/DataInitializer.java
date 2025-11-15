@@ -54,7 +54,7 @@ public class DataInitializer {
         accountDAO.save();
         billDAO.save();
         standingOrderDAO.save();
-        System.out.println("✓ All data cleared");
+        System.out.println("All data cleared");
     }
     
     /**
@@ -104,7 +104,7 @@ public class DataInitializer {
             "admin"
         );
         userDAO.insert(admin);
-        System.out.println("✓ Created Admin: admin / admin");
+        System.out.println("Created Admin: admin / admin");
     }
     
     private Person createPersonalUser(String username, String password, String firstName, 
@@ -117,7 +117,7 @@ public class DataInitializer {
             lastName
         );
         userDAO.insert(person);
-        System.out.println("✓ Created Personal User: " + username + " / " + password + 
+        System.out.println("Created Personal User: " + username + " / " + password + 
                          " (" + firstName + " " + lastName + ")");
         return person;
     }
@@ -131,7 +131,7 @@ public class DataInitializer {
             businessName
         );
         userDAO.insert(business);
-        System.out.println("✓ Created Business User: " + username + " / " + password + 
+        System.out.println("Created Business User: " + username + " / " + password + 
                          " (" + businessName + ")");
         return business;
     }
@@ -169,7 +169,7 @@ public class DataInitializer {
             .withDueDate(dueDate.toString())
             .build();
         billDAO.insert(bill);
-        System.out.println("✓ Created Bill: " + description + " - €" + 
+        System.out.println("Created Bill: " + description + " - €" + 
                          String.format("%.2f", amount) + " (Due: " + dueDate + ")");
     }
     
@@ -188,7 +188,7 @@ public class DataInitializer {
             frequency
         );
         standingOrderDAO.insert(order);
-        System.out.println("✓ Created Standing Order: " + description + " - €" + 
+        System.out.println("Created Standing Order: " + description + " - €" + 
                          String.format("%.2f", amount) + " every " + frequency + " days");
     }
 
@@ -199,7 +199,7 @@ public class DataInitializer {
         accountDAO.save();
         billDAO.save();
         standingOrderDAO.save();
-        System.out.println("✓ All data saved successfully");
+        System.out.println("All data saved successfully");
     }
     
     private void printSummary() {
@@ -251,6 +251,6 @@ public class DataInitializer {
         // Initialize with sample data
         initializer.initializeSampleData();
         
-        System.out.println("\n✓ System is ready to use!");
+        System.out.println("\nSystem is ready to use!");
     }
 }

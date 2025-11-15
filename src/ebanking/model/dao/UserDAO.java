@@ -18,7 +18,7 @@ public class UserDAO implements DAO<User, String> {
     private List<User> users;
 
     private UserDAO() {
-        this.FILE_PATH = DataPathHelper.getDataPath("users.json");
+        this.FILE_PATH = "src/ebanking/data/users.json";
         this.users = new ArrayList<>();
 
         JsonDeserializer<User> deserializer = (json, typeOfT, context) -> {

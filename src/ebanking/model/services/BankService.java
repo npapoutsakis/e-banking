@@ -17,7 +17,6 @@ import ebanking.model.transactions.TransactionFactory;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +35,9 @@ public class BankService {
     private final IdGenerator idService;
     private final AuthenticationService authService;
     private final SimulationService simulationService;
+    
+    // System Clock - Global date tracker
+    private LocalDate systemDate;
 
 
     // Singleton, only one instance of BankService
@@ -50,6 +52,9 @@ public class BankService {
         this.idService = IdGenerator.getInstance();
         this.authService = AuthenticationService.getInstance();
         this.simulationService = new SimulationService();
+        
+        // Load system date from file (or use current date if file doesn't exist)
+        loadSystemDate();
     }
 
 
@@ -83,6 +88,75 @@ public class BankService {
     }
     public SimulationService getSimulationService() {
         return this.simulationService;
+    }
+    
+    // System Date Management
+    public LocalDate getSystemDate() {
+        return this.systemDate;
+    }
+    
+    public void setSystemDate(LocalDate date) {
+        this.systemDate = date;
+        // Update admin user object with new system date
+        updateAdminSystemDate();
+    }
+    
+    public void advanceSystemDate(int days) {
+        this.systemDate = this.systemDate.plusDays(days);
+        // Update admin user object with new system date
+        updateAdminSystemDate();
+    }
+    
+    // Update all admin users with current system date
+    private void updateAdminSystemDate() {
+        try {
+            for (User user : this.userDAO.getEntities()) {
+                if (user instanceof ebanking.model.users.Admin) {
+                    ebanking.model.users.Admin admin = (ebanking.model.users.Admin) user;
+                    admin.setSystemDate(this.systemDate.toString());
+                }
+            }
+        } catch (Exception e) {
+            // Silently ignore - don't disrupt simulation
+        }
+    }
+    
+    // Load system date from admin user
+    private void loadSystemDate() {
+        try {
+            // Find the first admin user
+            for (User user : this.userDAO.getEntities()) {
+                if (user instanceof ebanking.model.users.Admin) {
+                    ebanking.model.users.Admin admin = (ebanking.model.users.Admin) user;
+                    String dateStr = admin.getSystemDate();
+                    if (dateStr != null && !dateStr.isEmpty()) {
+                        this.systemDate = LocalDate.parse(dateStr);
+                        System.out.println("System date loaded: " + this.systemDate);
+                        return;
+                    }
+                }
+            }
+            // If no admin found or no date set, use current date
+            this.systemDate = LocalDate.now();
+        } catch (Exception e) {
+            System.err.println("Warning: Could not load system date, using current date");
+            this.systemDate = LocalDate.now();
+        }
+    }
+    
+    // Save system date to admin user
+    private void saveSystemDate() {
+        try {
+            // Update all admin users with current system date
+            for (User user : this.userDAO.getEntities()) {
+                if (user instanceof ebanking.model.users.Admin) {
+                    ebanking.model.users.Admin admin = (ebanking.model.users.Admin) user;
+                    admin.setSystemDate(this.systemDate.toString());
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Warning: Could not save system date");
+        }
     }
 
 
@@ -172,6 +246,40 @@ public class BankService {
             // Cannot delete admin users
             if (userToDelete.getUserType() == UserType.ADMIN) {
                 return false;
+            }
+            
+            // Check for unpaid bills if user is a person (payer)
+            if (userToDelete.getUserType() == UserType.PERSON) {
+                int unpaidCount = 0;
+                for (Bill bill : this.billDAO.getEntities()) {
+                    if (bill != null && bill.getPayerUserId() != null) {
+                        if (bill.getPayerUserId().equals(userId) && !bill.getIsPaid()) {
+                            unpaidCount++;
+                        }
+                    }
+                }
+                if (unpaidCount > 0) {
+                    System.out.println("[ERROR] Cannot delete user: User has " + unpaidCount + " unpaid bill(s)");
+                    System.out.println("   Please pay all bills before deleting this user.");
+                    return false;
+                }
+            }
+            
+            // Check for unpaid bills if user is a business (issuer)
+            if (userToDelete.getUserType() == UserType.BUSINESS) {
+                int unpaidCount = 0;
+                for (Bill bill : this.billDAO.getEntities()) {
+                    if (bill != null && bill.getIssuer() != null) {
+                        if (bill.getIssuer().getUserId().equals(userId) && !bill.getIsPaid()) {
+                            unpaidCount++;
+                        }
+                    }
+                }
+                if (unpaidCount > 0) {
+                    System.out.println("[ERROR] Cannot delete business: " + unpaidCount + " bill(s) issued are still unpaid");
+                    System.out.println("   Please wait for all bills to be paid before deleting this business.");
+                    return false;
+                }
             }
 
             // Step 1: Collect all account numbers owned by this user
@@ -438,6 +546,12 @@ public class BankService {
 
     // 3.4 Transfer between external Accounts
     public boolean initiateInterBankTransfer(Account sourceAccount, String externalAccountNumber, double amount, String description) {
+        // Validate amount is positive
+        if (amount <= 0) {
+            System.out.println("Error: Transfer amount must be positive.");
+            return false;
+        }
+        
         Transaction interBankTransaction = TransactionFactory.createInterBankTransfer(
                 sourceAccount,
                 externalAccountNumber,
@@ -489,6 +603,18 @@ public class BankService {
         if (currentUser.getUserType() != UserType.BUSINESS) {
             return null;
         }
+        
+        // Validate due date is not in the past
+        try {
+            LocalDate parsedDueDate = LocalDate.parse(dueDate);
+            if (parsedDueDate.isBefore(this.getSystemDate())) {
+                System.out.println("Error: Due date cannot be before current system date (" + this.getSystemDate() + ").");
+                return null;
+            }
+        } catch (Exception e) {
+            System.out.println("Error: Invalid due date format. Use YYYY-MM-DD.");
+            return null;
+        }
 
         Bill bill = new BillBuilder(getIdService().generateBillID())
                 .withAmount(amount)
@@ -504,7 +630,7 @@ public class BankService {
 
     // 5. Standing Order Related Methods
     // Create Simple Transfer Standing Order
-    public StandingOrder createNewStandingOrder(Account source, Account destination, double amount, String description, LocalDate startDate, int frequencyDays) {
+    public StandingOrder createNewStandingOrder(Account source, Account destination, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
         // Validate that source and destination accounts are different
         if (source.getAccountNumber().equals(destination.getAccountNumber())) {
             System.out.println("Error: Cannot create standing order to the same account.");
@@ -520,14 +646,15 @@ public class BankService {
                 amount,
                 description,
                 startDate,
-                frequencyDays
+                frequencyDays,
+                endDate
         );
         this.standingOrderDAO.insert(order);
         return order;
     }
 
     // Create Interbank Transfer Standing Order
-    public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, LocalDate startDate, int frequencyDays) {
+    public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
         StandingOrder order = new StandingOrder(
                 getIdService().generateOrderID(),
                 ebanking.model.enums.OrderType.INTERBANK_TRANSFER,
@@ -537,30 +664,35 @@ public class BankService {
                 amount,
                 description,
                 startDate,
-                frequencyDays
+                frequencyDays,
+                endDate
         );
         this.standingOrderDAO.insert(order);
         return order;
     }
 
     // Create Recurring Bill Payment Standing Order (to business account)
-    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyDays) {
+    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
         // Validate that source and business accounts are different
         if (source.getAccountNumber().equals(businessAccount.getAccountNumber())) {
             System.out.println("Error: Cannot create recurring payment to the same account.");
             return null;
         }
         
+        // Store business USER ID (not account number) so we can find all bills from this business
+        String businessUserId = businessAccount.getOwner().getUserId();
+        
         StandingOrder order = new StandingOrder(
                 getIdService().generateOrderID(),
                 ebanking.model.enums.OrderType.BILL_PAYMENT,
                 getCurrentUser(),
                 source.getAccountNumber(),
-                businessAccount.getAccountNumber(),
+                businessUserId, // Store business user ID to find their bills
                 amount,
                 description,
                 startDate,
-                frequencyDays
+                frequencyDays,
+                endDate
         );
         this.standingOrderDAO.insert(order);
         return order;
@@ -589,15 +721,39 @@ public class BankService {
         this.accountDAO.save();
         this.billDAO.save();
         this.standingOrderDAO.save();
+        this.saveSystemDate();
     }
 
 
-    // Dont Use - Reset System (For Testing Only)
-    public void resetSystem() {
-        this.userDAO.getEntities().clear();
+    // Clear all data except admin users (for admin use)
+    public void clearAllData() {
+        if (getCurrentUser().getUserType() != UserType.ADMIN) {
+            System.out.println("Error: Only admins can clear data.");
+            return;
+        }
+        
+        // Clear all accounts
         this.accountDAO.getEntities().clear();
+        
+        // Clear all bills
         this.billDAO.getEntities().clear();
+        
+        // Clear all standing orders
         this.standingOrderDAO.getEntities().clear();
+        
+        // Remove all non-admin users
+        this.userDAO.getEntities().removeIf(user -> user.getUserType() != UserType.ADMIN);
+        
+        // Reset system date to current date
+        this.setSystemDate(LocalDate.now());
+        
+        // Save all changes to disk
+        this.userDAO.save();
+        this.accountDAO.save();
+        this.billDAO.save();
+        this.standingOrderDAO.save();
+        
+        System.out.println("All data cleared (admin users preserved)");
     }
 
 }

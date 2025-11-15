@@ -110,6 +110,26 @@ public class DashboardPanel extends JPanel {
         mainContent.add(centerSplit, BorderLayout.CENTER);
 
         add(mainContent, BorderLayout.CENTER);
+        add(createFooter(), BorderLayout.SOUTH);
+    }
+    
+    /**
+     * Create footer with system date
+     */
+    private JPanel createFooter() {
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        footer.setBackground(new Color(248, 249, 250));
+        footer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        dateLabel.setForeground(new Color(108, 117, 125));
+        footer.add(dateLabel);
+        
+        return footer;
     }
 
     /**
@@ -130,7 +150,11 @@ public class DashboardPanel extends JPanel {
 
         // Logout button
         JButton logoutButton = createButton("Logout", DANGER_COLOR);
-        logoutButton.addActionListener(e -> controller.logout());
+        logoutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.logout();
+            }
+        });
 
         topBar.add(welcomeLabel, BorderLayout.WEST);
         topBar.add(logoutButton, BorderLayout.EAST);
@@ -147,7 +171,12 @@ public class DashboardPanel extends JPanel {
 
         // Get statistics
         List<Account> accounts = controller.getBankService().getUserAccounts();
-        double totalBalance = accounts.stream().mapToDouble(Account::getBalance).sum();
+        
+        // Calculate total balance
+        double totalBalance = 0;
+        for (Account account : accounts) {
+            totalBalance = totalBalance + account.getBalance();
+        }
         int accountCount = accounts.size();
 
         // Count unpaid bills (for Person users)
@@ -158,9 +187,10 @@ public class DashboardPanel extends JPanel {
         }
 
         // Count statements
-        int transactionCount = accounts.stream()
-                .mapToInt(acc -> acc.getStatements().size())
-                .sum();
+        int transactionCount = 0;
+        for (Account account : accounts) {
+            transactionCount = transactionCount + account.getStatements().size();
+        }
 
         // Create stat cards
         panel.add(createStatCard("Total Balance", String.format("€%.2f", totalBalance), SUCCESS_COLOR, "$"));
@@ -242,16 +272,32 @@ public class DashboardPanel extends JPanel {
 
         // Action buttons - using default system button style
         JButton accountsBtn = createActionButton("Manage Accounts", null);
-        accountsBtn.addActionListener(e -> controller.showAccountPanel());
+        accountsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showAccountPanel();
+            }
+        });
 
         JButton transactionsBtn = createActionButton("Transactions", null);
-        transactionsBtn.addActionListener(e -> controller.showTransactionPanel());
+        transactionsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showTransactionPanel();
+            }
+        });
 
         JButton billsBtn = createActionButton("Bills", null);
-        billsBtn.addActionListener(e -> controller.showBillPanel());
+        billsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showBillPanel();
+            }
+        });
 
         JButton ordersBtn = createActionButton("Standing Orders", null);
-        ordersBtn.addActionListener(e -> controller.showStandingOrderPanel());
+        ordersBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showStandingOrderPanel();
+            }
+        });
 
         panel.add(accountsBtn);
         panel.add(Box.createVerticalStrut(10));
@@ -298,12 +344,14 @@ public class DashboardPanel extends JPanel {
         }
         
         // Sort by date and time (most recent first)
-        allStatements.sort((s1, s2) -> {
-            int dateCompare = s2.getDate().compareTo(s1.getDate());
-            if (dateCompare != 0) {
-                return dateCompare;
+        allStatements.sort(new java.util.Comparator<ebanking.model.statement.Statement>() {
+            public int compare(ebanking.model.statement.Statement s1, ebanking.model.statement.Statement s2) {
+                int dateCompare = s2.getDate().compareTo(s1.getDate());
+                if (dateCompare != 0) {
+                    return dateCompare;
+                }
+                return s2.getTime().compareTo(s1.getTime());
             }
-            return s2.getTime().compareTo(s1.getTime());
         });
         
         // Display up to 10 most recent

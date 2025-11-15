@@ -47,8 +47,12 @@ public class SimulationPanel extends JPanel {
         title.setFont(new Font("Segoe UI", Font.BOLD, 24));
         title.setForeground(DARK_COLOR);
 
-        JButton backButton = createButton("← Back", PRIMARY_COLOR);
-        backButton.addActionListener(e -> controller.showAdminDashboard());
+        JButton backButton = createButton("Back", PRIMARY_COLOR);
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showAdminDashboard();
+            }
+        });
 
         topBar.add(title, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -68,7 +72,7 @@ public class SimulationPanel extends JPanel {
         gbc.gridx = 0; gbc.gridy = 0;
         panel.add(new JLabel("Start Date:"), gbc);
         gbc.gridx = 1;
-        JTextField dateField = new JTextField(LocalDate.now().toString(), 15);
+        JTextField dateField = new JTextField(controller.getBankService().getSystemDate().toString(), 15);
         dateField.setPreferredSize(new Dimension(200, 35));
         panel.add(dateField, gbc);
 
@@ -84,7 +88,17 @@ public class SimulationPanel extends JPanel {
         runButton.addActionListener(e -> {
             try {
                 LocalDate startDate = LocalDate.parse(dateField.getText());
+                LocalDate systemDate = controller.getBankService().getSystemDate();
                 int days = (int) daysSpinner.getValue();
+                
+                // Validate start date is not in the past
+                if (startDate.isBefore(systemDate)) {
+                    JOptionPane.showMessageDialog(this,
+                        "Start date cannot be before current system date (" + systemDate + ").",
+                        "Invalid Date",
+                        JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
 
                 outputArea.setText("Starting simulation...\n");
 
@@ -100,7 +114,11 @@ public class SimulationPanel extends JPanel {
                 System.setOut(old);
 
                 outputArea.setText(baos.toString());
-                controller.refreshDashboard(); // Refresh dashboard to show updated balances and transactions
+                controller.refreshAllPanels(); // Refresh all panels to show updated balances and transactions
+                
+                // Update start date field to current system date
+                dateField.setText(controller.getBankService().getSystemDate().toString());
+                
                 controller.showSuccessMessage("Simulation completed!");
 
             } catch (Exception ex) {

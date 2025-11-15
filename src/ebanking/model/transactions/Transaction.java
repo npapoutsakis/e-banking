@@ -1,6 +1,6 @@
 package ebanking.model.transactions;
 
-import java.time.LocalDate;
+import ebanking.model.services.BankService;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -15,7 +15,7 @@ public abstract class Transaction {
     public Transaction(double amount, String description) {
         this.amount = amount;
         this.description = description;
-        this.date = LocalDate.now().toString();
+        this.date = BankService.getInstance().getSystemDate().toString();
         this.time = LocalTime.now().format(TIME_FORMATTER);
     }
 
