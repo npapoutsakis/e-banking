@@ -40,6 +40,23 @@ public class TransactionPanel extends JPanel {
         tabbedPane.addTab("Inter-Bank", createInterBankPanel());
 
         add(tabbedPane, BorderLayout.CENTER);
+        add(createFooter(), BorderLayout.SOUTH);
+    }
+    
+    private JPanel createFooter() {
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        footer.setBackground(new Color(248, 249, 250));
+        footer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        dateLabel.setForeground(new Color(108, 117, 125));
+        footer.add(dateLabel);
+        
+        return footer;
     }
 
     private JPanel createTopBar() {
@@ -55,7 +72,11 @@ public class TransactionPanel extends JPanel {
         title.setForeground(DARK_COLOR);
 
         JButton backButton = createButton("Back", PRIMARY_COLOR);
-        backButton.addActionListener(e -> controller.showDashboard());
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showDashboard();
+            }
+        });
 
         topBar.add(title, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -102,24 +123,26 @@ public class TransactionPanel extends JPanel {
 
         gbc.gridx = 1; gbc.gridy = 4;
         JButton submitButton = createStyledButton("Deposit", SUCCESS_COLOR);
-        submitButton.addActionListener(e -> {
-            try {
-                String accSelection = (String) accountCombo.getSelectedItem();
-                // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
-                String acc = accSelection.split(" ")[0];
-                double amount = Double.parseDouble(amountField.getText());
-                Account account = controller.getBankService().getUserAccountById(acc);
+        submitButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                try {
+                    String accSelection = (String) accountCombo.getSelectedItem();
+                    // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
+                    String acc = accSelection.split(" ")[0];
+                    double amount = Double.parseDouble(amountField.getText());
+                    Account account = controller.getBankService().getUserAccountById(acc);
 
-                if (controller.getBankService().initiateDeposit(account, amount, descField.getText())) {
-                    controller.showSuccessMessage("Deposit successful! New balance: €" +
-                            String.format("%.2f", account.getBalance()));
-                    amountField.setText("0.00");
-                    controller.refreshDashboard(); // Refresh dashboard
-                } else {
-                    controller.showErrorMessage("Deposit failed.");
+                    if (controller.getBankService().initiateDeposit(account, amount, descField.getText())) {
+                        controller.showSuccessMessage("Deposit successful! New balance: €" +
+                                String.format("%.2f", account.getBalance()));
+                        amountField.setText("0.00");
+                        controller.refreshDashboard();
+                    } else {
+                        controller.showErrorMessage("Deposit failed.");
+                    }
+                } catch (Exception ex) {
+                    controller.showErrorMessage("Invalid input: " + ex.getMessage());
                 }
-            } catch (Exception ex) {
-                controller.showErrorMessage("Invalid input: " + ex.getMessage());
             }
         });
         panel.add(submitButton, gbc);
@@ -166,24 +189,26 @@ public class TransactionPanel extends JPanel {
 
         gbc.gridx = 1; gbc.gridy = 4;
         JButton submitButton = createStyledButton("Withdraw", WARNING_COLOR);
-        submitButton.addActionListener(e -> {
-            try {
-                String accSelection = (String) accountCombo.getSelectedItem();
-                // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
-                String acc = accSelection.split(" ")[0];
-                double amount = Double.parseDouble(amountField.getText());
-                Account account = controller.getBankService().getUserAccountById(acc);
+        submitButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                try {
+                    String accSelection = (String) accountCombo.getSelectedItem();
+                    // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
+                    String acc = accSelection.split(" ")[0];
+                    double amount = Double.parseDouble(amountField.getText());
+                    Account account = controller.getBankService().getUserAccountById(acc);
 
-                if (controller.getBankService().initiateWithdrawal(account, amount, descField.getText())) {
-                    controller.showSuccessMessage("Withdrawal successful! New balance: €" +
-                            String.format("%.2f", account.getBalance()));
-                    amountField.setText("0.00");
-                    controller.refreshDashboard(); // Refresh dashboard
-                } else {
-                    controller.showErrorMessage("Withdrawal failed. Insufficient funds.");
+                    if (controller.getBankService().initiateWithdrawal(account, amount, descField.getText())) {
+                        controller.showSuccessMessage("Withdrawal successful! New balance: €" +
+                                String.format("%.2f", account.getBalance()));
+                        amountField.setText("0.00");
+                        controller.refreshDashboard();
+                    } else {
+                        controller.showErrorMessage("Withdrawal failed. Insufficient funds.");
+                    }
+                } catch (Exception ex) {
+                    controller.showErrorMessage("Invalid input: " + ex.getMessage());
                 }
-            } catch (Exception ex) {
-                controller.showErrorMessage("Invalid input: " + ex.getMessage());
             }
         });
         panel.add(submitButton, gbc);
@@ -220,11 +245,13 @@ public class TransactionPanel extends JPanel {
         targetCombo.setPreferredSize(new Dimension(300, 35));
         
         // Add listener to source combo to update target combo (exclude source account)
-        sourceCombo.addActionListener(e -> {
-            String sourceSelection = (String) sourceCombo.getSelectedItem();
-            if (sourceSelection != null) {
-                String sourceAcc = sourceSelection.split(" ")[0];
-                refreshAllAccountsComboExcluding(targetCombo, sourceAcc);
+        sourceCombo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                String sourceSelection = (String) sourceCombo.getSelectedItem();
+                if (sourceSelection != null) {
+                    String sourceAcc = sourceSelection.split(" ")[0];
+                    refreshAllAccountsComboExcluding(targetCombo, sourceAcc);
+                }
             }
         });
         
@@ -253,35 +280,37 @@ public class TransactionPanel extends JPanel {
 
         gbc.gridx = 1; gbc.gridy = 5;
         JButton submitButton = createStyledButton("Transfer", PRIMARY_COLOR);
-        submitButton.addActionListener(e -> {
-            try {
-                String sourceSelection = (String) sourceCombo.getSelectedItem();
-                String targetSelection = (String) targetCombo.getSelectedItem();
-                
-                // Extract account numbers from formatted strings
-                String sourceAcc = sourceSelection.split(" ")[0];
-                String targetAcc = targetSelection.split(" ")[0];
-                
-                double amount = Double.parseDouble(amountField.getText());
+        submitButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                try {
+                    String sourceSelection = (String) sourceCombo.getSelectedItem();
+                    String targetSelection = (String) targetCombo.getSelectedItem();
+                    
+                    // Extract account numbers from formatted strings
+                    String sourceAcc = sourceSelection.split(" ")[0];
+                    String targetAcc = targetSelection.split(" ")[0];
+                    
+                    double amount = Double.parseDouble(amountField.getText());
 
-                Account source = controller.getBankService().getUserAccountById(sourceAcc);
-                Account target = controller.getBankService().getAccountDAO().getEntity(targetAcc);
+                    Account source = controller.getBankService().getUserAccountById(sourceAcc);
+                    Account target = controller.getBankService().getAccountDAO().getEntity(targetAcc);
 
-                if (target == null) {
-                    controller.showErrorMessage("Target account not found.");
-                    return;
+                    if (target == null) {
+                        controller.showErrorMessage("Target account not found.");
+                        return;
+                    }
+                    
+                    if (controller.getBankService().initiateSimpleTransfer(source, target, amount, descField.getText())) {
+                        controller.showSuccessMessage("Transfer successful! New balance: €" +
+                                String.format("%.2f", source.getBalance()));
+                        amountField.setText("0.00");
+                        controller.refreshDashboard();
+                    } else {
+                        controller.showErrorMessage("Transfer failed.");
+                    }
+                } catch (Exception ex) {
+                    controller.showErrorMessage("Invalid input: " + ex.getMessage());
                 }
-                
-                if (controller.getBankService().initiateSimpleTransfer(source, target, amount, descField.getText())) {
-                    controller.showSuccessMessage("Transfer successful! New balance: €" +
-                            String.format("%.2f", source.getBalance()));
-                    amountField.setText("0.00");
-                    controller.refreshDashboard(); // Refresh dashboard
-                } else {
-                    controller.showErrorMessage("Transfer failed.");
-                }
-            } catch (Exception ex) {
-                controller.showErrorMessage("Invalid input: " + ex.getMessage());
             }
         });
         panel.add(submitButton, gbc);
@@ -353,37 +382,39 @@ public class TransactionPanel extends JPanel {
 
         gbc.gridx = 1; gbc.gridy = 5;
         JButton submitButton = createStyledButton("Send Transfer", new Color(155, 89, 182));
-        submitButton.addActionListener(e -> {
-            try {
-                String sourceSelection = (String) sourceCombo.getSelectedItem();
-                // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
-                String sourceAcc = sourceSelection.split(" ")[0];
-                String iban = ibanField.getText().trim();
-                
-                // Check if it's not the placeholder text
-                if (iban.isEmpty() || iban.equals("e.g., GR1234567890 or US9876543210")) {
-                    controller.showErrorMessage("Please enter a valid external IBAN (GR for SEPA or US for SWIFT).");
-                    return;
+        submitButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                try {
+                    String sourceSelection = (String) sourceCombo.getSelectedItem();
+                    // Extract account number from "ACCOUNT123 (Balance: €100.00)" format
+                    String sourceAcc = sourceSelection.split(" ")[0];
+                    String iban = ibanField.getText().trim();
+                    
+                    // Check if it's not the placeholder text
+                    if (iban.isEmpty() || iban.equals("e.g., GR1234567890 or US9876543210")) {
+                        controller.showErrorMessage("Please enter a valid external IBAN (GR for SEPA or US for SWIFT).");
+                        return;
+                    }
+                    
+                    double amount = Double.parseDouble(amountField.getText());
+
+                    String gateway = iban.startsWith("GR") ? "SEPA" : "SWIFT";
+
+                    Account source = controller.getBankService().getUserAccountById(sourceAcc);
+
+                    if (controller.getBankService().initiateInterBankTransfer(source, iban, amount, descField.getText())) {
+                        controller.showSuccessMessage("Transfer successful via " + gateway + "!\nNew balance: €" +
+                                String.format("%.2f", source.getBalance()));
+                        amountField.setText("0.00");
+                        ibanField.setForeground(Color.GRAY);
+                        ibanField.setText("e.g., GR1234567890 or US9876543210");
+                        controller.refreshDashboard();
+                    } else {
+                        controller.showErrorMessage("Transfer failed.");
+                    }
+                } catch (Exception ex) {
+                    controller.showErrorMessage("Invalid input: " + ex.getMessage());
                 }
-                
-                double amount = Double.parseDouble(amountField.getText());
-
-                String gateway = iban.startsWith("GR") ? "SEPA" : "SWIFT";
-
-                Account source = controller.getBankService().getUserAccountById(sourceAcc);
-
-                if (controller.getBankService().initiateInterBankTransfer(source, iban, amount, descField.getText())) {
-                    controller.showSuccessMessage("Transfer successful via " + gateway + "!\nNew balance: €" +
-                            String.format("%.2f", source.getBalance()));
-                    amountField.setText("0.00");
-                    ibanField.setForeground(Color.GRAY);
-                    ibanField.setText("e.g., GR1234567890 or US9876543210");
-                    controller.refreshDashboard(); // Refresh dashboard
-                } else {
-                    controller.showErrorMessage("Transfer failed.");
-                }
-            } catch (Exception ex) {
-                controller.showErrorMessage("Invalid input: " + ex.getMessage());
             }
         });
         panel.add(submitButton, gbc);

@@ -115,15 +115,38 @@ public class LoginPanel extends JPanel {
         gbc.insets = new Insets(0, 30, 25, 30);
         card.add(passwordField, gbc);
 
+        // Buttons panel
+        JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 10, 0));
+        buttonPanel.setOpaque(false);
+        
         // Login button
         loginButton = createPrimaryButton("LOGIN");
-        loginButton.addActionListener(e -> handleLogin());
+        loginButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                handleLogin();
+            }
+        });
+        buttonPanel.add(loginButton);
+
+        // Exit button
+        JButton exitButton = createPrimaryButton("EXIT");
+        exitButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.exitApplication();
+            }
+        });
+        buttonPanel.add(exitButton);
+        
         gbc.gridy = 6;
         gbc.insets = new Insets(10, 30, 30, 30);
-        card.add(loginButton, gbc);
+        card.add(buttonPanel, gbc);
 
         // Add Enter key listener to password field
-        passwordField.addActionListener(e -> handleLogin());
+        passwordField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                handleLogin();
+            }
+        });
 
         return card;
     }

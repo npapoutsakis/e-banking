@@ -43,6 +43,12 @@ public class InterBankTransfer extends Transaction {
 
     @Override
     public boolean execute() {
+        // Validate amount is positive
+        if (this.amount <= 0) {
+            System.err.println("InterBank Transfer Failed: Amount must be positive");
+            return false;
+        }
+        
         // add extra fee
         double total = this.amount + INTERBANK_FEE;
 

@@ -58,6 +58,26 @@ public class AccountPanel extends JPanel {
         mainContent.add(createActionPanel(), BorderLayout.SOUTH);
 
         add(mainContent, BorderLayout.CENTER);
+        add(createFooter(), BorderLayout.SOUTH);
+    }
+    
+    /**
+     * Create footer with system date
+     */
+    private JPanel createFooter() {
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        footer.setBackground(new Color(248, 249, 250));
+        footer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        dateLabel.setForeground(new Color(108, 117, 125));
+        footer.add(dateLabel);
+        
+        return footer;
     }
 
     /**
@@ -78,7 +98,11 @@ public class AccountPanel extends JPanel {
 
         // Back button
         backButton = createButton("Back to Dashboard", PRIMARY_COLOR);
-        backButton.addActionListener(e -> controller.showDashboard());
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showDashboard();
+            }
+        });
 
         topBar.add(titleLabel, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -172,18 +196,32 @@ public class AccountPanel extends JPanel {
         panel.setBackground(LIGHT_BG);
 
         createButton = createStyledButton("+ Create Account", SUCCESS_COLOR);
-        createButton.addActionListener(e -> createAccount());
+        createButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                createAccount();
+            }
+        });
 
         viewStatementsButton = createStyledButton("View Statements", PRIMARY_COLOR);
-        viewStatementsButton.addActionListener(e -> viewStatements());
+        viewStatementsButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                viewStatements();
+            }
+        });
 
         deleteButton = createStyledButton("Delete Account", DANGER_COLOR);
-        deleteButton.addActionListener(e -> deleteAccount());
+        deleteButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                deleteAccount();
+            }
+        });
 
         // Add selection listener to enable/disable buttons
-        accountTable.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                updateButtonStates();
+        accountTable.getSelectionModel().addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent e) {
+                if (!e.getValueIsAdjusting()) {
+                    updateButtonStates();
+                }
             }
         });
 
@@ -359,7 +397,11 @@ public class AccountPanel extends JPanel {
 
         // Close button
         JButton closeButton = createStyledButton("Close", PRIMARY_COLOR);
-        closeButton.addActionListener(e -> dialog.dispose());
+        closeButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                dialog.dispose();
+            }
+        });
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(closeButton);
         panel.add(buttonPanel, BorderLayout.SOUTH);

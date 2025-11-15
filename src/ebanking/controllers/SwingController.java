@@ -144,6 +144,30 @@ public class SwingController {
             dashboardPanel.refresh();
         }
     }
+    
+    /**
+     * Refresh all panels to show updated data
+     */
+    public void refreshAllPanels() {
+        if (dashboardPanel != null) {
+            dashboardPanel.refresh();
+        }
+        if (accountPanel != null) {
+            accountPanel.refreshData();
+        }
+        if (transactionPanel != null) {
+            transactionPanel.refreshData();
+        }
+        if (billPanel != null) {
+            billPanel.refreshData();
+        }
+        if (standingOrderPanel != null) {
+            standingOrderPanel.refreshData();
+        }
+        if (adminPanel != null) {
+            adminPanel.refreshData();
+        }
+    }
 
     /**
      * Show admin dashboard
@@ -244,6 +268,13 @@ public class SwingController {
         bankService.shutdownSystem();
         System.exit(0);
     }
+    
+    /**
+     * Exit application (public method for EXIT button)
+     */
+    public void exitApplication() {
+        shutdown();
+    }
 
     /**
      * Get the BankService instance
@@ -313,8 +344,9 @@ public class SwingController {
      */
     public void start() {
         SwingUtilities.invokeLater(() -> {
-            // GUI is already initialized in constructor
-            // This method is here for consistency with CLI
+            mainFrame.setVisible(true);
+            mainFrame.toFront();
+            mainFrame.requestFocus();
         });
     }
 

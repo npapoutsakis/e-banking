@@ -22,7 +22,7 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
 
     // Private Constructor (Singleton)
     private StandingOrderDAO() {
-        this.FILE_PATH = DataPathHelper.getDataPath("standingOrders.json");
+        this.FILE_PATH = "src/ebanking/data/standingOrders.json";
         this.standingOrders = new ArrayList<>();
 
         // --- User Deserializer ---

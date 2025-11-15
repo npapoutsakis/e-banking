@@ -1,91 +1,57 @@
 package ebanking;
 
-import ebanking.controllers.SwingController;
-import ebanking.controllers.TerminalController;
-
-import javax.swing.*;
+import java.util.Scanner;
+import ebanking.controllers.*;
 
 /**
- * Main Entry Point for Bank of TUC E-Banking System
- * PLH302 - Information Systems Design & Development
- * Technical University of Crete
+ * Main Entry Point for the E-Banking Application
+ * 
+ * This application demonstrates object-oriented programming concepts:
+ * - MVC (Model-View-Controller) architecture
+ * - Inheritance and polymorphism (User types, Transaction types)
+ * - Data persistence with JSON
+ * - GUI and Terminal interfaces
  */
 public class Main {
     public static void main(String[] args) {
-        showModeSelectionDialog();
-    }
+        
+        // Create scanner for user input
+        Scanner scanner = new Scanner(System.in);
+        
+        // Display mode selection menu
+        System.out.println("Select Application Mode:");
+        System.out.println("1 - GUI Mode");
+        System.out.println("2 - Terminal Mode");
+        System.out.print("Enter choice: ");
 
-    /**
-     * Show a dialog to select between GUI and Terminal modes
-     */
-    private static void showModeSelectionDialog() {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            // Continue with default look and feel
-        }
-
-        String[] options = {"GUI Mode", "Terminal Mode", "Cancel"};
-        int choice = JOptionPane.showOptionDialog(
-                null,
-                "Choose Mode:",
-                "Bank of TUC - Mode Selection",
-                JOptionPane.DEFAULT_OPTION,
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                options,
-                options[0]
-        );
-
-        switch (choice) {
-            case 0: // GUI Mode
-                startGUI();
-                break;
-            case 1: // Terminal Mode
-                startTerminal();
-                break;
-            default: // Cancel or close
-                System.out.println("Application cancelled by user.");
-                System.exit(0);
-        }
-    }
-
-    /**
-     * Start the application in GUI mode
-     */
-    private static void startGUI() {
-        SwingUtilities.invokeLater(() -> {
+        // Get valid choice (1 or 2)
+        int choice = -1;
+        while (choice != 1 && choice != 2) {
             try {
-                SwingController controller = new SwingController();
-                controller.start();
-                System.out.println("GUI mode started successfully.");
-            } catch (Exception e) {
-                System.err.println("Error starting GUI mode: " + e.getMessage());
-                e.printStackTrace();
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Failed to start GUI mode:\n" + e.getMessage(),
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
-                System.exit(1);
+                choice = Integer.parseInt(scanner.nextLine());
+                if (choice != 1 && choice != 2) {
+                    System.out.print("Invalid choice. Please enter 1 or 2: ");
+                }
             }
-        });
-    }
-
-    /**
-     * Start the application in Terminal mode
-     */
-    private static void startTerminal() {
-        try {
-            TerminalController controller = new TerminalController();
-            controller.start();
-            System.out.println("Terminal mode started successfully.");
-        } catch (Exception e) {
-            System.err.println("Error starting Terminal mode: " + e.getMessage());
-            e.printStackTrace();
-            System.exit(1);
+            catch (NumberFormatException e) {
+                System.out.print("Invalid input. Please enter 1 or 2: ");
+            }
         }
-    }
 
+        // Start the appropriate controller based on user choice
+        switch(choice) {
+            case 1:
+                // Start GUI mode (Swing interface)
+                SwingController guiController = new SwingController();
+                guiController.start();
+                break;
+            case 2:
+                // Start Terminal mode (Command-line interface)
+                TerminalController cliController = new TerminalController();
+                cliController.start();
+                break;
+        }
+        
+        scanner.close();
+    }
 }

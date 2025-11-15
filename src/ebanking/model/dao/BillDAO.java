@@ -19,7 +19,7 @@ public class BillDAO implements DAO<Bill, String> {
     private List<Bill> bills;
 
     private BillDAO() {
-        this.FILE_PATH = DataPathHelper.getDataPath("bills.json");
+        this.FILE_PATH = "src/ebanking/data/bills.json";
         this.bills = new ArrayList<>();
 
         JsonDeserializer<User> userDeserializer = (json, typeOfT, context) -> {

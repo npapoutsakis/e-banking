@@ -42,20 +42,49 @@ public class AdminPanel extends JPanel {
                 BorderFactory.createEmptyBorder(15, 20, 15, 20)
         ));
 
+        JPanel leftPanel = new JPanel(new BorderLayout());
+        leftPanel.setBackground(Color.WHITE);
+        
         JLabel title = new JLabel("Admin Panel");
         title.setFont(new Font("Segoe UI", Font.BOLD, 24));
         title.setForeground(DARK_COLOR);
+        
+        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dateLabel.setForeground(new Color(52, 73, 94));
+        
+        leftPanel.add(title, BorderLayout.NORTH);
+        leftPanel.add(dateLabel, BorderLayout.SOUTH);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JButton clearDataButton = createButton("Clear All Data", new Color(230, 126, 34));
+        clearDataButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                if (controller.showConfirmDialog("Clear all data? This will delete all users (except admins), accounts, bills, and standing orders. This action cannot be undone!")) {
+                    controller.getBankService().clearAllData();
+                    controller.showSuccessMessage("All data cleared successfully!");
+                    refreshData();
+                }
+            }
+        });
         JButton simulationButton = createButton("Run Simulation", PRIMARY_COLOR);
-        simulationButton.addActionListener(e -> controller.showSimulationPanel());
+        simulationButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.showSimulationPanel();
+            }
+        });
         JButton logoutButton = createButton("Logout", new Color(231, 76, 60));
-        logoutButton.addActionListener(e -> controller.logout());
+        logoutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                controller.logout();
+            }
+        });
 
+        buttonPanel.add(clearDataButton);
         buttonPanel.add(simulationButton);
         buttonPanel.add(logoutButton);
 
-        topBar.add(title, BorderLayout.WEST);
+        topBar.add(leftPanel, BorderLayout.WEST);
         topBar.add(buttonPanel, BorderLayout.EAST);
 
         return topBar;
@@ -107,17 +136,21 @@ public class AdminPanel extends JPanel {
         buttonPanel.setBackground(Color.WHITE);
 
         JButton createUserButton = createStyledButton("+ Create User", new Color(46, 204, 113));
-        createUserButton.addActionListener(e -> createUser(model));
+        createUserButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                createUser(model);
+            }
+        });
 
         JButton deleteUserButton = createStyledButton("Delete User", new Color(231, 76, 60));
-        deleteUserButton.addActionListener(e -> deleteUser(table, model));
-
-        JButton refreshButton = createStyledButton("Refresh", PRIMARY_COLOR);
-        refreshButton.addActionListener(e -> refreshUsersTable(model));
+        deleteUserButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                deleteUser(table, model);
+            }
+        });
 
         buttonPanel.add(createUserButton);
         buttonPanel.add(deleteUserButton);
-        buttonPanel.add(refreshButton);
 
         panel.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -125,25 +158,60 @@ public class AdminPanel extends JPanel {
     }
 
     private JPanel createAccountsPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBackground(Color.WHITE);
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        String[] columnNames = {"Account Number", "Owner", "Balance (€)"};
-        DefaultTableModel model = new DefaultTableModel(columnNames, 0);
+        String[] columnNames = {"Account Number", "Owner", "Balance (€)", "Type"};
+        DefaultTableModel model = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
         controller.getBankService().getAccountDAO().getEntities().forEach(acc -> {
             model.addRow(new Object[]{
                     acc.getAccountNumber(),
                     acc.getOwner().getUsername(),
-                    String.format("%.2f", acc.getBalance())
+                    String.format("%.2f", acc.getBalance()),
+                    acc.getClass().getSimpleName()
             });
         });
 
         JTable table = new JTable(model);
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         table.setRowHeight(35);
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        table.getTableHeader().setBackground(LIGHT_BG);
 
-        panel.add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(table);
+        panel.add(scrollPane, BorderLayout.CENTER);
+
+        // Buttons panel
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        buttonPanel.setBackground(Color.WHITE);
+
+        JButton createAccountButton = createStyledButton("+ Create Account", new Color(46, 204, 113));
+        createAccountButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                createAccountForUser(model);
+            }
+        });
+
+        JButton deleteAccountButton = createStyledButton("Delete Account", new Color(231, 76, 60));
+        deleteAccountButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                deleteAccountForUser(table, model);
+            }
+        });
+
+        buttonPanel.add(createAccountButton);
+        buttonPanel.add(deleteAccountButton);
+
+        panel.add(buttonPanel, BorderLayout.SOUTH);
+
         return panel;
     }
 
@@ -179,11 +247,20 @@ public class AdminPanel extends JPanel {
         DefaultTableModel model = new DefaultTableModel(columnNames, 0);
 
         controller.getBankService().getStandingOrderDAO().getEntities().forEach(order -> {
+            String status;
+            if (order.isActive()) {
+                status = "ACTIVE";
+            } else if (order.getEndDate() != null && controller.getBankService().getSystemDate().isAfter(order.getEndDate())) {
+                status = "COMPLETED";
+            } else {
+                status = "CANCELLED";
+            }
+            
             model.addRow(new Object[]{
                     order.getOrderId(),
                     order.getNextExecutionDate(),
                     order.getFrequencyInDays() + " days",
-                    order.isActive() ? "ACTIVE" : "CANCELLED"
+                    status
             });
         });
 
@@ -193,6 +270,14 @@ public class AdminPanel extends JPanel {
 
         panel.add(new JScrollPane(table), BorderLayout.CENTER);
         return panel;
+    }
+
+    public void refreshData() {
+        // Remove all components and rebuild the panel
+        removeAll();
+        initializeComponents();
+        revalidate();
+        repaint();
     }
 
     private JButton createButton(String text, Color color) {
@@ -391,8 +476,12 @@ public class AdminPanel extends JPanel {
                             JOptionPane.INFORMATION_MESSAGE);
                 } else {
                     JOptionPane.showMessageDialog(this,
-                            "Failed to delete user. Check console for details.",
-                            "Error",
+                            "Failed to delete user.\n\n" +
+                            "Possible reasons:\n" +
+                            "- User has unpaid bills\n" +
+                            "- Business has issued unpaid bills\n\n" +
+                            "Please check the console for details.",
+                            "Cannot Delete User",
                             JOptionPane.ERROR_MESSAGE);
                 }
             } catch (Exception ex) {
@@ -425,6 +514,169 @@ public class AdminPanel extends JPanel {
                 details = business.getBusinessName();
             }
             model.addRow(new Object[]{user.getUserId(), user.getUsername(), user.getUserType(), details});
+        });
+    }
+
+    private void createAccountForUser(DefaultTableModel model) {
+        // Get all non-admin users
+        java.util.List<ebanking.model.users.User> users = new java.util.ArrayList<>();
+        controller.getBankService().getUserDAO().getEntities().forEach(user -> {
+            if (user.getUserType() != ebanking.model.enums.UserType.ADMIN) {
+                users.add(user);
+            }
+        });
+
+        if (users.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "No users available. Create a user first.",
+                    "No Users",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Create selection dialog
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // User selection
+        gbc.gridx = 0; gbc.gridy = 0;
+        panel.add(new JLabel("Select User:"), gbc);
+        gbc.gridx = 1;
+        String[] userOptions = users.stream()
+                .map(u -> u.getUserId() + " - " + u.getUsername())
+                .toArray(String[]::new);
+        JComboBox<String> userCombo = new JComboBox<>(userOptions);
+        panel.add(userCombo, gbc);
+
+        // Initial balance
+        gbc.gridx = 0; gbc.gridy = 1;
+        panel.add(new JLabel("Initial Balance (€):"), gbc);
+        gbc.gridx = 1;
+        JTextField balanceField = new JTextField(15);
+        balanceField.setText("0.00");
+        panel.add(balanceField, gbc);
+
+        int result = JOptionPane.showConfirmDialog(
+                this,
+                panel,
+                "Create Account for User",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (result == JOptionPane.OK_OPTION) {
+            try {
+                int selectedIndex = userCombo.getSelectedIndex();
+                ebanking.model.users.User selectedUser = users.get(selectedIndex);
+                double initialBalance = Double.parseDouble(balanceField.getText().trim());
+
+                if (initialBalance < 0) {
+                    JOptionPane.showMessageDialog(this,
+                            "Initial balance cannot be negative.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                // Set session user temporarily
+                controller.getBankService().getAuthService().setSessionUser(selectedUser);
+                
+                // Create account
+                ebanking.model.accounts.Account newAccount = 
+                    controller.getBankService().createUserAccount(initialBalance);
+
+                if (newAccount != null) {
+                    controller.getBankService().getAccountDAO().save();
+                    refreshAccountsTable(model);
+                    JOptionPane.showMessageDialog(this,
+                            "Account created successfully!\nAccount Number: " + newAccount.getAccountNumber(),
+                            "Success",
+                            JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "Failed to create account.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Invalid balance amount.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    private void deleteAccountForUser(JTable table, DefaultTableModel model) {
+        int selectedRow = table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select an account to delete.",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String accountNumber = (String) model.getValueAt(selectedRow, 0);
+        String ownerUsername = (String) model.getValueAt(selectedRow, 1);
+
+        // Find the account
+        ebanking.model.accounts.Account accountToDelete = null;
+        for (ebanking.model.accounts.Account acc : controller.getBankService().getAccountDAO().getEntities()) {
+            if (acc.getAccountNumber().equals(accountNumber)) {
+                accountToDelete = acc;
+                break;
+            }
+        }
+
+        if (accountToDelete == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Account not found.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Check if balance is zero
+        if (accountToDelete.getBalance() > 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Cannot delete account with positive balance.\n" +
+                    "Current balance: €" + String.format("%.2f", accountToDelete.getBalance()),
+                    "Cannot Delete",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to delete account '" + accountNumber + "'?\n" +
+                "Owner: " + ownerUsername + "\n" +
+                "This action cannot be undone.",
+                "Confirm Deletion",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            controller.getBankService().getAccountDAO().getEntities().remove(accountToDelete);
+            controller.getBankService().getAccountDAO().save();
+            refreshAccountsTable(model);
+            JOptionPane.showMessageDialog(this,
+                    "Account deleted successfully.",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+    private void refreshAccountsTable(DefaultTableModel model) {
+        model.setRowCount(0);
+        controller.getBankService().getAccountDAO().getEntities().forEach(acc -> {
+            model.addRow(new Object[]{
+                    acc.getAccountNumber(),
+                    acc.getOwner().getUsername(),
+                    String.format("%.2f", acc.getBalance()),
+                    acc.getClass().getSimpleName()
+            });
         });
     }
 }

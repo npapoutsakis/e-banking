@@ -1,9 +1,12 @@
 package ebanking.model.accounts;
 
+import ebanking.model.services.BankService;
 import ebanking.model.statement.Statement;
 import ebanking.model.transactions.Transaction;
 import ebanking.model.transactions.TransactionFactory;
 import ebanking.model.users.User;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,13 +15,28 @@ public abstract class Account {
     protected User owner;
     protected double balance;
     private final List<Statement> statements;
-    private static final double ANNUAL_INTEREST_RATE = 0.01; // 1%
+    private static final double ANNUAL_INTEREST_RATE = 0.10; // 10%
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     public Account(String accountNumber, User owner, double initialBalance) {
         this.owner = owner;
         this.balance = initialBalance;
         this.accountNumber = accountNumber;
         this.statements = new ArrayList<>();
+        
+        // Create opening balance statement if initial deposit is positive
+        if (initialBalance > 0) {
+            String date = BankService.getInstance().getSystemDate().toString();
+            String time = LocalTime.now().format(TIME_FORMATTER);
+            Statement openingStatement = new Statement(
+                date,
+                time,
+                "Opening Balance",
+                initialBalance,
+                initialBalance
+            );
+            this.statements.add(openingStatement);
+        }
     }
 
     // Getters and Setters
