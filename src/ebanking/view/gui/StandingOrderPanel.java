@@ -95,17 +95,13 @@ public class StandingOrderPanel extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         List<Account> accounts = controller.getBankService().getUserAccounts();
-        ebanking.model.users.User currentUser = controller.getBankService().getCurrentUser();
-        boolean isPersonUser = currentUser.getUserType() == ebanking.model.enums.UserType.PERSON;
 
         // Order Type Selection
         gbc.gridx = 0; gbc.gridy = 0;
         form.add(new JLabel("Order Type:"), gbc);
         gbc.gridx = 1;
-        // Recurring Payment only available for person users (they pay bills)
-        String[] orderTypes = isPersonUser ? 
-            new String[]{"Simple Transfer", "Interbank Transfer", "Recurring Payment"} :
-            new String[]{"Simple Transfer", "Interbank Transfer"};
+        // Only Simple Transfer and Interbank Transfer available
+        String[] orderTypes = new String[]{"Simple Transfer", "Interbank Transfer"};
         JComboBox<String> typeCombo = new JComboBox<>(orderTypes);
         typeCombo.setPreferredSize(new Dimension(250, 35));
         form.add(typeCombo, gbc);
@@ -177,13 +173,8 @@ public class StandingOrderPanel extends JPanel {
             populateAccountComboExcluding(accountCombo, sourceAcc);
         }
         
-        // Bill selector for Recurring Payment
-        JComboBox<String> billCombo = new JComboBox<>();
-        billCombo.setPreferredSize(new Dimension(250, 35));
-        
         targetPanel.add(accountCombo, "accountCombo");
         targetPanel.add(targetField, "textField");
-        targetPanel.add(billCombo, "billCombo");
         
         // Show accountCombo by default (Simple Transfer is default)
         CardLayout cardLayout = (CardLayout) targetPanel.getLayout();
@@ -244,40 +235,6 @@ public class StandingOrderPanel extends JPanel {
             } else if (selectedIndex == 1) { // Interbank Transfer
                 targetLabel.setText("To External IBAN:");
                 cl.show(targetPanel, "textField");
-            } else { // Recurring Payment
-                targetLabel.setText("Select Bill/Business:");
-                cl.show(targetPanel, "billCombo");
-                
-                // Populate bill combo with user's unpaid bills
-                billCombo.removeAllItems();
-                List<ebanking.model.bill.Bill> bills = controller.getBankService().getUserBills();
-                if (bills.isEmpty()) {
-                    billCombo.addItem("No bills available");
-                } else {
-                    for (ebanking.model.bill.Bill bill : bills) {
-                        String businessName = bill.getIssuer().getBusinessName();
-                        String billInfo = String.format("%s - €%.2f (Due: %s)", 
-                            businessName, bill.getAmount(), bill.getDueDate());
-                        billCombo.addItem(billInfo);
-                    }
-                    
-                    // Auto-populate amount when bill is selected
-                    billCombo.addActionListener(billSelectEvent -> {
-                        int idx = billCombo.getSelectedIndex();
-                        if (idx >= 0 && idx < bills.size()) {
-                            ebanking.model.bill.Bill bill = bills.get(idx);
-                            amountField.setText(String.format("%.2f", bill.getAmount()));
-                            descField.setText("Recurring payment to " + bill.getIssuer().getBusinessName());
-                        }
-                    });
-                    
-                    // Set initial values from first bill
-                    if (!bills.isEmpty()) {
-                        ebanking.model.bill.Bill firstBill = bills.get(0);
-                        amountField.setText(String.format("%.2f", firstBill.getAmount()));
-                        descField.setText("Recurring payment to " + firstBill.getIssuer().getBusinessName());
-                    }
-                }
             }
             targetPanel.revalidate();
             targetPanel.repaint();
@@ -355,41 +312,6 @@ public class StandingOrderPanel extends JPanel {
                                         .createInterbankStandingOrder(source, targetIban, amount, desc, startDate, frequency, endDate);
                             } else {
                                 controller.showErrorMessage("Invalid IBAN format.");
-                                return;
-                            }
-                            break;
-
-                        case 2: // Recurring Payment
-                            List<ebanking.model.bill.Bill> userBills = controller.getBankService().getUserBills();
-                            int selectedBillIndex = billCombo.getSelectedIndex();
-                            
-                            if (userBills.isEmpty() || selectedBillIndex < 0) {
-                                controller.showErrorMessage("Please select a valid bill.");
-                                return;
-                            }
-                            
-                            ebanking.model.bill.Bill selectedBill = userBills.get(selectedBillIndex);
-                            
-                            // Get the business account from the bill issuer
-                            List<Account> systemAccounts = controller.getBankService().getAccountDAO().getEntities();
-                            Account businessAccount = null;
-                            for (Account acc : systemAccounts) {
-                                if (acc.getOwner().getUserId().equals(selectedBill.getIssuer().getUserId())) {
-                                    businessAccount = acc;
-                                    break;
-                                }
-                            }
-                            
-                            if (businessAccount != null) {
-                                // Use the bill amount as default, but allow user override
-                                double recurringAmount = amount > 0 ? amount : selectedBill.getAmount();
-                                String recurringDesc = desc.isEmpty() ? 
-                                    "Recurring payment to " + selectedBill.getIssuer().getBusinessName() : desc;
-                                
-                                order = controller.getBankService()
-                                        .createRecurringPaymentOrder(source, businessAccount, recurringAmount, recurringDesc, startDate, frequency, endDate);
-                            } else {
-                                controller.showErrorMessage("Business account not found for selected bill.");
                                 return;
                             }
                             break;

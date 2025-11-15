@@ -690,14 +690,9 @@ public class TerminalController {
         
         if (!checkHasAccounts()) return;
         
-        boolean isPersonUser = currentUser.getUserType() == ebanking.model.enums.UserType.PERSON;
-        
         view.showMessage("[#] ", "Order Types:");
         view.showMessage("[#] ", "1. Simple Transfer (Internal)");
         view.showMessage("[#] ", "2. Inter-Bank Transfer");
-        if (isPersonUser) {
-            view.showMessage("[#] ", "3. Bill Payment");
-        }
         
         String typeChoice = view.getInput("Enter type: ");
         OrderType orderType = null;
@@ -706,8 +701,6 @@ public class TerminalController {
             orderType = OrderType.SIMPLE_TRANSFER;
         } else if (typeChoice.equals("2")) {
             orderType = OrderType.INTERBANK_TRANSFER;
-        } else if (typeChoice.equals("3") && isPersonUser) {
-            orderType = OrderType.BILL_PAYMENT;
         }
         
         if (orderType == null) {
@@ -777,45 +770,6 @@ public class TerminalController {
             } else if (orderType == OrderType.INTERBANK_TRANSFER) {
                 String destinationIban = view.getInput("Enter destination IBAN: ");
                 order = model.createInterbankStandingOrder(sourceAccount, destinationIban, amount, description, startDate, frequency, endDate);
-                
-            } else if (orderType == OrderType.BILL_PAYMENT) {
-                // Find unpaid bills for current user
-                List<Bill> unpaidBills = new ArrayList<>();
-                List<Bill> allBills = model.getBillDAO().getEntities();
-                
-                for (Bill bill : allBills) {
-                    if (bill.getPayerUserId().equals(currentUser.getUserId()) && !bill.getIsPaid()) {
-                        unpaidBills.add(bill);
-                    }
-                }
-                
-                if (unpaidBills.isEmpty()) {
-                    view.showMessage("[!] ", "No unpaid bills found.");
-                } else {
-                    view.displayBills(unpaidBills);
-                    Bill bill = findBillById(view.getInput("\nEnter bill ID: "));
-                    
-                    if (bill == null || !bill.getPayerUserId().equals(currentUser.getUserId())) {
-                        view.showMessage("[-] ", "Bill not found or access denied.");
-                    } else {
-                        // Find issuer's account
-                        Account issuerAccount = null;
-                        List<Account> allAccounts = model.getAccountDAO().getEntities();
-                        
-                        for (Account acc : allAccounts) {
-                            if (acc.getOwner().getUserId().equals(bill.getIssuer().getUserId())) {
-                                issuerAccount = acc;
-                                break;
-                            }
-                        }
-                        
-                        if (issuerAccount == null) {
-                            view.showMessage("[-] ", "Issuer account not found.");
-                        } else {
-                            order = model.createRecurringPaymentOrder(sourceAccount, issuerAccount, amount, description, startDate, frequency, endDate);
-                        }
-                    }
-                }
             }
             
             if (order != null) {
