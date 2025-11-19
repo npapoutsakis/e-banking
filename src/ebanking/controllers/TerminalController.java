@@ -27,13 +27,8 @@ import java.util.List;
  */
 public class TerminalController {
 
-    // Model: Handles business logic and data
     private BankService model;
-    
-    // View: Handles display and user input
     private TerminalView view;
-    
-    // Current logged-in user
     private User currentUser;
 
     /**
@@ -42,6 +37,7 @@ public class TerminalController {
     public TerminalController() {
         this.model = BankService.getInstance();  // Get single instance (Singleton pattern)
         this.view = new TerminalView();
+        this.currentUser = this.model.getCurrentUser();
     }
     
     /**
@@ -208,7 +204,7 @@ public class TerminalController {
             return;
         }
         
-        currentUser = this.model.getAuthService().getSessionUser();
+        currentUser = this.model.getCurrentUser();
         switch (currentUser.getUserType()) {
             case PERSON:
                 handlePersonMenu();

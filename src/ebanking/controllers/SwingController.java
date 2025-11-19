@@ -155,9 +155,6 @@ public class SwingController {
         if (accountPanel != null) {
             accountPanel.refreshData();
         }
-        if (transactionPanel != null) {
-            transactionPanel.refreshData();
-        }
         if (billPanel != null) {
             billPanel.refreshData();
         }
@@ -196,7 +193,6 @@ public class SwingController {
     public void showTransactionPanel() {
         mainFrame.getContentPane().removeAll();
         mainFrame.getContentPane().add(transactionPanel);
-        transactionPanel.refreshData();
         mainFrame.revalidate();
         mainFrame.repaint();
     }

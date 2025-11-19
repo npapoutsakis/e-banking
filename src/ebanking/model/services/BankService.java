@@ -194,7 +194,7 @@ public class BankService {
         // Check if username already exists
         for (User user : this.userDAO.getEntities()) {
             if (user.getUsername().equals(username)) {
-                return null; // Username already exists
+                return null;
             }
         }
 

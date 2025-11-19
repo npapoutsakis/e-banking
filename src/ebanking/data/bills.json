@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "billId": "bill-001",
+    "amount": 111.0,
+    "dueDate": "2025-12-31",
+    "issuer": {
+      "businessName": "qwer",
+      "userId": "1003",
+      "username": "qwer",
+      "password": "qwer",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": false
+  }
+]

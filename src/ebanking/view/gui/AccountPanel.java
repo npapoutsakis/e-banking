@@ -21,19 +21,11 @@ public class AccountPanel extends JPanel {
     private DefaultTableModel tableModel;
     private JButton backButton, createButton, deleteButton, viewStatementsButton;
 
-    // Color scheme
-    private static final Color PRIMARY_COLOR = new Color(41, 128, 185);
-    private static final Color SUCCESS_COLOR = new Color(46, 204, 113);
-    private static final Color DANGER_COLOR = new Color(231, 76, 60);
-    private static final Color DARK_COLOR = new Color(44, 62, 80);
-    private static final Color LIGHT_BG = new Color(245, 247, 250);
-
     public AccountPanel(SwingController controller, User user) {
         this.controller = controller;
         this.user = user;
 
         setLayout(new BorderLayout());
-        setBackground(LIGHT_BG);
 
         initializeComponents();
         refreshData();
@@ -43,41 +35,15 @@ public class AccountPanel extends JPanel {
      * Initialize all components
      */
     private void initializeComponents() {
-        // Top bar
         add(createTopBar(), BorderLayout.NORTH);
 
-        // Main content
-        JPanel mainContent = new JPanel(new BorderLayout(15, 15));
-        mainContent.setBackground(LIGHT_BG);
-        mainContent.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel mainContent = new JPanel(new BorderLayout(10, 10));
+        mainContent.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Table panel
         mainContent.add(createTablePanel(), BorderLayout.CENTER);
-
-        // Action buttons panel
         mainContent.add(createActionPanel(), BorderLayout.SOUTH);
 
         add(mainContent, BorderLayout.CENTER);
-        add(createFooter(), BorderLayout.SOUTH);
-    }
-    
-    /**
-     * Create footer with system date
-     */
-    private JPanel createFooter() {
-        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        footer.setBackground(new Color(248, 249, 250));
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
-        
-        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
-        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        dateLabel.setForeground(new Color(108, 117, 125));
-        footer.add(dateLabel);
-        
-        return footer;
     }
 
     /**
@@ -85,19 +51,11 @@ public class AccountPanel extends JPanel {
      */
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
-        topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LIGHT_BG),
-                BorderFactory.createEmptyBorder(15, 20, 15, 20)
-        ));
+        topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Title
         JLabel titleLabel = new JLabel("Account Management");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        titleLabel.setForeground(DARK_COLOR);
 
-        // Back button
-        backButton = createButton("Back to Dashboard", PRIMARY_COLOR);
+        backButton = new JButton("Back to Dashboard");
         backButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 controller.showDashboard();
@@ -115,14 +73,9 @@ public class AccountPanel extends JPanel {
      */
     private JPanel createTablePanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Table title
         JLabel tableTitle = new JLabel("Your Accounts");
-        tableTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        tableTitle.setForeground(DARK_COLOR);
-        tableTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
         panel.add(tableTitle, BorderLayout.NORTH);
 
         // Create table
@@ -135,54 +88,9 @@ public class AccountPanel extends JPanel {
         };
 
         accountTable = new JTable(tableModel);
-        accountTable.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        accountTable.setRowHeight(40);
         accountTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        accountTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        accountTable.getTableHeader().setBackground(LIGHT_BG);
-        accountTable.getTableHeader().setForeground(DARK_COLOR);
-        accountTable.setShowGrid(false);
-        accountTable.setIntercellSpacing(new Dimension(0, 0));
-
-        // Custom renderer for balance column (right-aligned and colored)
-        accountTable.getColumnModel().getColumn(2).setCellRenderer(new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value,
-                                                           boolean isSelected, boolean hasFocus, int row, int column) {
-                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                setHorizontalAlignment(JLabel.RIGHT);
-                setFont(new Font("Segoe UI", Font.BOLD, 13));
-                if (!isSelected) {
-                    setForeground(SUCCESS_COLOR);
-                }
-                return c;
-            }
-        });
-
-        // Custom renderer for alternating row colors
-        accountTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value,
-                                                           boolean isSelected, boolean hasFocus, int row, int column) {
-                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-
-                if (!isSelected) {
-                    if (row % 2 == 0) {
-                        c.setBackground(Color.WHITE);
-                    } else {
-                        c.setBackground(new Color(250, 250, 250));
-                    }
-                } else {
-                    c.setBackground(new Color(220, 235, 255));
-                }
-
-                setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-                return c;
-            }
-        });
 
         JScrollPane scrollPane = new JScrollPane(accountTable);
-        scrollPane.setBorder(BorderFactory.createLineBorder(LIGHT_BG));
         panel.add(scrollPane, BorderLayout.CENTER);
 
         return panel;
@@ -192,24 +100,25 @@ public class AccountPanel extends JPanel {
      * Create action buttons panel
      */
     private JPanel createActionPanel() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        panel.setBackground(LIGHT_BG);
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        createButton = createStyledButton("+ Create Account", SUCCESS_COLOR);
+        createButton = new JButton("+ Create Account");
         createButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 createAccount();
             }
         });
 
-        viewStatementsButton = createStyledButton("View Statements", PRIMARY_COLOR);
+        viewStatementsButton = new JButton("View Statements");
+        viewStatementsButton.setEnabled(false);
         viewStatementsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 viewStatements();
             }
         });
 
-        deleteButton = createStyledButton("Delete Account", DANGER_COLOR);
+        deleteButton = new JButton("Delete Account");
+        deleteButton.setEnabled(false);
         deleteButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 deleteAccount();
@@ -260,15 +169,6 @@ public class AccountPanel extends JPanel {
         boolean hasSelection = accountTable.getSelectedRow() != -1;
         viewStatementsButton.setEnabled(hasSelection);
         deleteButton.setEnabled(hasSelection);
-        
-        // Update button appearance when disabled
-        if (!hasSelection) {
-            viewStatementsButton.setBackground(PRIMARY_COLOR.darker().darker());
-            deleteButton.setBackground(DANGER_COLOR.darker().darker());
-        } else {
-            viewStatementsButton.setBackground(PRIMARY_COLOR);
-            deleteButton.setBackground(DANGER_COLOR);
-        }
     }
 
     /**
@@ -359,7 +259,6 @@ public class AccountPanel extends JPanel {
                 "Account: " + account.getAccountNumber() +
                         " | Balance: €" + String.format("%.2f", account.getBalance())
         );
-        headerLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
         panel.add(headerLabel, BorderLayout.NORTH);
 
         // Table
@@ -372,9 +271,6 @@ public class AccountPanel extends JPanel {
         };
 
         JTable stmtTable = new JTable(stmtModel);
-        stmtTable.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        stmtTable.setRowHeight(35);
-        stmtTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
 
         List<Statement> statements = account.getStatements();
         for (Statement stmt : statements) {
@@ -388,7 +284,6 @@ public class AccountPanel extends JPanel {
 
         if (statements.isEmpty()) {
             JLabel noDataLabel = new JLabel("No transactions yet", SwingConstants.CENTER);
-            noDataLabel.setForeground(Color.GRAY);
             panel.add(noDataLabel, BorderLayout.CENTER);
         } else {
             JScrollPane scrollPane = new JScrollPane(stmtTable);
@@ -396,7 +291,7 @@ public class AccountPanel extends JPanel {
         }
 
         // Close button
-        JButton closeButton = createStyledButton("Close", PRIMARY_COLOR);
+        JButton closeButton = new JButton("Close");
         closeButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 dialog.dispose();
@@ -441,27 +336,4 @@ public class AccountPanel extends JPanel {
         }
     }
 
-    /**
-     * Create simple button
-     */
-    private JButton createButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(200, 35));
-
-        return button;
-    }
-
-    /**
-     * Create styled button
-     */
-    private JButton createStyledButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(180, 40));
-
-        return button;
-    }
 }

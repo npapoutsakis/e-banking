@@ -10,24 +10,17 @@ public class SimulationPanel extends JPanel {
     private final SwingController controller;
     private JTextArea outputArea;
 
-    private static final Color PRIMARY_COLOR = new Color(41, 128, 185);
-    private static final Color SUCCESS_COLOR = new Color(46, 204, 113);
-    private static final Color LIGHT_BG = new Color(245, 247, 250);
-    private static final Color DARK_COLOR = new Color(44, 62, 80);
-
     public SimulationPanel(SwingController controller) {
         this.controller = controller;
         setLayout(new BorderLayout());
-        setBackground(LIGHT_BG);
         initializeComponents();
     }
 
     private void initializeComponents() {
         add(createTopBar(), BorderLayout.NORTH);
 
-        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
-        mainPanel.setBackground(LIGHT_BG);
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         mainPanel.add(createInputPanel(), BorderLayout.NORTH);
         mainPanel.add(createOutputPanel(), BorderLayout.CENTER);
@@ -37,17 +30,11 @@ public class SimulationPanel extends JPanel {
 
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
-        topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LIGHT_BG),
-                BorderFactory.createEmptyBorder(15, 20, 15, 20)
-        ));
+        topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel title = new JLabel("Standing Orders Simulation");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        title.setForeground(DARK_COLOR);
 
-        JButton backButton = createButton("Back", PRIMARY_COLOR);
+        JButton backButton = new JButton("Back");
         backButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 controller.showAdminDashboard();
@@ -62,7 +49,6 @@ public class SimulationPanel extends JPanel {
 
     private JPanel createInputPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.WHITE);
         panel.setBorder(BorderFactory.createTitledBorder("Simulation Parameters"));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -73,18 +59,16 @@ public class SimulationPanel extends JPanel {
         panel.add(new JLabel("Start Date:"), gbc);
         gbc.gridx = 1;
         JTextField dateField = new JTextField(controller.getBankService().getSystemDate().toString(), 15);
-        dateField.setPreferredSize(new Dimension(200, 35));
         panel.add(dateField, gbc);
 
         gbc.gridx = 0; gbc.gridy = 1;
         panel.add(new JLabel("Days to Simulate:"), gbc);
         gbc.gridx = 1;
         JSpinner daysSpinner = new JSpinner(new SpinnerNumberModel(30, 1, 365, 1));
-        daysSpinner.setPreferredSize(new Dimension(200, 35));
         panel.add(daysSpinner, gbc);
 
         gbc.gridx = 1; gbc.gridy = 2;
-        JButton runButton = createStyledButton("Run Simulation", SUCCESS_COLOR);
+        JButton runButton = new JButton("Run Simulation");
         runButton.addActionListener(e -> {
             try {
                 LocalDate startDate = LocalDate.parse(dateField.getText());
@@ -132,12 +116,10 @@ public class SimulationPanel extends JPanel {
 
     private JPanel createOutputPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder("Output"));
+        panel.setBorder(BorderFactory.createTitledBorder("Simulation Output"));
 
-        outputArea = new JTextArea();
+        outputArea = new JTextArea(10, 50);
         outputArea.setEditable(false);
-        outputArea.setFont(new Font("Consolas", Font.PLAIN, 12));
         outputArea.setText("Simulation output will appear here...\n");
 
         JScrollPane scrollPane = new JScrollPane(outputArea);
@@ -146,18 +128,4 @@ public class SimulationPanel extends JPanel {
         return panel;
     }
 
-    private JButton createButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return button;
-    }
-
-    private JButton createStyledButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(200, 40));
-        return button;
-    }
 }

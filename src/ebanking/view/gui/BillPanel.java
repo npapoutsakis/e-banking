@@ -17,20 +17,11 @@ public class BillPanel extends JPanel {
     private JTable billTable;
     private DefaultTableModel tableModel;
 
-    private static final Color PRIMARY_COLOR = new Color(41, 128, 185);
-    private static final Color SUCCESS_COLOR = new Color(46, 204, 113);
-    private static final Color DANGER_COLOR = new Color(231, 76, 60);
-    private static final Color LIGHT_BG = new Color(245, 247, 250);
-    private static final Color DARK_COLOR = new Color(44, 62, 80);
-
     public BillPanel(SwingController controller, User user, boolean isIssuer) {
         this.controller = controller;
         this.user = user;
         this.isIssuer = isIssuer;
-
         setLayout(new BorderLayout());
-        setBackground(LIGHT_BG);
-
         initializeComponents();
         refreshData();
     }
@@ -38,15 +29,13 @@ public class BillPanel extends JPanel {
     private void initializeComponents() {
         add(createTopBar(), BorderLayout.NORTH);
 
-        JPanel mainContent = new JPanel(new BorderLayout(15, 15));
-        mainContent.setBackground(LIGHT_BG);
-        mainContent.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel mainContent = new JPanel(new BorderLayout(10, 10));
+        mainContent.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         if (isIssuer) {
             JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT,
                     createBillForm(), createTablePanel());
             split.setResizeWeight(0.4);
-            split.setBorder(null);
             mainContent.add(split, BorderLayout.CENTER);
         } else {
             mainContent.add(createTablePanel(), BorderLayout.CENTER);
@@ -54,44 +43,17 @@ public class BillPanel extends JPanel {
         }
 
         add(mainContent, BorderLayout.CENTER);
-        add(createFooter(), BorderLayout.SOUTH);
-    }
-    
-    private JPanel createFooter() {
-        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        footer.setBackground(new Color(248, 249, 250));
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
-        
-        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
-        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        dateLabel.setForeground(new Color(108, 117, 125));
-        footer.add(dateLabel);
-        
-        return footer;
     }
 
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
-        topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LIGHT_BG),
-                BorderFactory.createEmptyBorder(15, 20, 15, 20)
-        ));
-
+        topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         String title = isIssuer ? "Bill Management" : "My Bills";
         JLabel titleLabel = new JLabel(title);
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        titleLabel.setForeground(DARK_COLOR);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 16));
 
-        JButton backButton = createButton("Back", PRIMARY_COLOR);
-        backButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                controller.showDashboard();
-            }
-        });
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> controller.showDashboard());
 
         topBar.add(titleLabel, BorderLayout.WEST);
         topBar.add(backButton, BorderLayout.EAST);
@@ -101,62 +63,39 @@ public class BillPanel extends JPanel {
 
     private JPanel createBillForm() {
         JPanel form = new JPanel(new GridBagLayout());
-        form.setBackground(Color.WHITE);
-        form.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(LIGHT_BG, 2),
-                "Create New Bill",
-                0, 0,
-                new Font("Segoe UI", Font.BOLD, 14)
-        ));
-
+        form.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         gbc.gridx = 0; gbc.gridy = 0;
-        JLabel amtLabel = new JLabel("Amount (€):");
-        amtLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        form.add(amtLabel, gbc);
+        form.add(new JLabel("Amount (€):"), gbc);
 
         gbc.gridx = 1;
         JTextField amountField = new JTextField(15);
-        amountField.setPreferredSize(new Dimension(0, 35));
         form.add(amountField, gbc);
 
         gbc.gridx = 0; gbc.gridy = 1;
-        JLabel ibanLabel = new JLabel("Payer IBAN:");
-        ibanLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        form.add(ibanLabel, gbc);
+        form.add(new JLabel("Payer IBAN:"), gbc);
 
         gbc.gridx = 1;
         JPanel ibanPanel = new JPanel(new BorderLayout(5, 0));
-        ibanPanel.setBackground(Color.WHITE);
         JTextField ibanField = new JTextField(15);
-        ibanField.setPreferredSize(new Dimension(0, 35));
         JButton browseButton = new JButton("Browse Users");
-        browseButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        browseButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        browseButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                showUserSelectionDialog(ibanField);
-            }
-        });
+        browseButton.addActionListener(e -> showUserSelectionDialog(ibanField));
         ibanPanel.add(ibanField, BorderLayout.CENTER);
         ibanPanel.add(browseButton, BorderLayout.EAST);
         form.add(ibanPanel, gbc);
 
         gbc.gridx = 0; gbc.gridy = 2;
-        JLabel dateLabel = new JLabel("Due Date:");
-        dateLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        form.add(dateLabel, gbc);
+        form.add(new JLabel("Due Date:"), gbc);
 
         gbc.gridx = 1;
         JTextField dateField = new JTextField("2025-12-31", 15);
-        dateField.setPreferredSize(new Dimension(0, 35));
         form.add(dateField, gbc);
 
         gbc.gridx = 1; gbc.gridy = 3;
-        JButton createButton = createStyledButton("Create Bill", SUCCESS_COLOR);
+        JButton createButton = new JButton("Create Bill");
         createButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 try {
@@ -204,48 +143,26 @@ public class BillPanel extends JPanel {
      */
     private Account showAccountSelectionDialog(List<Account> accounts, Bill bill) {
         JDialog dialog = new JDialog(controller.getMainFrame(), "Select Payment Account", true);
-        dialog.setLayout(new BorderLayout(15, 15));
-        dialog.setSize(650, 450);
+        dialog.setLayout(new BorderLayout(10, 10));
+        dialog.setSize(500, 400);
         dialog.setLocationRelativeTo(controller.getMainFrame());
 
-        // Top panel with bill information
-        JPanel billInfoPanel = new JPanel(new GridLayout(3, 2, 10, 10));
-        billInfoPanel.setBackground(new Color(245, 247, 250));
-        billInfoPanel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(LIGHT_BG, 2),
-            BorderFactory.createEmptyBorder(15, 15, 15, 15)
-        ));
+        JPanel billInfoPanel = new JPanel(new GridLayout(3, 2, 5, 5));
+        billInfoPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel billIdLabel = new JLabel("Bill ID:");
-        billIdLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        JLabel billIdValue = new JLabel(bill.getBillId());
-        billIdValue.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-
-        JLabel issuerLabel = new JLabel("Issuer:");
-        issuerLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
         String issuerName = bill.getIssuer() instanceof ebanking.model.users.Business ? 
             ((ebanking.model.users.Business) bill.getIssuer()).getBusinessName() : 
             bill.getIssuer().getUsername();
-        JLabel issuerValue = new JLabel(issuerName);
-        issuerValue.setFont(new Font("Segoe UI", Font.PLAIN, 13));
 
-        JLabel amountLabel = new JLabel("Amount:");
-        amountLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        JLabel amountValue = new JLabel("€" + String.format("%.2f", bill.getAmount()));
-        amountValue.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        amountValue.setForeground(DANGER_COLOR);
+        billInfoPanel.add(new JLabel("Bill ID:"));
+        billInfoPanel.add(new JLabel(bill.getBillId()));
+        billInfoPanel.add(new JLabel("Issuer:"));
+        billInfoPanel.add(new JLabel(issuerName));
+        billInfoPanel.add(new JLabel("Amount:"));
+        billInfoPanel.add(new JLabel("€" + String.format("%.2f", bill.getAmount())));
 
-        billInfoPanel.add(billIdLabel);
-        billInfoPanel.add(billIdValue);
-        billInfoPanel.add(issuerLabel);
-        billInfoPanel.add(issuerValue);
-        billInfoPanel.add(amountLabel);
-        billInfoPanel.add(amountValue);
-
-        // Accounts list panel
         JPanel accountsPanel = new JPanel();
         accountsPanel.setLayout(new BoxLayout(accountsPanel, BoxLayout.Y_AXIS));
-        accountsPanel.setBackground(Color.WHITE);
         accountsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         final Account[] selectedAccount = {null};
@@ -258,19 +175,10 @@ public class BillPanel extends JPanel {
         }
 
         JScrollPane scrollPane = new JScrollPane(accountsPanel);
-        scrollPane.setBorder(BorderFactory.createTitledBorder(
-            BorderFactory.createLineBorder(LIGHT_BG, 2),
-            "Select Payment Account",
-            0, 0,
-            new Font("Segoe UI", Font.BOLD, 14)
-        ));
 
-        // Buttons panel
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-        buttonPanel.setBackground(Color.WHITE);
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        JButton payButton = createStyledButton("Pay Bill", SUCCESS_COLOR);
+        JButton payButton = new JButton("Pay Bill");
         payButton.addActionListener(e -> {
             if (selectedAccount[0] != null) {
                 dialog.dispose();
@@ -279,7 +187,7 @@ public class BillPanel extends JPanel {
             }
         });
 
-        JButton cancelButton = createStyledButton("Cancel", DANGER_COLOR);
+        JButton cancelButton = new JButton("Cancel");
         cancelButton.addActionListener(e -> {
             selectedAccount[0] = null;
             dialog.dispose();
@@ -288,9 +196,8 @@ public class BillPanel extends JPanel {
         buttonPanel.add(payButton);
         buttonPanel.add(cancelButton);
 
-        // Add components to dialog
         JPanel contentPanel = new JPanel(new BorderLayout(10, 10));
-        contentPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         contentPanel.add(billInfoPanel, BorderLayout.NORTH);
         contentPanel.add(scrollPane, BorderLayout.CENTER);
         contentPanel.add(buttonPanel, BorderLayout.SOUTH);
@@ -305,68 +212,27 @@ public class BillPanel extends JPanel {
      * Create an account card for selection
      */
     private JPanel createAccountCard(Account acc, double billAmount, ButtonGroup buttonGroup, Account[] selectedAccount) {
-        JPanel card = new JPanel(new BorderLayout(10, 10));
-        card.setBackground(Color.WHITE);
-        card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(LIGHT_BG, 2),
-            BorderFactory.createEmptyBorder(15, 15, 15, 15)
-        ));
-        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 80));
+        JPanel card = new JPanel(new BorderLayout(5, 5));
+        card.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
-        // Radio button
         JRadioButton radioButton = new JRadioButton();
-        radioButton.setBackground(Color.WHITE);
         radioButton.addActionListener(e -> selectedAccount[0] = acc);
         buttonGroup.add(radioButton);
         
-        // If first account, select it by default
         if (buttonGroup.getButtonCount() == 1) {
             radioButton.setSelected(true);
             selectedAccount[0] = acc;
         }
 
-        // Account info panel
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        infoPanel.setBackground(Color.WHITE);
 
-        JLabel accountLabel = new JLabel(acc.getAccountNumber());
-        accountLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        accountLabel.setForeground(DARK_COLOR);
-
-        JLabel balanceLabel = new JLabel("Balance: €" + String.format("%.2f", acc.getBalance()));
-        balanceLabel.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        
-        // Check if sufficient funds
-        boolean sufficientFunds = acc.getBalance() >= billAmount;
-        if (sufficientFunds) {
-            balanceLabel.setForeground(SUCCESS_COLOR);
-        } else {
-            balanceLabel.setForeground(DANGER_COLOR);
-            radioButton.setEnabled(false);
-        }
-
-        JLabel afterLabel = new JLabel("After payment: €" + String.format("%.2f", acc.getBalance() - billAmount));
-        afterLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        afterLabel.setForeground(new Color(120, 120, 120));
-
-        infoPanel.add(accountLabel);
-        infoPanel.add(Box.createVerticalStrut(5));
-        infoPanel.add(balanceLabel);
-        if (sufficientFunds) {
-            infoPanel.add(Box.createVerticalStrut(3));
-            infoPanel.add(afterLabel);
-        } else {
-            JLabel insufficientLabel = new JLabel("Insufficient funds");
-            insufficientLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
-            insufficientLabel.setForeground(DANGER_COLOR);
-            infoPanel.add(Box.createVerticalStrut(3));
-            infoPanel.add(insufficientLabel);
-        }
+        infoPanel.add(new JLabel(acc.getAccountNumber()));
+        infoPanel.add(new JLabel("Balance: €" + String.format("%.2f", acc.getBalance())));
+        infoPanel.add(new JLabel("After payment: €" + String.format("%.2f", acc.getBalance() - billAmount)));
 
         card.add(radioButton, BorderLayout.WEST);
         card.add(infoPanel, BorderLayout.CENTER);
-
         return card;
     }
 
@@ -376,10 +242,9 @@ public class BillPanel extends JPanel {
     private void showUserSelectionDialog(JTextField ibanField) {
         JDialog dialog = new JDialog(controller.getMainFrame(), "Select User", true);
         dialog.setLayout(new BorderLayout(10, 10));
-        dialog.setSize(700, 500);
+        dialog.setSize(600, 400);
         dialog.setLocationRelativeTo(controller.getMainFrame());
 
-        // Create table with user information
         String[] columnNames = {"Username", "Name", "Type", "User ID"};
         DefaultTableModel userTableModel = new DefaultTableModel(columnNames, 0) {
             @Override
@@ -388,10 +253,8 @@ public class BillPanel extends JPanel {
             }
         };
 
-        // Populate table with users (one row per user, not per account)
         List<User> allUsers = controller.getBankService().getUserDAO().getEntities();
         for (User u : allUsers) {
-            // Skip business users and admin users
             if (u.getUserType() == ebanking.model.enums.UserType.PERSON) {
                 String name = "";
                 if (u instanceof ebanking.model.users.Person) {
@@ -409,20 +272,13 @@ public class BillPanel extends JPanel {
         }
 
         JTable userTable = new JTable(userTableModel);
-        userTable.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        userTable.setRowHeight(30);
         userTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        userTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        userTable.getTableHeader().setBackground(LIGHT_BG);
 
         JScrollPane scrollPane = new JScrollPane(userTable);
-        scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Buttons panel
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JButton selectButton = createStyledButton("Select", SUCCESS_COLOR);
+        JButton selectButton = new JButton("Select");
         selectButton.addActionListener(e -> {
             int selectedRow = userTable.getSelectedRow();
             if (selectedRow >= 0) {
@@ -434,15 +290,13 @@ public class BillPanel extends JPanel {
             }
         });
 
-        JButton cancelButton = createStyledButton("Cancel", DANGER_COLOR);
+        JButton cancelButton = new JButton("Cancel");
         cancelButton.addActionListener(e -> dialog.dispose());
 
         buttonPanel.add(selectButton);
         buttonPanel.add(cancelButton);
 
-        // Add components to dialog
         JLabel titleLabel = new JLabel("Select a user to issue a bill:");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         dialog.add(titleLabel, BorderLayout.NORTH);
@@ -454,13 +308,6 @@ public class BillPanel extends JPanel {
 
     private JPanel createTablePanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(LIGHT_BG, 2),
-                isIssuer ? "Issued Bills" : "My Unpaid Bills",
-                0, 0,
-                new Font("Segoe UI", Font.BOLD, 14)
-        ));
 
         String[] columnNames = {"Bill ID", "Amount (€)", "Due Date", "Issuer", "Payer", "Status"};
         tableModel = new DefaultTableModel(columnNames, 0) {
@@ -471,35 +318,9 @@ public class BillPanel extends JPanel {
         };
 
         billTable = new JTable(tableModel);
-        billTable.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        billTable.setRowHeight(35);
         billTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        billTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        billTable.getTableHeader().setBackground(LIGHT_BG);
-        billTable.setShowGrid(false);
-
-        // Custom renderer for status column
-        billTable.getColumnModel().getColumn(5).setCellRenderer(new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value,
-                                                           boolean isSelected, boolean hasFocus, int row, int column) {
-                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                setHorizontalAlignment(JLabel.CENTER);
-                setFont(new Font("Segoe UI", Font.BOLD, 12));
-
-                if (!isSelected) {
-                    if ("PAID".equals(value)) {
-                        setForeground(SUCCESS_COLOR);
-                    } else {
-                        setForeground(DANGER_COLOR);
-                    }
-                }
-                return c;
-            }
-        });
 
         JScrollPane scrollPane = new JScrollPane(billTable);
-        scrollPane.setBorder(BorderFactory.createLineBorder(LIGHT_BG));
         panel.add(scrollPane, BorderLayout.CENTER);
 
         return panel;
@@ -507,10 +328,8 @@ public class BillPanel extends JPanel {
 
     private JPanel createPayButtonPanel() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        panel.setBackground(LIGHT_BG);
 
-        JButton payButton = createStyledButton("Pay Selected Bill", SUCCESS_COLOR);
-        payButton.setPreferredSize(new Dimension(200, 40));
+        JButton payButton = new JButton("Pay Selected Bill");
         payButton.addActionListener(e -> payBill());
 
         panel.add(payButton);
@@ -594,28 +413,4 @@ public class BillPanel extends JPanel {
         }
     }
 
-    private JButton createButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return button;
-    }
-
-    private JButton createStyledButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(180, 40));
-
-        button.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(color.brighter());
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(color);
-            }
-        });
-
-        return button;
-    }
 }

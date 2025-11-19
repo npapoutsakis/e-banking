@@ -17,17 +17,10 @@ public class StandingOrderPanel extends JPanel {
     private JTable orderTable;
     private DefaultTableModel tableModel;
 
-    private static final Color PRIMARY_COLOR = new Color(41, 128, 185);
-    private static final Color SUCCESS_COLOR = new Color(46, 204, 113);
-    private static final Color DANGER_COLOR = new Color(231, 76, 60);
-    private static final Color LIGHT_BG = new Color(245, 247, 250);
-    private static final Color DARK_COLOR = new Color(44, 62, 80);
-
     public StandingOrderPanel(SwingController controller, User user) {
         this.controller = controller;
         this.user = user;
         setLayout(new BorderLayout());
-        setBackground(LIGHT_BG);
         initializeComponents();
         refreshData();
     }
@@ -38,41 +31,18 @@ public class StandingOrderPanel extends JPanel {
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT,
                 createOrderForm(), createTablePanel());
         split.setResizeWeight(0.5);
-        split.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        split.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         add(split, BorderLayout.CENTER);
-        add(createFooter(), BorderLayout.SOUTH);
-    }
-    
-    private JPanel createFooter() {
-        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        footer.setBackground(new Color(248, 249, 250));
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(220, 220, 220)),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
-        
-        JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
-        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        dateLabel.setForeground(new Color(108, 117, 125));
-        footer.add(dateLabel);
-        
-        return footer;
     }
 
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
-        topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LIGHT_BG),
-                BorderFactory.createEmptyBorder(15, 20, 15, 20)
-        ));
+        topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel title = new JLabel("Standing Orders");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        title.setForeground(DARK_COLOR);
 
-        JButton backButton = createButton("Back", PRIMARY_COLOR);
+        JButton backButton = new JButton("Back");
         backButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 controller.showDashboard();
@@ -87,7 +57,6 @@ public class StandingOrderPanel extends JPanel {
 
     private JPanel createOrderForm() {
         JPanel form = new JPanel(new GridBagLayout());
-        form.setBackground(Color.WHITE);
         form.setBorder(BorderFactory.createTitledBorder("Create Standing Order"));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -241,7 +210,7 @@ public class StandingOrderPanel extends JPanel {
         });
 
         gbc.gridx = 1; gbc.gridy = 8;
-        JButton createButton = createStyledButton("Create Order", SUCCESS_COLOR);
+        JButton createButton = new JButton("Create Order");
         createButton.addActionListener(e -> {
             try {
                 int orderTypeIndex = typeCombo.getSelectedIndex();
@@ -340,8 +309,7 @@ public class StandingOrderPanel extends JPanel {
 
     private JPanel createTablePanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder("My Standing Orders"));
+        panel.setBorder(BorderFactory.createTitledBorder("Your Standing Orders"));
 
         String[] columnNames = {"Order ID", "Type", "Amount", "Next Execution", "Frequency", "Status"};
         tableModel = new DefaultTableModel(columnNames, 0) {
@@ -352,15 +320,12 @@ public class StandingOrderPanel extends JPanel {
         };
 
         orderTable = new JTable(tableModel);
-        orderTable.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        orderTable.setRowHeight(35);
-        orderTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
 
         JScrollPane scrollPane = new JScrollPane(orderTable);
         panel.add(scrollPane, BorderLayout.CENTER);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        JButton cancelButton = createStyledButton("Cancel Selected", DANGER_COLOR);
+        JButton cancelButton = new JButton("Cancel Selected");
         cancelButton.addActionListener(e -> cancelOrder());
         buttonPanel.add(cancelButton);
         panel.add(buttonPanel, BorderLayout.SOUTH);
@@ -418,21 +383,6 @@ public class StandingOrderPanel extends JPanel {
         }
     }
 
-    private JButton createButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return button;
-    }
-
-    private JButton createStyledButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(180, 40));
-        return button;
-    }
-    
     private void populateAccountComboExcluding(JComboBox<String> combo, String excludeAccountNumber) {
         combo.removeAllItems();
         List<Account> allAccounts = controller.getBankService().getAccountDAO().getEntities();

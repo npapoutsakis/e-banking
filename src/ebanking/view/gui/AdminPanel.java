@@ -8,23 +8,17 @@ import java.awt.*;
 public class AdminPanel extends JPanel {
 
     private final SwingController controller;
-    private static final Color PRIMARY_COLOR = new Color(41, 128, 185);
-    private static final Color LIGHT_BG = new Color(245, 247, 250);
-    private static final Color DARK_COLOR = new Color(44, 62, 80);
 
     public AdminPanel(SwingController controller) {
         this.controller = controller;
         setLayout(new BorderLayout());
-        setBackground(LIGHT_BG);
         initializeComponents();
     }
 
     private void initializeComponents() {
         add(createTopBar(), BorderLayout.NORTH);
-
         JTabbedPane tabbedPane = new JTabbedPane();
-        tabbedPane.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        tabbedPane.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        tabbedPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         tabbedPane.addTab("Users", createUsersPanel());
         tabbedPane.addTab("Accounts", createAccountsPanel());
@@ -36,28 +30,19 @@ public class AdminPanel extends JPanel {
 
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
-        topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LIGHT_BG),
-                BorderFactory.createEmptyBorder(15, 20, 15, 20)
-        ));
+        topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel leftPanel = new JPanel(new BorderLayout());
-        leftPanel.setBackground(Color.WHITE);
         
         JLabel title = new JLabel("Admin Panel");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        title.setForeground(DARK_COLOR);
         
         JLabel dateLabel = new JLabel("System Date: " + controller.getBankService().getSystemDate());
-        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        dateLabel.setForeground(new Color(52, 73, 94));
         
         leftPanel.add(title, BorderLayout.NORTH);
         leftPanel.add(dateLabel, BorderLayout.SOUTH);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        JButton clearDataButton = createButton("Clear All Data", new Color(230, 126, 34));
+        JButton clearDataButton = new JButton("Clear All Data");
         clearDataButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 if (controller.showConfirmDialog("Clear all data? This will delete all users (except admins), accounts, bills, and standing orders. This action cannot be undone!")) {
@@ -67,13 +52,13 @@ public class AdminPanel extends JPanel {
                 }
             }
         });
-        JButton simulationButton = createButton("Run Simulation", PRIMARY_COLOR);
+        JButton simulationButton = new JButton("Run Simulation");
         simulationButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 controller.showSimulationPanel();
             }
         });
-        JButton logoutButton = createButton("Logout", new Color(231, 76, 60));
+        JButton logoutButton = new JButton("Logout");
         logoutButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 controller.logout();
@@ -92,8 +77,7 @@ public class AdminPanel extends JPanel {
 
     private JPanel createUsersPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         // Table
         String[] columnNames = {"User ID", "Username", "Type", "Details"};
@@ -122,27 +106,22 @@ public class AdminPanel extends JPanel {
         });
 
         JTable table = new JTable(model);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        table.setRowHeight(35);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        table.getTableHeader().setBackground(LIGHT_BG);
 
         JScrollPane scrollPane = new JScrollPane(table);
         panel.add(scrollPane, BorderLayout.CENTER);
 
         // Buttons panel
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-        buttonPanel.setBackground(Color.WHITE);
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        JButton createUserButton = createStyledButton("+ Create User", new Color(46, 204, 113));
+        JButton createUserButton = new JButton("+ Create User");
         createUserButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 createUser(model);
             }
         });
 
-        JButton deleteUserButton = createStyledButton("Delete User", new Color(231, 76, 60));
+        JButton deleteUserButton = new JButton("Delete User");
         deleteUserButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 deleteUser(table, model);
@@ -159,8 +138,7 @@ public class AdminPanel extends JPanel {
 
     private JPanel createAccountsPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         String[] columnNames = {"Account Number", "Owner", "Balance (€)", "Type"};
         DefaultTableModel model = new DefaultTableModel(columnNames, 0) {
@@ -180,27 +158,22 @@ public class AdminPanel extends JPanel {
         });
 
         JTable table = new JTable(model);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        table.setRowHeight(35);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        table.getTableHeader().setBackground(LIGHT_BG);
 
         JScrollPane scrollPane = new JScrollPane(table);
         panel.add(scrollPane, BorderLayout.CENTER);
 
         // Buttons panel
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-        buttonPanel.setBackground(Color.WHITE);
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        JButton createAccountButton = createStyledButton("+ Create Account", new Color(46, 204, 113));
+        JButton createAccountButton = new JButton("+ Create Account");
         createAccountButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 createAccountForUser(model);
             }
         });
 
-        JButton deleteAccountButton = createStyledButton("Delete Account", new Color(231, 76, 60));
+        JButton deleteAccountButton = new JButton("Delete Account");
         deleteAccountButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent e) {
                 deleteAccountForUser(table, model);
@@ -217,7 +190,6 @@ public class AdminPanel extends JPanel {
 
     private JPanel createBillsPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
 
         String[] columnNames = {"Bill ID", "Amount", "Due Date", "Status"};
         DefaultTableModel model = new DefaultTableModel(columnNames, 0);
@@ -241,7 +213,6 @@ public class AdminPanel extends JPanel {
 
     private JPanel createOrdersPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
 
         String[] columnNames = {"Order ID", "Next Execution", "Frequency", "Status"};
         DefaultTableModel model = new DefaultTableModel(columnNames, 0);
@@ -278,22 +249,6 @@ public class AdminPanel extends JPanel {
         initializeComponents();
         revalidate();
         repaint();
-    }
-
-    private JButton createButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return button;
-    }
-
-    private JButton createStyledButton(String text, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(150, 35));
-
-        return button;
     }
 
     private void createUser(DefaultTableModel model) {
