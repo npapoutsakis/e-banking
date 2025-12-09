@@ -8,7 +8,7 @@ import java.util.List;
 
 public class SimulationService {
 
-    private final BankService bankService;
+    private BankService bankService;
     
     // Statistics
     private int totalInterestApplications;
@@ -17,8 +17,11 @@ public class SimulationService {
     private double totalInterestPaid;
     
     public SimulationService() {
-        this.bankService = BankService.getInstance();
         resetStatistics();
+    }
+    
+    public void setBankService(BankService bankService) {
+        this.bankService = bankService;
     }
     
     private void resetStatistics() {
