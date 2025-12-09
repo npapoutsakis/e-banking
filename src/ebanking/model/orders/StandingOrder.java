@@ -16,17 +16,17 @@ public class StandingOrder {
     private final String orderId;
     private final int frequencyInDays;
     private final LocalDate startDate;
-    private final LocalDate endDate; // Optional: null means runs indefinitely
+    private final LocalDate endDate;
     private LocalDate nextExecutionDate;
     private boolean isActive;
-    
+
     // Store transaction parameters instead of Transaction object
     private final OrderType orderType;
     private final String sourceAccountNumber;
-    private final String destinationIdentifier; // IBAN for transfers, Business User ID for bill payments
-    private final double amount; // Ignored for bill payments (uses actual bill amount)
+    private final String destinationIdentifier;
+    private final double amount;
     private final String description;
-    private final User owner; // Owner of the standing order
+    private final User owner;
 
     public StandingOrder(String orderId, OrderType orderType, User owner, 
                         String sourceAccountNumber, String destinationIdentifier, 
@@ -41,12 +41,11 @@ public class StandingOrder {
         this.description = description;
         this.startDate = startDate;
         this.frequencyInDays = frequencyInDays;
-        this.endDate = endDate; // Can be null for indefinite orders
+        this.endDate = endDate;
         this.nextExecutionDate = startDate;
         this.isActive = true;
     }
     
-    // Backward compatibility constructor (no end date = runs forever)
     public StandingOrder(String orderId, OrderType orderType, User owner, 
                         String sourceAccountNumber, String destinationIdentifier, 
                         double amount, String description, 
@@ -166,9 +165,6 @@ public class StandingOrder {
         }
     }
 
-    /**
-     * Creates a fresh transaction based on order type
-     */
     private Transaction createTransaction(LocalDate currentDate) {
         AccountDAO accountDAO = AccountDAO.getInstance();
         Account sourceAccount = accountDAO.getEntity(this.sourceAccountNumber);
@@ -225,7 +221,7 @@ public class StandingOrder {
                 bill.getPayerUserId().equals(this.owner.getUserId()) &&
                 !bill.getIsPaid()) {
                 nextBill = bill;
-                break; // Pay the first unpaid bill found
+                break;
             }
         }
         
@@ -245,7 +241,7 @@ public class StandingOrder {
         }
         
         if (businessAccount == null) {
-            System.out.println("    ✗ Business account not found");
+            System.out.println("Business account not found");
             return null;
         }
         
@@ -262,17 +258,15 @@ public class StandingOrder {
             boolean success = transaction.execute();
             if (success) {
                 nextBill.setIsPaid(true);
-                billDAO.save(); // Save the bill status
-                System.out.println("    [PAID] Auto-paid bill " + nextBill.getBillId() + " (€" + 
-                                 String.format("%.2f", nextBill.getAmount()) + ")");
-                return transaction; // Return the executed transaction
-            } else {
-                System.out.println("    Failed to pay bill " + nextBill.getBillId() + 
-                                 " (insufficient funds or error)");
+                billDAO.save();
+                System.out.println("    [PAID] Auto-paid bill " + nextBill.getBillId() + " (€" + String.format("%.2f", nextBill.getAmount()) + ")");
+                return transaction;
+            } 
+            else {
+                System.out.println("    Failed to pay bill " + nextBill.getBillId() + " (insufficient funds or error)");
                 return null;
             }
         }
-        
         return null;
     }
 

@@ -1,4 +1,4 @@
-package ebanking.model.services; // (Ή ebanking.model)
+package ebanking.model.services;
 
 import ebanking.model.accounts.Account;
 import ebanking.model.dao.AccountDAO;
@@ -8,10 +8,6 @@ import ebanking.model.orders.StandingOrder;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Υλοποιεί την κεντρική λογική προσομοίωσης (ο "Μαέστρος")
- *.
- */
 public class SimulationService {
 
     private final StandingOrderDAO standingOrderDAO;
@@ -38,11 +34,6 @@ public class SimulationService {
         this.totalInterestPaid = 0.0;
     }
 
-    /**
-     * "Τρέχει" την προσομοίωση μέρα-μέρα.
-     * @param startDate Η ημερομηνία έναρξης
-     * @param daysToRun Πόσες μέρες θα "τρέξει"
-     */
     public void runSimulation(LocalDate startDate, int daysToRun) {
         
         // Validation

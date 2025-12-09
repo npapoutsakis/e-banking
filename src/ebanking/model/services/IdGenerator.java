@@ -11,28 +11,15 @@ import ebanking.model.users.User;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * (Αναβαθμισμένη Έκδοση 2.0)
- * Υλοποιεί το Singleton Pattern για τη δημιουργία μοναδικών IDs
- * για Users, Bills, StandingOrders ΚΑΙ Accounts (IBANs).
- *
- * Σκανάρει όλα τα DAOs κατά την εκκίνηση για να βρει τα
- * υψηλότερα υπάρχοντα IDs και να συνεχίσει από εκεί.
- */
+
 public class IdGenerator {
 
     private static IdGenerator instance;
-
-    // Οι μετρητές μας
     private int lastUserId = 1000;
     private int lastBillId = 0;
     private int lastOrderId = 0;
     private long lastAccountNumber = 0L;
 
-    /**
-     * Private constructor (Singleton).
-     * Σκανάρει ΟΛΑ τα DAOs για να βρει τα τελευταία IDs.
-     */
     private IdGenerator() {
         try {
             for (User user : UserDAO.getInstance().getEntities()) {

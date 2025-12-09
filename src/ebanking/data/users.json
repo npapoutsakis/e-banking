@@ -1,24 +1,39 @@
 [
   {
-    "systemDate": "2025-12-15",
+    "systemDate": "2025-12-09",
     "userId": "1001",
     "username": "admin",
     "password": "admin",
     "userType": "ADMIN"
   },
   {
-    "firstName": "asd",
-    "lastName": "asd",
+    "firstName": "Nikolaos",
+    "lastName": "Papoutsakis",
     "userId": "1002",
-    "username": "asd",
-    "password": "asd",
+    "username": "papou",
+    "password": "123",
     "userType": "PERSON"
   },
   {
-    "businessName": "qwer",
+    "firstName": "Sokratis",
+    "lastName": "Siganos",
     "userId": "1003",
-    "username": "qwer",
-    "password": "qwer",
+    "username": "swkos",
+    "password": "123",
+    "userType": "PERSON"
+  },
+  {
+    "businessName": "Super Shop",
+    "userId": "1004",
+    "username": "tuc",
+    "password": "123",
+    "userType": "BUSINESS"
+  },
+  {
+    "businessName": "Power Company",
+    "userId": "1005",
+    "username": "deh",
+    "password": "123",
     "userType": "BUSINESS"
   }
 ]
