@@ -1,1 +1,64 @@
-[]
+[
+  {
+    "accountNumber": "PTUC000000000000001",
+    "owner": {
+      "firstName": "Nikolaos",
+      "lastName": "Papoutsakis",
+      "userId": "1002",
+      "username": "papou",
+      "password": "123",
+      "userType": "PERSON"
+    },
+    "balance": 1000.0,
+    "statements": [
+      {
+        "date": "2025-12-09",
+        "time": "20:25:25",
+        "description": "Opening Balance",
+        "amount": 1000.0,
+        "balanceAfter": 1000.0
+      }
+    ]
+  },
+  {
+    "accountNumber": "PTUC000000000000002",
+    "owner": {
+      "firstName": "Sokratis",
+      "lastName": "Siganos",
+      "userId": "1003",
+      "username": "swkos",
+      "password": "123",
+      "userType": "PERSON"
+    },
+    "balance": 1000.0,
+    "statements": [
+      {
+        "date": "2025-12-09",
+        "time": "20:25:25",
+        "description": "Opening Balance",
+        "amount": 1000.0,
+        "balanceAfter": 1000.0
+      }
+    ]
+  },
+  {
+    "accountNumber": "BTUC000000000000003",
+    "owner": {
+      "businessName": "Power Company",
+      "userId": "1005",
+      "username": "deh",
+      "password": "123",
+      "userType": "BUSINESS"
+    },
+    "balance": 50000.0,
+    "statements": [
+      {
+        "date": "2025-12-09",
+        "time": "20:25:25",
+        "description": "Opening Balance",
+        "amount": 50000.0,
+        "balanceAfter": 50000.0
+      }
+    ]
+  }
+]

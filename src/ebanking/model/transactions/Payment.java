@@ -33,7 +33,7 @@ public class Payment extends Transaction {
     @Override
     public boolean execute() {
         // check if the bill is already paid
-        if (bill.getIsPaid()) {
+        if (bill.isPaid()) {
             return false;
         }
 
@@ -45,44 +45,39 @@ public class Payment extends Transaction {
         }
 
         // remove amount from the source account
-        this.payerAccount.removeBalance(bill.getAmount());
+        boolean result = this.payerAccount.removeBalance(bill.getAmount() + PAYMENT_FEE);
+        if (!result) {
+            return false;
+        }
 
         // add amount to the bill account
-        this.billAccount.addBalance(bill.getAmount());
-
-        // deduct payment fee from the source account
-        this.payerAccount.removeBalance(PAYMENT_FEE);
+        result = this.billAccount.addBalance(bill.getAmount());
+        if (!result) {
+            // rollback the deduction from payer account in case of failure
+            this.payerAccount.addBalance(bill.getAmount() + PAYMENT_FEE);
+            return false;
+        }
 
         // mark the bill as paid
-        bill.setIsPaid(true);
+        bill.setPaid(true);
 
         // create statement for source account
         Statement payer_record = new Statement(
-                this.getDate(),
-                this.getTime(),
-                this.getDescription(),
-                -this.getAmount(),
-                this.payerAccount.getBalance()
+            this.getDate(),
+            this.getTime(),
+            this.getDescription() + " With Fee: " + PAYMENT_FEE + "€",
+            -this.getAmount() - PAYMENT_FEE,
+            this.payerAccount.getBalance()
         );
         this.payerAccount.addStatement(payer_record);
 
-        // create fee record
-        Statement fee_record = new Statement(
-                this.getDate(),
-                this.getTime(),
-                "Προμήθεια Πληρωμής",
-                -PAYMENT_FEE,
-                this.payerAccount.getBalance()
-        );
-        this.payerAccount.addStatement(fee_record);
-
         // create statement for business account
         Statement bill_record = new Statement(
-                this.getDate(),
-                this.getTime(),
-                this.getDescription(),
-                this.getAmount(),
-                this.billAccount.getBalance()
+            this.getDate(),
+            this.getTime(),
+            this.getDescription(),
+            this.getAmount(),
+            this.billAccount.getBalance()
         );
         this.billAccount.addStatement(bill_record);
 

@@ -22,12 +22,20 @@ public class TransactionFactory {
     }
 
     public static Transaction createInterBankTransfer(Account fromAccount, String toIban, double amount, String description) {
-        TransferGateway gateway = switch (toIban.substring(0, 2)) {
-            case "GR" -> new SepaTransfer();
-            case "US" -> new SwiftTransfer();
-            default -> throw new IllegalArgumentException("Unsupported bank code: " + toIban);
-        };
+        TransferGateway gateway = null;
 
+        switch (toIban.substring(0, 2)) {
+            case "GR":
+                gateway = new SepaTransfer();
+                break;
+            case "US":
+                gateway = new SwiftTransfer();
+                break;
+            default:
+                System.out.println("Unsupported bank code: " + toIban);
+                break;
+        }
+        
         return new InterBankTransfer(fromAccount, toIban, gateway, amount, description);
     }
 

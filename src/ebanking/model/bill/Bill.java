@@ -8,7 +8,6 @@ public class Bill {
     private final String dueDate;
     private final Business issuer;
     private final String payerUserId;
-
     private boolean isPaid;
 
     public Bill(BillBuilder builder) {
@@ -33,11 +32,11 @@ public class Bill {
         return this.dueDate;
     }
 
-    public boolean getIsPaid() {
+    public boolean isPaid() {
         return this.isPaid;
     }
-    public void setIsPaid(boolean isPaid) {
-        this.isPaid = isPaid;
+    public void setPaid(boolean paid) {
+        this.isPaid = paid;
     }
 
     public Business getIssuer() {

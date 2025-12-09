@@ -58,7 +58,7 @@ public class BillDAO implements DAO<Bill, String> {
                     .toPerson(payerUserId)
                     .build();
 
-            bill.setIsPaid(obj.get("isPaid").getAsBoolean());
+            bill.setPaid(obj.get("isPaid").getAsBoolean());
             return bill;
         };
 
@@ -139,7 +139,7 @@ public class BillDAO implements DAO<Bill, String> {
     public List<Bill> getUnpaidBillsByPayerUserId(String payerUserId) {
         List<Bill> unpaid = new ArrayList<>();
         for (Bill bill : this.bills) {
-            if (bill.getPayerUserId().equals(payerUserId) && !bill.getIsPaid()) {
+            if (bill.getPayerUserId().equals(payerUserId) && !bill.isPaid()) {
                 unpaid.add(bill);
             }
         }

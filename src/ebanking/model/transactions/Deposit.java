@@ -22,11 +22,11 @@ public class Deposit extends Transaction {
         boolean result = this.target.addBalance(this.amount);
         if (result) {
             Statement statement = new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    this.getDescription(),
-                    this.getAmount(),
-                    this.target.getBalance()
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                this.getAmount(),
+                this.target.getBalance()
             );
             this.target.addStatement(statement);
             return true;

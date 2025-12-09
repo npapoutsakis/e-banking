@@ -43,6 +43,12 @@ public class InterBankTransfer extends Transaction {
 
     @Override
     public boolean execute() {
+        // make sure we have a gateway
+        if (this.gateway == null) {
+            System.err.println("InterBank Transfer Failed: No gateway available");
+            return false;
+        }
+
         // Validate amount is positive
         if (this.amount <= 0) {
             System.err.println("InterBank Transfer Failed: Amount must be positive");

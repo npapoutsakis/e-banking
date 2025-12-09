@@ -23,11 +23,11 @@ public class Withdrawal extends Transaction {
         boolean result = this.source.removeBalance(this.amount);
         if (result) {
             Statement statement = new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    this.getDescription(),
-                    -this.getAmount(),
-                    this.source.getBalance()
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                -this.getAmount(),
+                this.source.getBalance()
             );
             this.source.addStatement(statement);
             return true;

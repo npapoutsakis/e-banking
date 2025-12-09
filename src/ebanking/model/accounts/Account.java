@@ -87,29 +87,14 @@ public abstract class Account {
         return false;
     }
 
-    /**
-     * Υπολογίζει και εφαρμόζει τον ημερήσιο τόκο στον λογαριασμό.
-     * Αυτή η μέθοδος καλείται από τον SimulationService.
-     */
     public void applyInterest() {
-        // 1. Υπολογισμός ημερήσιου τόκου
-        // (Απλοποιημένος υπολογισμός, δεν λαμβάνει υπόψη σύνθετο τοκισμό)
         double dailyInterest = (this.balance * ANNUAL_INTEREST_RATE) / 365.0;
-
-        // 2. Εκτέλεση μόνο αν το υπόλοιπο είναι θετικό και ο τόκος > 0
         if (this.balance > 0 && dailyInterest > 0) {
-
-            // 3. Χρήση του Factory και του Command pattern
-            // Δεν αλλάζουμε το balance απευθείας.
-            // Δημιουργούμε μια συναλλαγή "Κατάθεσης Τόκου".
             Transaction interestDeposit = TransactionFactory.createDeposit(
                     this,
                     dailyInterest,
                     "Απόδοση Τόκων"
             );
-
-            // 4. Η .execute() θα προσθέσει τα χρήματα ΚΑΙ
-            // θα δημιουργήσει το Statement
             interestDeposit.execute();
         }
     }
