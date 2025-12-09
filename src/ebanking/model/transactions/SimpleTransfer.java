@@ -31,20 +31,20 @@ public class SimpleTransfer extends Transaction {
         boolean result = this.source.removeBalance(this.amount);
         if (result) {
             this.source.addStatement(new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    this.getDescription(),
-                    -this.getAmount(),
-                    this.source.getBalance()
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                -this.getAmount(),
+                this.source.getBalance()
             ));
 
             this.destination.addBalance(this.amount);
             this.destination.addStatement(new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    this.getDescription(),
-                    this.getAmount(),
-                    this.destination.getBalance()
+                this.getDate(),
+                this.getTime(),
+                this.getDescription(),
+                this.getAmount(),
+                this.destination.getBalance()
             ));
             return true;
         }

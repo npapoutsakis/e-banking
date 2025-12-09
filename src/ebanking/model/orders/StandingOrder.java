@@ -45,14 +45,6 @@ public class StandingOrder {
         this.nextExecutionDate = startDate;
         this.isActive = true;
     }
-    
-    public StandingOrder(String orderId, OrderType orderType, User owner, 
-                        String sourceAccountNumber, String destinationIdentifier, 
-                        double amount, String description, 
-                        LocalDate startDate, int frequencyInDays) {
-        this(orderId, orderType, owner, sourceAccountNumber, destinationIdentifier, 
-             amount, description, startDate, frequencyInDays, null);
-    }
 
     // Getters
     public String getOrderId() {
@@ -174,25 +166,27 @@ public class StandingOrder {
         }
 
         Transaction transaction = null;
-        
         switch (this.orderType) {
             case SIMPLE_TRANSFER:
                 Account destinationAccount = accountDAO.getEntity(this.destinationIdentifier);
                 if (destinationAccount != null) {
                     transaction = TransactionFactory.createTransfer(
-                        sourceAccount, destinationAccount, this.amount, this.description
+                        sourceAccount, 
+                        destinationAccount, 
+                        this.amount, 
+                        this.description
                     );
                 }
                 break;
-                
             case INTERBANK_TRANSFER:
                 transaction = TransactionFactory.createInterBankTransfer(
-                    sourceAccount, this.destinationIdentifier, this.amount, this.description
+                    sourceAccount, 
+                    this.destinationIdentifier, 
+                    this.amount, 
+                    this.description
                 );
                 break;
-                
             case BILL_PAYMENT:
-                // Auto-pay bills: Find unpaid bills from the business and pay them
                 transaction = findAndPayNextBill(sourceAccount, currentDate);
                 break;
         }
@@ -219,7 +213,7 @@ public class StandingOrder {
         for (Bill bill : allBills) {
             if (bill.getIssuer().getUserId().equals(this.destinationIdentifier) &&
                 bill.getPayerUserId().equals(this.owner.getUserId()) &&
-                !bill.getIsPaid()) {
+                !bill.isPaid()) {
                 nextBill = bill;
                 break;
             }
@@ -257,7 +251,7 @@ public class StandingOrder {
         if (transaction != null) {
             boolean success = transaction.execute();
             if (success) {
-                nextBill.setIsPaid(true);
+                nextBill.setPaid(true);
                 billDAO.save();
                 System.out.println("    [PAID] Auto-paid bill " + nextBill.getBillId() + " (€" + String.format("%.2f", nextBill.getAmount()) + ")");
                 return transaction;
@@ -276,6 +270,13 @@ public class StandingOrder {
 
     public void cancelOrder() {
         this.isActive = false;
+    }
+
+    public static void main(String[] args) {
+
+        
+        
+        
     }
 
 }

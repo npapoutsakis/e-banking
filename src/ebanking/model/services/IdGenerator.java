@@ -24,10 +24,13 @@ public class IdGenerator {
         try {
             for (User user : UserDAO.getInstance().getEntities()) {
                 int id = Integer.parseInt(user.getUserId());
-                if (id > lastUserId) lastUserId = id;
+                if (id > lastUserId) {
+                    lastUserId = id;
+                }
             }
-        } catch (Exception e) {
-            System.err.println("IdGenerator Info: No numeric User IDs found to scan.");
+        } 
+        catch (Exception e) {
+            System.err.println("No numeric User IDs found to scan.");
         }
 
         Pattern numberPattern = Pattern.compile("(\\d+)");
@@ -36,11 +39,13 @@ public class IdGenerator {
                 Matcher m = numberPattern.matcher(bill.getBillId());
                 if (m.find()) {
                     int id = Integer.parseInt(m.group(0));
-                    if (id > lastBillId) lastBillId = id;
+                    if (id > lastBillId)
+                        lastBillId = id;
                 }
             }
-        } catch (Exception e) {
-            System.err.println("IdGenerator Info: No numeric Bill IDs found to scan.");
+        } 
+        catch (Exception e) {
+            System.err.println("No numeric Bill IDs found to scan.");
         }
 
         try {
@@ -53,21 +58,21 @@ public class IdGenerator {
             }
         }
         catch (Exception e) {
-            System.err.println("IdGenerator Info: No numeric Order IDs found to scan.");
+            System.err.println("No numeric Order IDs found to scan.");
         }
 
         try {
             for (Account acc : AccountDAO.getInstance().getEntities()) {
-                Matcher m = numberPattern.matcher(acc.getAccountNumber()); // π.χ. "PTUC000000000000001"
+                Matcher m = numberPattern.matcher(acc.getAccountNumber());
                 if (m.find()) {
-                    long id = Long.parseLong(m.group(0)); // "000000000000001" -> 1L
+                    long id = Long.parseLong(m.group(0));
                     if (id > lastAccountNumber) {
                         lastAccountNumber = id;
                     }
                 }
             }
         } catch (Exception e) {
-            System.err.println("IdGenerator Info: No numeric Account Numbers found to scan.");
+            System.err.println("No numeric Account Numbers found to scan.");
         }
     }
 
@@ -87,34 +92,24 @@ public class IdGenerator {
 
     public String generateUserID() {
         lastUserId++;
-        return String.valueOf(lastUserId); // "1001"
+        return String.valueOf(lastUserId);
     }
 
     public String generateBillID() {
         lastBillId++;
-        return String.format("bill-%03d", lastBillId); // "bill-001"
+        return String.format("bill-%03d", lastBillId);
     }
 
     public String generateOrderID() {
         lastOrderId++;
-        return String.format("so-%03d", lastOrderId); // "so-001"
+        return String.format("so-%03d", lastOrderId);
     }
 
-    /**
-     * [ΝΕΟ] Δημιουργεί ένα μοναδικό IBAN για Personal Account με 15 ψηφία.
-     * @return π.χ. "PTUC000000000000001"
-     */
     public String generatePersonalAccountID() {
         lastAccountNumber++;
-        // %015d σημαίνει: "πάρε έναν long (d) και κάν' τον 15 ψηφία,
-        // βάζοντας μηδενικά (0) μπροστά"
         return "PTUC" + String.format("%015d", lastAccountNumber);
     }
 
-    /**
-     * [ΝΕΟ] Δημιουργεί ένα μοναδικό IBAN για Business Account με 15 ψηφία.
-     * @return π.χ. "BTUC000000000000002"
-     */
     public String generateBusinessAccountID() {
         lastAccountNumber++;
         return "BTUC" + String.format("%015d", lastAccountNumber);
