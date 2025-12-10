@@ -41,6 +41,7 @@ public class BankService {
         this.idService = IdGenerator.getInstance();
         this.authService = AuthenticationService.getInstance();
         this.simulationService = new SimulationService();
+        this.simulationService.setBankService(this);
 
         // initialise system date
         this.loadSystemDate();

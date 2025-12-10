@@ -1,29 +1,9 @@
 [
   {
-    "orderId": "so-001",
-    "frequencyInDays": 30,
-    "startDate": "2025-12-14",
-    "nextExecutionDate": "2025-12-14",
-    "isActive": true,
-    "orderType": "BILL_PAYMENT",
-    "sourceAccountNumber": "PTUC000000000000001",
-    "destinationIdentifier": "BTUC000000000000003",
-    "amount": 100.0,
-    "description": "Monthly Electricity",
-    "owner": {
-      "firstName": "Nikolaos",
-      "lastName": "Papoutsakis",
-      "userId": "1002",
-      "username": "papou",
-      "password": "123",
-      "userType": "PERSON"
-    }
-  },
-  {
     "orderId": "so-002",
     "frequencyInDays": 30,
     "startDate": "2025-12-12",
-    "nextExecutionDate": "2025-12-12",
+    "nextExecutionDate": "2026-04-11",
     "isActive": true,
     "orderType": "SIMPLE_TRANSFER",
     "sourceAccountNumber": "PTUC000000000000002",
