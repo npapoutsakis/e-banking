@@ -1,16 +1,1 @@
-[
-  {
-    "billId": "bill-002",
-    "amount": 50.0,
-    "dueDate": "2025-12-19",
-    "issuer": {
-      "businessName": "Super Shop",
-      "userId": "1004",
-      "username": "tuc",
-      "password": "123",
-      "userType": "BUSINESS"
-    },
-    "payerUserId": "1003",
-    "isPaid": true
-  }
-]
+[]

@@ -2,6 +2,7 @@ package ebanking.view;
 
 import ebanking.controllers.Controller;
 import ebanking.model.accounts.Account;
+import ebanking.model.accounts.BusinessAccount;
 import ebanking.model.bill.Bill;
 import ebanking.model.orders.StandingOrder;
 import ebanking.model.services.BankService;
@@ -130,7 +131,7 @@ public class PersonDashboard extends JPanel {
         navPanel.setBorder(new EmptyBorder(20, 15, 20, 15));
 
         addNavButton(navPanel, "Dashboard", "accounts", VectorIcon.Symbol.DASHBOARD);
-        addNavButton(navPanel, "Quick Actions", "transactions", VectorIcon.Symbol.LIGHTNING);
+        addNavButton(navPanel, "Transactions", "transactions", VectorIcon.Symbol.LIGHTNING);
         addNavButton(navPanel, "Pay Bills", "bills", VectorIcon.Symbol.DOC);
         addNavButton(navPanel, "Standing Orders", "orders", VectorIcon.Symbol.REFRESH);
 
@@ -142,7 +143,7 @@ public class PersonDashboard extends JPanel {
         userPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, BORDER_COLOR));
         userPanel.setPreferredSize(new Dimension(0, 80));
         
-        JPanel userInfo = new JPanel(new GridLayout(2, 1));
+        JPanel userInfo = new JPanel(new GridLayout(2, 1, 0, 0));
         userInfo.setBackground(userPanel.getBackground());
         userInfo.setBorder(new EmptyBorder(0, 20, 0, 0));
         
@@ -157,20 +158,8 @@ public class PersonDashboard extends JPanel {
         
         userInfo.add(nameLabel);
         userInfo.add(idLabel);
-        
-        JButton logoutBtn = new JButton(new VectorIcon(VectorIcon.Symbol.POWER, 18, TEXT_MUTED));
-        logoutBtn.setBorderPainted(false);
-        logoutBtn.setContentAreaFilled(false);
-        logoutBtn.setFocusPainted(false);
-        logoutBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        logoutBtn.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(MouseEvent e) { logoutBtn.setIcon(new VectorIcon(VectorIcon.Symbol.POWER, 18, DANGER_COLOR)); }
-            public void mouseExited(MouseEvent e) { logoutBtn.setIcon(new VectorIcon(VectorIcon.Symbol.POWER, 18, TEXT_MUTED)); }
-        });
-        logoutBtn.addActionListener(e -> controller.handleLogout());
 
         userPanel.add(userInfo, BorderLayout.CENTER);
-        userPanel.add(logoutBtn, BorderLayout.EAST);
         
         sidebar.add(userPanel, BorderLayout.SOUTH);
 
@@ -242,9 +231,19 @@ public class PersonDashboard extends JPanel {
 
         header.add(textPanel, BorderLayout.WEST);
         
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        buttonPanel.setOpaque(false);
+        
         ModernButton createAccBtn = new ModernButton("+ New Account", PRIMARY_COLOR);
         createAccBtn.addActionListener(e -> showCreateAccountDialog());
-        header.add(createAccBtn, BorderLayout.EAST);
+        
+        ModernButton logoutBtn = new ModernButton("Logout", DANGER_COLOR);
+        logoutBtn.addActionListener(e -> controller.handleLogout());
+        
+        buttonPanel.add(createAccBtn);
+        buttonPanel.add(logoutBtn);
+        
+        header.add(buttonPanel, BorderLayout.EAST);
 
         return header;
     }
@@ -316,10 +315,58 @@ public class PersonDashboard extends JPanel {
         typeLbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
         typeLbl.setForeground(Color.WHITE);
         
-        JLabel iconLbl = new JLabel(new VectorIcon(VectorIcon.Symbol.CARD, 30, Color.WHITE));
+        // Add close button if balance is zero
+        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        rightPanel.setOpaque(false);
+        
+        if (account.getBalance() == 0.0) {
+            JButton closeBtn = new JButton("×");
+            closeBtn.setFont(new Font("Segoe UI", Font.BOLD, 24));
+            closeBtn.setForeground(DANGER_COLOR);
+            closeBtn.setContentAreaFilled(false);
+            closeBtn.setBorderPainted(false);
+            closeBtn.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+            closeBtn.setFocusPainted(false);
+            closeBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            closeBtn.setToolTipText("Close Account");
+            
+            closeBtn.addMouseListener(new MouseAdapter() {
+                public void mouseEntered(MouseEvent e) {
+                    closeBtn.setForeground(Color.WHITE);
+                    closeBtn.setContentAreaFilled(true);
+                    closeBtn.setBackground(DANGER_COLOR);
+                    closeBtn.setOpaque(true);
+                }
+                public void mouseExited(MouseEvent e) {
+                    closeBtn.setForeground(DANGER_COLOR);
+                    closeBtn.setContentAreaFilled(false);
+                    closeBtn.setOpaque(false);
+                }
+            });
+            
+            closeBtn.addActionListener(e -> {
+                int confirm = JOptionPane.showConfirmDialog(PersonDashboard.this, 
+                    "Are you sure you want to close account " + account.getAccountNumber() + "?",
+                    "Close Account",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
+                    
+                if (confirm == JOptionPane.YES_OPTION) {
+                    bankService.getAccountDAO().remove(account);
+                    bankService.getAccountDAO().save();
+                    refreshAccountsPanel();
+                    JOptionPane.showMessageDialog(PersonDashboard.this, "Account closed successfully");
+                }
+            });
+            
+            rightPanel.add(closeBtn);
+        } else {
+            JLabel iconLbl = new JLabel(new VectorIcon(VectorIcon.Symbol.CARD, 30, Color.WHITE));
+            rightPanel.add(iconLbl);
+        }
         
         top.add(typeLbl, BorderLayout.WEST);
-        top.add(iconLbl, BorderLayout.EAST);
+        top.add(rightPanel, BorderLayout.EAST);
 
         JLabel balanceLbl = new JLabel(String.format("€ %.2f", account.getBalance()));
         balanceLbl.setFont(new Font("Segoe UI", Font.BOLD, 24));
@@ -336,8 +383,10 @@ public class PersonDashboard extends JPanel {
 
         card.addMouseListener(new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
-                showAccountActions(account);
+            public void mousePressed(MouseEvent e) {
+                if (e.getButton() == MouseEvent.BUTTON1) {
+                    showStatementsDialog(account);
+                }
             }
         });
 
@@ -422,8 +471,10 @@ public class PersonDashboard extends JPanel {
                     new EmptyBorder(20, 20, 20, 20)
                 ));
             }
-            public void mouseClicked(MouseEvent e) {
-                action.actionPerformed(null);
+            public void mousePressed(MouseEvent e) {
+                if (e.getButton() == MouseEvent.BUTTON1) {
+                    action.actionPerformed(null);
+                }
             }
         });
 
@@ -569,21 +620,35 @@ public class PersonDashboard extends JPanel {
     private JPanel createOrderItem(StandingOrder order) {
         JPanel item = new JPanel(new BorderLayout());
         item.setBackground(Color.WHITE);
-        item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
+        item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
         item.setBorder(BorderFactory.createCompoundBorder(
             new RoundedBorder(10, BORDER_COLOR),
             new EmptyBorder(15, 20, 15, 20)
         ));
 
-        JPanel left = new JPanel(new GridLayout(3, 1));
+        JPanel left = new JPanel(new GridLayout(4, 1, 0, 5));
         left.setOpaque(false);
         
         String typeStr = order.getOrderType().toString().replace("_", " ");
-        JLabel type = new JLabel(typeStr);
+        String destination = order.getDestinationIdentifier();
+        
+        // Try to get the account owner name for display
+        String displayText = typeStr + " → " + destination;
+        Account destAccount = bankService.getAccountDAO().getEntity(destination);
+        if (destAccount != null && destAccount.getOwner() != null) {
+            String ownerName = destAccount.getOwner().getUsername();
+            displayText = typeStr + " → " + destination + " (" + ownerName + ")";
+        }
+        
+        JLabel type = new JLabel(displayText);
         type.setFont(new Font("Segoe UI", Font.BOLD, 15));
         type.setForeground(TEXT_DARK);
         
-        JLabel detail = new JLabel(String.format("$%.2f every %d days", order.getAmount(), order.getFrequencyInDays()));
+        JLabel desc = new JLabel(order.getDescription());
+        desc.setFont(FONT_SMALL);
+        desc.setForeground(TEXT_MUTED);
+        
+        JLabel detail = new JLabel(String.format("€%.2f every %d days", order.getAmount(), order.getFrequencyInDays()));
         detail.setFont(FONT_BODY);
         detail.setForeground(TEXT_MUTED);
         
@@ -592,6 +657,7 @@ public class PersonDashboard extends JPanel {
         next.setForeground(PRIMARY_COLOR);
 
         left.add(type);
+        left.add(desc);
         left.add(detail);
         left.add(next);
 
@@ -622,26 +688,6 @@ public class PersonDashboard extends JPanel {
         }
     }
 
-    private void showAccountActions(Account account) {
-        String[] options = {"Deposit", "Withdraw", "Transfer", "Statements", "Delete", "Cancel"};
-        int choice = JOptionPane.showOptionDialog(controller.getMainFrame(),
-                "Select action for " + account.getAccountNumber(),
-                "Account Options",
-                JOptionPane.DEFAULT_OPTION,
-                JOptionPane.PLAIN_MESSAGE,
-                null,
-                options,
-                options[0]);
-
-        switch (choice) {
-            case 0: showDepositDialog(account); break;
-            case 1: showWithdrawDialog(account); break;
-            case 2: showTransferDialog(account); break;
-            case 3: showStatementsDialog(account); break;
-            case 4: showDeleteAccountDialog(account); break;
-        }
-    }
-
     private void showCreateAccountDialog() {
         JPanel panel = new JPanel(new GridLayout(2, 1, 5, 5));
         JLabel lbl = new JLabel("Initial Deposit:");
@@ -669,106 +715,18 @@ public class PersonDashboard extends JPanel {
         }
     }
 
-    private void showDepositDialog(Account account) {
-        String input = JOptionPane.showInputDialog(this, "Enter amount to deposit:", "Deposit", JOptionPane.PLAIN_MESSAGE);
-        if (input != null) {
-            try {
-                double amount = Double.parseDouble(input);
-                if(bankService.initiateDeposit(account, amount, "Deposit")) {
-                    bankService.getAccountDAO().save();
-                    refreshAccountsPanel();
-                    JOptionPane.showMessageDialog(this, "Success!");
-                }
-            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Invalid input"); }
-        }
-    }
-
-    private void showWithdrawDialog(Account account) {
-        String input = JOptionPane.showInputDialog(this, "Enter amount to withdraw:", "Withdraw", JOptionPane.PLAIN_MESSAGE);
-        if (input != null) {
-            try {
-                double amount = Double.parseDouble(input);
-                if(bankService.initiateWithdrawal(account, amount, "Withdrawal")) {
-                    bankService.getAccountDAO().save();
-                    refreshAccountsPanel();
-                    JOptionPane.showMessageDialog(this, "Success!");
-                } else {
-                    JOptionPane.showMessageDialog(this, "Insufficient funds");
-                }
-            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Invalid input"); }
-        }
-    }
-
-    private void showTransferDialog(Account source) {
-        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
-        JComboBox<String> toCombo = new JComboBox<>();
-        bankService.getUserAccounts().stream()
-                .filter(a -> !a.getAccountNumber().equals(source.getAccountNumber()))
-                .forEach(a -> toCombo.addItem(a.getAccountNumber()));
-        
-        JTextField amountField = new JTextField();
-        JTextField descField = new JTextField("Transfer");
-        
-        panel.add(new JLabel("To Account:"));
-        panel.add(toCombo);
-        panel.add(new JLabel("Amount:"));
-        panel.add(amountField);
-        panel.add(new JLabel("Description:"));
-        panel.add(descField);
-
-        int res = JOptionPane.showConfirmDialog(this, panel, "Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (res == JOptionPane.OK_OPTION) {
-            try {
-                Account dest = bankService.getUserAccountById((String)toCombo.getSelectedItem());
-                double amount = Double.parseDouble(amountField.getText());
-                if(bankService.initiateSimpleTransfer(source, dest, amount, descField.getText())) {
-                    bankService.getAccountDAO().save();
-                    refreshAccountsPanel();
-                    JOptionPane.showMessageDialog(this, "Transfer Successful");
-                } else {
-                    JOptionPane.showMessageDialog(this, "Transfer Failed");
-                }
-            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Error: " + e.getMessage()); }
-        }
-    }
-
-    private void showInterbankDialog(Account source) {
-        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
-        JTextField ibanField = new JTextField();
-        JTextField amountField = new JTextField();
-        JTextField descField = new JTextField("Interbank Transfer");
-        
-        panel.add(new JLabel("IBAN:"));
-        panel.add(ibanField);
-        panel.add(new JLabel("Amount:"));
-        panel.add(amountField);
-        panel.add(new JLabel("Description:"));
-        panel.add(descField);
-        panel.add(new JLabel("Fee: 1.50 €"));
-
-        int res = JOptionPane.showConfirmDialog(this, panel, "Interbank Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (res == JOptionPane.OK_OPTION) {
-            try {
-                double amount = Double.parseDouble(amountField.getText());
-                if(bankService.initiateInterBankTransfer(source, ibanField.getText(), amount, descField.getText())) {
-                    bankService.getAccountDAO().save();
-                    refreshAccountsPanel();
-                    JOptionPane.showMessageDialog(this, "Transfer Successful");
-                } else {
-                    JOptionPane.showMessageDialog(this, "Transfer Failed");
-                }
-            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Error"); }
-        }
-    }
-
     private void showStatementsDialog(Account account) {
         JDialog dialog = new JDialog(controller.getMainFrame(), "Statements - " + account.getAccountNumber(), true);
         dialog.setSize(800, 500);
         dialog.setLocationRelativeTo(this);
         
-        String[] cols = {"Date", "Time", "Description", "Amount", "Balance"};
+        String[] cols = {"Date", "Time", "Description", "Amount (€)", "Balance (€)"};
         DefaultTableModel model = new DefaultTableModel(cols, 0);
-        for(Statement s : bankService.getStatementsForAccount(account)) {
+        
+        List<Statement> statements = bankService.getStatementsForAccount(account);
+        // Reverse order to show newest first
+        for(int i = statements.size() - 1; i >= 0; i--) {
+            Statement s = statements.get(i);
             model.addRow(new Object[]{s.getDate(), s.getTime(), s.getDescription(), String.format("%.2f", s.getAmount()), String.format("%.2f", s.getBalanceAfter())});
         }
         
@@ -784,18 +742,6 @@ public class PersonDashboard extends JPanel {
         
         dialog.add(new JScrollPane(table));
         dialog.setVisible(true);
-    }
-    
-    private void showDeleteAccountDialog(Account account) {
-        int res = JOptionPane.showConfirmDialog(this, "Delete " + account.getAccountNumber() + "?", "Confirm", JOptionPane.YES_NO_OPTION);
-        if(res == JOptionPane.YES_OPTION) {
-            if(bankService.deleteUserAccountById(account.getAccountNumber())) {
-                bankService.getAccountDAO().save();
-                refreshAccountsPanel();
-            } else {
-                JOptionPane.showMessageDialog(this, "Cannot delete account.");
-            }
-        }
     }
 
     private void showPayBillDialog(Bill bill) {
@@ -822,42 +768,146 @@ public class PersonDashboard extends JPanel {
     }
 
     private void showCreateOrderDialog() {
-        JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
+        JPanel contentPanel = new JPanel(new GridLayout(0, 2, 10, 10));
+        contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         
         String[] types = {"Simple Transfer", "Interbank Transfer", "Bill Payment"};
         JComboBox<String> typeBox = new JComboBox<>(types);
         
         JComboBox<String> fromBox = new JComboBox<>();
-        bankService.getUserAccounts().forEach(a -> fromBox.addItem(a.getAccountNumber()));
+        List<Account> userAccounts = bankService.getUserAccounts();
+        userAccounts.forEach(a -> fromBox.addItem(a.getAccountNumber()));
         
+        // Dynamic target field
+        JPanel targetPanel = new JPanel(new BorderLayout());
+        JComboBox<String> toCombo = new JComboBox<>();
         JTextField toField = new JTextField();
+        JLabel toHintLabel = new JLabel();
+        toHintLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        toHintLabel.setForeground(TEXT_MUTED);
+        
+        // Initial setup for Simple Transfer
+        List<Account> allAccounts = bankService.getAccountDAO().getEntities();
+        String selectedFrom = (String)fromBox.getSelectedItem();
+        allAccounts.stream()
+            .filter(a -> selectedFrom == null || !a.getAccountNumber().equals(selectedFrom))
+            .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+        targetPanel.add(toCombo, BorderLayout.CENTER);
+        
         JTextField amountField = new JTextField();
+        JTextField descField = new JTextField("Standing Order");
         JTextField freqField = new JTextField("30");
         JTextField startField = new JTextField(LocalDate.now().toString());
+        JTextField endField = new JTextField(""); // Optional end date
         
-        panel.add(new JLabel("Type:")); panel.add(typeBox);
-        panel.add(new JLabel("From:")); panel.add(fromBox);
-        panel.add(new JLabel("To (Acc/IBAN):")); panel.add(toField);
-        panel.add(new JLabel("Amount:")); panel.add(amountField);
-        panel.add(new JLabel("Every (days):")); panel.add(freqField);
-        panel.add(new JLabel("Start Date:")); panel.add(startField);
+        // Update target dropdown when source changes
+        fromBox.addActionListener(e -> {
+            String selected = (String)typeBox.getSelectedItem();
+            String fromAcc = (String)fromBox.getSelectedItem();
+            
+            if(selected.contains("Simple")) {
+                toCombo.removeAllItems();
+                allAccounts.stream()
+                    .filter(a -> fromAcc == null || !a.getAccountNumber().equals(fromAcc))
+                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+            } else if(selected.contains("Bill")) {
+                toCombo.removeAllItems();
+                allAccounts.stream()
+                    .filter(a -> a instanceof BusinessAccount)
+                    .filter(a -> fromAcc == null || !a.getAccountNumber().equals(fromAcc))
+                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+            }
+        });
         
-        int res = JOptionPane.showConfirmDialog(this, panel, "New Standing Order", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        // Update target field based on type selection
+        typeBox.addActionListener(e -> {
+            String selected = (String)typeBox.getSelectedItem();
+            String fromAcc = (String)fromBox.getSelectedItem();
+            targetPanel.removeAll();
+            
+            if(selected.contains("Simple")) {
+                toCombo.removeAllItems();
+                allAccounts.stream()
+                    .filter(a -> fromAcc == null || !a.getAccountNumber().equals(fromAcc))
+                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+                targetPanel.add(toCombo, BorderLayout.CENTER);
+            } else if(selected.contains("Interbank")) {
+                toField.setText("");
+                toHintLabel.setText("Enter IBAN (e.g., USXXX... or GRXXX...)");
+                JPanel interbankPanel = new JPanel(new BorderLayout());
+                interbankPanel.add(toField, BorderLayout.CENTER);
+                interbankPanel.add(toHintLabel, BorderLayout.SOUTH);
+                targetPanel.add(interbankPanel, BorderLayout.CENTER);
+            } else if(selected.contains("Bill")) {
+                toCombo.removeAllItems();
+                allAccounts.stream()
+                    .filter(a -> a instanceof BusinessAccount)
+                    .filter(a -> fromAcc == null || !a.getAccountNumber().equals(fromAcc))
+                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+                targetPanel.add(toCombo, BorderLayout.CENTER);
+            }
+            
+            targetPanel.revalidate();
+            targetPanel.repaint();
+        });
+        
+        contentPanel.add(new JLabel("Type:")); contentPanel.add(typeBox);
+        contentPanel.add(new JLabel("From:")); contentPanel.add(fromBox);
+        contentPanel.add(new JLabel("To IBAN:")); contentPanel.add(targetPanel);
+        contentPanel.add(new JLabel("Amount:")); contentPanel.add(amountField);
+        contentPanel.add(new JLabel("Description:")); contentPanel.add(descField);
+        contentPanel.add(new JLabel("Every (days):")); contentPanel.add(freqField);
+        contentPanel.add(new JLabel("Start Date:")); contentPanel.add(startField);
+        contentPanel.add(new JLabel("End Date (optional):")); contentPanel.add(endField);
+        
+        // Wrap in scroll pane with fixed size
+        JScrollPane scrollPane = new JScrollPane(contentPanel);
+        scrollPane.setPreferredSize(new Dimension(500, 300));
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        
+        int res = JOptionPane.showConfirmDialog(this, scrollPane, "New Standing Order", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if(res == JOptionPane.OK_OPTION) {
             try {
                 Account from = bankService.getUserAccountById((String)fromBox.getSelectedItem());
                 double amount = Double.parseDouble(amountField.getText());
+                
+                // Validate positive amount
+                if(amount <= 0) {
+                    JOptionPane.showMessageDialog(this, "Amount must be positive", "Invalid Amount", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
                 int freq = Integer.parseInt(freqField.getText());
-                LocalDate date = LocalDate.parse(startField.getText());
+                LocalDate startDate = LocalDate.parse(startField.getText());
+                LocalDate endDate = endField.getText().trim().isEmpty() ? null : LocalDate.parse(endField.getText());
+                
+                // Validate end date if specified
+                if(endDate != null) {
+                    if(endDate.isBefore(startDate) || endDate.isEqual(startDate)) {
+                        JOptionPane.showMessageDialog(this, "End date must be after start date", "Invalid Date", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                }
+                
                 String type = (String)typeBox.getSelectedItem();
-                String to = toField.getText();
+                String to = "";
+                
+                if(type.contains("Simple") || type.contains("Bill")) {
+                    String selected = (String)toCombo.getSelectedItem();
+                    to = selected != null ? selected.split(" ")[0] : "";
+                } else {
+                    to = toField.getText();
+                }
+                
+                String description = descField.getText();
                 
                 StandingOrder order = null;
                 if(type.contains("Simple")) {
-                    Account dest = bankService.getUserAccountById(to);
-                    if(dest!=null) order = bankService.createNewStandingOrder(from, dest, amount, "Order", date, freq, null);
+                    Account dest = bankService.getAccountDAO().getEntity(to);
+                    if(dest!=null) order = bankService.createNewStandingOrder(from, dest, amount, description, startDate, freq, endDate);
                 } else if(type.contains("Interbank")) {
-                    order = bankService.createInterbankStandingOrder(from, to, amount, "Order", date, freq, null);
+                    order = bankService.createInterbankStandingOrder(from, to, amount, description, startDate, freq, endDate);
                 }
                 
                 if(order != null) {
@@ -880,20 +930,191 @@ public class PersonDashboard extends JPanel {
     }
 
     private void showQuickDeposit() {
-        if(bankService.getUserAccounts().isEmpty()) return;
-        showDepositDialog(bankService.getUserAccounts().get(0));
+        List<Account> accounts = bankService.getUserAccounts();
+        if(accounts.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No accounts available");
+            return;
+        }
+        
+        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JComboBox<String> accCombo = new JComboBox<>();
+        accounts.forEach(a -> accCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+        JTextField amountField = new JTextField();
+        JTextField descField = new JTextField("Deposit");
+        
+        panel.add(new JLabel("Select Account:"));
+        panel.add(accCombo);
+        panel.add(new JLabel("Amount:"));
+        panel.add(amountField);
+        panel.add(new JLabel("Description:"));
+        panel.add(descField);
+        
+        int res = JOptionPane.showConfirmDialog(this, panel, "Deposit Funds", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if(res == JOptionPane.OK_OPTION) {
+            try {
+                String accNum = ((String)accCombo.getSelectedItem()).split(" ")[0];
+                Account acc = bankService.getUserAccountById(accNum);
+                double amount = Double.parseDouble(amountField.getText());
+                
+                if(amount <= 0) {
+                    JOptionPane.showMessageDialog(this, "Amount must be positive", "Invalid Amount", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
+                if(bankService.initiateDeposit(acc, amount, descField.getText())) {
+                    bankService.getAccountDAO().save();
+                    refreshAccountsPanel();
+                    JOptionPane.showMessageDialog(this, "Success!");
+                }
+            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Invalid input"); }
+        }
     }
     private void showQuickWithdraw() {
-        if(bankService.getUserAccounts().isEmpty()) return;
-        showWithdrawDialog(bankService.getUserAccounts().get(0));
+        List<Account> accounts = bankService.getUserAccounts();
+        if(accounts.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No accounts available");
+            return;
+        }
+        
+        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JComboBox<String> accCombo = new JComboBox<>();
+        accounts.forEach(a -> accCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+        JTextField amountField = new JTextField();
+        JTextField descField = new JTextField("Withdrawal");
+        
+        panel.add(new JLabel("Select Account:"));
+        panel.add(accCombo);
+        panel.add(new JLabel("Amount:"));
+        panel.add(amountField);
+        panel.add(new JLabel("Description:"));
+        panel.add(descField);
+        
+        int res = JOptionPane.showConfirmDialog(this, panel, "Withdraw Funds", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if(res == JOptionPane.OK_OPTION) {
+            try {
+                String accNum = ((String)accCombo.getSelectedItem()).split(" ")[0];
+                Account acc = bankService.getUserAccountById(accNum);
+                double amount = Double.parseDouble(amountField.getText());
+                if(bankService.initiateWithdrawal(acc, amount, descField.getText())) {
+                    bankService.getAccountDAO().save();
+                    refreshAccountsPanel();
+                    JOptionPane.showMessageDialog(this, "Success!");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Insufficient funds");
+                }
+            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Invalid input"); }
+        }
     }
     private void showQuickTransfer() {
-        if(bankService.getUserAccounts().isEmpty()) return;
-        showTransferDialog(bankService.getUserAccounts().get(0));
+        List<Account> userAccounts = bankService.getUserAccounts();
+        if(userAccounts.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No accounts available");
+            return;
+        }
+        
+        List<Account> allAccounts = bankService.getAccountDAO().getEntities();
+        
+        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JComboBox<String> fromCombo = new JComboBox<>();
+        JComboBox<String> toCombo = new JComboBox<>();
+        
+        // Populate source account dropdown (only user's accounts)
+        userAccounts.forEach(a -> {
+            String item = a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")";
+            fromCombo.addItem(item);
+        });
+        
+        // Initial population of destination dropdown (all accounts except selected source)
+        String selectedFrom = (String)fromCombo.getSelectedItem();
+        String selectedFromAccNum = selectedFrom != null ? selectedFrom.split(" ")[0] : null;
+        allAccounts.stream()
+            .filter(a -> !a.getAccountNumber().equals(selectedFromAccNum))
+            .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+        
+        // Update destination dropdown when source changes
+        fromCombo.addActionListener(e -> {
+            String from = (String)fromCombo.getSelectedItem();
+            if(from != null) {
+                String fromAccNum = from.split(" ")[0];
+                toCombo.removeAllItems();
+                allAccounts.stream()
+                    .filter(a -> !a.getAccountNumber().equals(fromAccNum))
+                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+            }
+        });
+        
+        JTextField amountField = new JTextField();
+        JTextField descField = new JTextField("Transfer");
+        
+        panel.add(new JLabel("From Account:"));
+        panel.add(fromCombo);
+        panel.add(new JLabel("To Account:"));
+        panel.add(toCombo);
+        panel.add(new JLabel("Amount:"));
+        panel.add(amountField);
+        panel.add(new JLabel("Description:"));
+        panel.add(descField);
+        
+        int res = JOptionPane.showConfirmDialog(this, panel, "Internal Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if(res == JOptionPane.OK_OPTION) {
+            try {
+                String fromAccNum = ((String)fromCombo.getSelectedItem()).split(" ")[0];
+                String toAccNum = ((String)toCombo.getSelectedItem()).split(" ")[0];
+                
+                Account source = bankService.getUserAccountById(fromAccNum);
+                Account dest = bankService.getAccountDAO().getEntity(toAccNum);
+                double amount = Double.parseDouble(amountField.getText());
+                
+                if(bankService.initiateSimpleTransfer(source, dest, amount, descField.getText())) {
+                    bankService.getAccountDAO().save();
+                    refreshAccountsPanel();
+                    JOptionPane.showMessageDialog(this, "Transfer Successful");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Transfer Failed");
+                }
+            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Error: " + e.getMessage()); }
+        }
     }
     private void showQuickInterbank() {
-        if(bankService.getUserAccounts().isEmpty()) return;
-        showInterbankDialog(bankService.getUserAccounts().get(0));
+        List<Account> accounts = bankService.getUserAccounts();
+        if(accounts.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No accounts available");
+            return;
+        }
+        
+        JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JComboBox<String> accCombo = new JComboBox<>();
+        accounts.forEach(a -> accCombo.addItem(a.getAccountNumber() + " (€" + String.format("%.2f", a.getBalance()) + ")"));
+        JTextField ibanField = new JTextField();
+        JTextField amountField = new JTextField();
+        JTextField descField = new JTextField("Interbank Transfer");
+        
+        panel.add(new JLabel("From Account:"));
+        panel.add(accCombo);
+        panel.add(new JLabel("To IBAN:"));
+        panel.add(ibanField);
+        panel.add(new JLabel("Amount:"));
+        panel.add(amountField);
+        panel.add(new JLabel("Description:"));
+        panel.add(descField);
+        panel.add(new JLabel("Fee: 1.50 €"));
+        
+        int res = JOptionPane.showConfirmDialog(this, panel, "Interbank Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if(res == JOptionPane.OK_OPTION) {
+            try {
+                String accNum = ((String)accCombo.getSelectedItem()).split(" ")[0];
+                Account source = bankService.getUserAccountById(accNum);
+                double amount = Double.parseDouble(amountField.getText());
+                
+                if(bankService.initiateInterBankTransfer(source, ibanField.getText(), amount, descField.getText())) {
+                    bankService.getAccountDAO().save();
+                    refreshAccountsPanel();
+                    JOptionPane.showMessageDialog(this, "Transfer Successful");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Transfer Failed");
+                }
+            } catch (Exception e) { JOptionPane.showMessageDialog(this, "Error: " + e.getMessage()); }
+        }
     }
 
     // ================= CUSTOM COMPONENTS =================
@@ -952,7 +1173,7 @@ public class PersonDashboard extends JPanel {
      */
     private static class VectorIcon implements Icon {
         enum Symbol {
-            DASHBOARD, LIGHTNING, DOC, REFRESH, BANK, CARD, DEPOSIT, WITHDRAW, TRANSFER, POWER, USER
+            DASHBOARD, LIGHTNING, DOC, REFRESH, BANK, CARD, DEPOSIT, WITHDRAW, TRANSFER
         }
 
         private Symbol symbol;
@@ -1026,14 +1247,6 @@ public class PersonDashboard extends JPanel {
                 case TRANSFER: // Left/Right Arrows
                     g2.drawLine(4, 8, 14, 8); g2.drawLine(11, 5, 14, 8); g2.drawLine(11, 11, 14, 8);
                     g2.drawLine(10, 16, 20, 16); g2.drawLine(13, 13, 10, 16); g2.drawLine(13, 19, 10, 16);
-                    break;
-                case POWER:
-                    g2.drawArc(6, 6, 12, 12, -60, 300);
-                    g2.drawLine(12, 4, 12, 10);
-                    break;
-                case USER:
-                    g2.drawOval(8, 4, 8, 8); // Head
-                    g2.drawArc(4, 14, 16, 10, 0, 180); // Shoulders
                     break;
             }
             g2.dispose();

@@ -15,18 +15,18 @@
     "userType": "PERSON"
   },
   {
-    "firstName": "Sokratis",
-    "lastName": "Siganos",
-    "userId": "1003",
-    "username": "swkos",
-    "password": "123",
-    "userType": "PERSON"
-  },
-  {
     "businessName": "Super Shop",
     "userId": "1004",
     "username": "tuc",
     "password": "123",
     "userType": "BUSINESS"
+  },
+  {
+    "firstName": "Sokratis",
+    "lastName": "Siganos",
+    "userId": "1005",
+    "username": "swkos",
+    "password": "123",
+    "userType": "PERSON"
   }
 ]
