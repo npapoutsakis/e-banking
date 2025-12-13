@@ -209,17 +209,17 @@ public class SimulationService {
         System.out.println("SIMULATION SUMMARY");
         System.out.println();
         System.out.println("Interest Calculation:");
-        System.out.println("  • Total applications:    " + totalInterestApplications);
-        System.out.println("  • Total interest paid:   €" + String.format("%.2f", totalInterestPaid));
+        System.out.println("  - Total applications:    " + totalInterestApplications);
+        System.out.println("  - Total interest paid:   €" + String.format("%.2f", totalInterestPaid));
         System.out.println();
         System.out.println("Standing Orders:");
-        System.out.println("  • Successfully executed: " + totalStandingOrdersExecuted);
-        System.out.println("  • Failed/Cancelled:      " + totalStandingOrdersFailed);
-        System.out.println("  • Active remaining:      " + this.bankService.getStandingOrderDAO().getEntities().stream().filter(StandingOrder::isActive).count());
+        System.out.println("  - Successfully executed: " + totalStandingOrdersExecuted);
+        System.out.println("  - Failed/Cancelled:      " + totalStandingOrdersFailed);
+        System.out.println("  - Active remaining:      " + this.bankService.getStandingOrderDAO().getEntities().stream().filter(StandingOrder::isActive).count());
         System.out.println();
         System.out.println("Account Status:");
-        System.out.println("  • Total accounts:        " + accounts.size());
-        System.out.println("  • Total balance:         €" + String.format("%.2f", totalBalance));
+        System.out.println("  - Total accounts:        " + accounts.size());
+        System.out.println("  - Total balance:         €" + String.format("%.2f", totalBalance));
         System.out.println();
         System.out.println("SIMULATION COMPLETED");
     }

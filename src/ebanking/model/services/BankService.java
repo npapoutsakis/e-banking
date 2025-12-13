@@ -365,8 +365,8 @@ public class BankService {
 
         // filter accounts by owner
         for (Account account : this.accountDAO.getEntities()) {
-            String current_user_id = currentUser.getUserId(); // UserID
-            String account_owner_id = account.getOwner().getUserId(); // Account OwnerID
+            String current_user_id = currentUser.getUserId();
+            String account_owner_id = account.getOwner().getUserId();
             if (account_owner_id.equals(current_user_id)) {
                 accounts.add(account);
             }

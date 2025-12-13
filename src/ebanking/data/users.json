@@ -1,6 +1,6 @@
 [
   {
-    "systemDate": "2026-03-29",
+    "systemDate": "2026-03-30",
     "userId": "1001",
     "username": "admin",
     "password": "admin",
@@ -15,18 +15,18 @@
     "userType": "PERSON"
   },
   {
-    "firstName": "Sokratis",
-    "lastName": "Siganos",
-    "userId": "1003",
-    "username": "swkos",
-    "password": "123",
-    "userType": "PERSON"
-  },
-  {
     "businessName": "Super Shop",
     "userId": "1004",
     "username": "tuc",
     "password": "123",
     "userType": "BUSINESS"
+  },
+  {
+    "firstName": "Sokratis",
+    "lastName": "Siganos",
+    "userId": "1005",
+    "username": "swkos",
+    "password": "123",
+    "userType": "PERSON"
   }
 ]
