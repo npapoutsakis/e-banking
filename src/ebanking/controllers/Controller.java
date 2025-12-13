@@ -6,7 +6,7 @@ import ebanking.view.*;
 import javax.swing.*;
 
 /**
- * Main Controller - manages GUI interface and navigation
+ * Main Controller
  */
 public class Controller {
     
@@ -22,9 +22,6 @@ public class Controller {
         initializeFrame();
     }
     
-    /**
-     * Initialize main application frame
-     */
     private void initializeFrame() {
         mainFrame = new JFrame("Bank Of TUC - E-Banking System");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -40,17 +37,11 @@ public class Controller {
         });
     }
     
-    /**
-     * Start the application
-     */
     public void start() {
         showLoginScreen();
         mainFrame.setVisible(true);
     }
     
-    /**
-     * Show login screen
-     */
     public void showLoginScreen() {
         loginPanel = new LoginPanel(this);
         mainFrame.getContentPane().removeAll();
@@ -59,9 +50,6 @@ public class Controller {
         mainFrame.repaint();
     }
     
-    /**
-     * Handle login attempt
-     */
     public void handleLogin(String username, String password) {
         boolean success = bankService.login(username, password);
         
@@ -76,9 +64,6 @@ public class Controller {
         }
     }
     
-    /**
-     * Show appropriate dashboard based on user type
-     */
     private void showDashboard(User user) {
         mainFrame.getContentPane().removeAll();
         
@@ -103,9 +88,6 @@ public class Controller {
         mainFrame.repaint();
     }
     
-    /**
-     * Handle logout
-     */
     public void handleLogout() {
         int confirm = JOptionPane.showConfirmDialog(mainFrame,
             "Are you sure you want to logout?",
@@ -118,16 +100,10 @@ public class Controller {
         }
     }
     
-    /**
-     * Get bank service instance
-     */
     public BankService getBankService() {
         return bankService;
     }
     
-    /**
-     * Get main frame
-     */
     public JFrame getMainFrame() {
         return mainFrame;
     }

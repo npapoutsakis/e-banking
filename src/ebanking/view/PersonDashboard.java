@@ -18,23 +18,12 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class PersonDashboard extends JPanel {
-
-    private static final Color BG_COLOR = new Color(243, 244, 246);
-    private static final Color SIDEBAR_BG = Color.WHITE;
-    private static final Color PRIMARY_COLOR = new Color(79, 70, 229); // Indigo
-    private static final Color ACCENT_COLOR = new Color(99, 102, 241);
-    private static final Color TEXT_DARK = new Color(17, 24, 39);
-    private static final Color TEXT_MUTED = new Color(107, 114, 128);
-    private static final Color BORDER_COLOR = new Color(229, 231, 235);
-    private static final Color DANGER_COLOR = new Color(239, 68, 68);
-    private static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 18);
-    private static final Font FONT_BODY = new Font("Segoe UI", Font.PLAIN, 14);
-    private static final Font FONT_SMALL = new Font("Segoe UI", Font.PLAIN, 12);
 
     private Controller controller;
     private BankService bankService;
@@ -78,17 +67,17 @@ public class PersonDashboard extends JPanel {
     private JPanel createSidebar() {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new BorderLayout());
-        sidebar.setBackground(SIDEBAR_BG);
+        sidebar.setBackground(Color.WHITE);
         sidebar.setPreferredSize(new Dimension(260, 0));
-        sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, BORDER_COLOR));
+        sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, new Color(229, 231, 235)));
 
         // Brand
-        JPanel brandPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 25));
-        brandPanel.setBackground(SIDEBAR_BG);
+        JPanel brandPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 25));
+        brandPanel.setBackground(Color.WHITE);
         
         JLabel brandLabel = new JLabel("Bank Of TUC");
         brandLabel.setFont(new Font("Segoe UI", Font.BOLD, 22));
-        brandLabel.setForeground(PRIMARY_COLOR);
+        brandLabel.setForeground(new Color(79, 70, 229));
         
         brandPanel.add(brandLabel);
         sidebar.add(brandPanel, BorderLayout.NORTH);
@@ -96,7 +85,7 @@ public class PersonDashboard extends JPanel {
         // Navigation
         JPanel navPanel = new JPanel();
         navPanel.setLayout(new BoxLayout(navPanel, BoxLayout.Y_AXIS));
-        navPanel.setBackground(SIDEBAR_BG);
+        navPanel.setBackground(Color.WHITE);
         navPanel.setBorder(new EmptyBorder(20, 15, 20, 15));
         addNavButton(navPanel, "Dashboard", "accounts");
         addNavButton(navPanel, "Transactions", "transactions");
@@ -105,40 +94,34 @@ public class PersonDashboard extends JPanel {
 
         sidebar.add(navPanel, BorderLayout.CENTER);
 
-        // User Profile / Bottom
+        // User Profile with Logout Button
         JPanel userPanel = new JPanel(new BorderLayout());
         userPanel.setBackground(new Color(249, 250, 251));
-        userPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, BORDER_COLOR));
+        userPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(229, 231, 235)));
         userPanel.setPreferredSize(new Dimension(0, 80));
         
-        JPanel userInfo = new JPanel(new GridLayout(2, 1, 0, 0));
-        userInfo.setBackground(userPanel.getBackground());
-        userInfo.setBorder(new EmptyBorder(0, 20, 0, 0));
-        
-        String fullName = currentUser != null ? currentUser.getFirstName() + " " + currentUser.getLastName() : "User";
-        JLabel nameLabel = new JLabel(fullName);
-        nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        nameLabel.setForeground(TEXT_DARK);
-        
-        JLabel idLabel = new JLabel("Personal Account");
-        idLabel.setFont(FONT_SMALL);
-        idLabel.setForeground(TEXT_MUTED);
-        
-        userInfo.add(nameLabel);
-        userInfo.add(idLabel);
-
-        userPanel.add(userInfo, BorderLayout.CENTER);
-        
+        // Logout button
+        JButton logoutBtn = new JButton("Logout");
+        logoutBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        logoutBtn.setForeground(new Color(220, 38, 38));
+        logoutBtn.setBackground(Color.WHITE);
+        logoutBtn.setBorder(new EmptyBorder(12, 20, 12, 20));
+        logoutBtn.setHorizontalAlignment(SwingConstants.CENTER);
+        logoutBtn.setFocusPainted(false);
+        logoutBtn.setBorderPainted(false);
+        logoutBtn.setOpaque(true);
+        logoutBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        logoutBtn.addActionListener(e -> controller.handleLogout());
+        userPanel.add(logoutBtn, BorderLayout.CENTER);
         sidebar.add(userPanel, BorderLayout.SOUTH);
-
         return sidebar;
     }
 
     private void addNavButton(JPanel panel, String text, String viewName) {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        btn.setForeground(viewName.equals("accounts") ? PRIMARY_COLOR : TEXT_MUTED);
-        btn.setBackground(viewName.equals("accounts") ? new Color(238, 242, 255) : SIDEBAR_BG);
+        btn.setForeground(viewName.equals("accounts") ? new Color(79, 70, 229) : new Color(107, 114, 128));
+        btn.setBackground(viewName.equals("accounts") ? new Color(238, 242, 255) : Color.WHITE);
         btn.setBorder(new EmptyBorder(12, 20, 12, 20));
         btn.setHorizontalAlignment(SwingConstants.LEFT);
         btn.setFocusPainted(false);
@@ -159,11 +142,11 @@ public class PersonDashboard extends JPanel {
     private void updateNavState(String activeView) {
         navButtons.forEach((view, btn) -> {
             if (view.equals(activeView)) {
-                btn.setForeground(PRIMARY_COLOR);
+                btn.setForeground(new Color(79, 70, 229));
                 btn.setBackground(new Color(238, 242, 255));
             } else {
-                btn.setForeground(TEXT_MUTED);
-                btn.setBackground(SIDEBAR_BG);
+                btn.setForeground(new Color(107, 114, 128));
+                btn.setBackground(Color.WHITE);
             }
         });
         this.currentView = activeView;
@@ -173,13 +156,15 @@ public class PersonDashboard extends JPanel {
         JPanel header = new JPanel(new BorderLayout());
         header.setBorder(new EmptyBorder(25, 30, 0, 30));
 
-        JLabel title = new JLabel("Overview");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        
-        JLabel dateLabel = new JLabel(bankService.getSystemDate().toString());
-        dateLabel.setFont(FONT_BODY);
-
         JPanel textPanel = new JPanel(new GridLayout(2, 1));
+        String fullName = currentUser != null ? currentUser.getFirstName() + " " + currentUser.getLastName() : "User";
+        JLabel title = new JLabel("Welcome, " + fullName);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        title.setForeground(new Color(17, 24, 39));
+        
+        JLabel dateLabel = new JLabel(bankService.getSystemDate().format(DateTimeFormatter.ofPattern("MMMM dd, yyyy")));
+        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dateLabel.setForeground(new Color(107, 114, 128));
         textPanel.add(title);
         textPanel.add(dateLabel);
 
@@ -188,14 +173,27 @@ public class PersonDashboard extends JPanel {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setOpaque(false);
         
-        ModernButton createAccBtn = new ModernButton("+ New Account", PRIMARY_COLOR);
-        createAccBtn.addActionListener(e -> showCreateAccountDialog());
-        
-        ModernButton logoutBtn = new ModernButton("Logout", DANGER_COLOR);
-        logoutBtn.addActionListener(e -> controller.handleLogout());
-        
-        buttonPanel.add(createAccBtn);
-        buttonPanel.add(logoutBtn);
+        JButton createAccountButton = new JButton("+ New Account") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                super.paintComponent(g);
+                g2.dispose();
+            }
+        };
+        createAccountButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        createAccountButton.setBackground(new Color(79, 70, 229));
+        createAccountButton.setForeground(Color.WHITE);
+        createAccountButton.setFocusPainted(false);
+        createAccountButton.setBorderPainted(false);
+        createAccountButton.setContentAreaFilled(false);
+        createAccountButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        createAccountButton.setBorder(new EmptyBorder(10, 20, 10, 20));
+        createAccountButton.addActionListener(e -> showCreateAccountDialog());
+        buttonPanel.add(createAccountButton);
         
         header.add(buttonPanel, BorderLayout.EAST);
 
@@ -229,8 +227,8 @@ public class PersonDashboard extends JPanel {
 
         if (accounts.isEmpty()) {
             JLabel empty = new JLabel("No accounts found.");
-            empty.setFont(FONT_TITLE);
-            empty.setForeground(TEXT_MUTED);
+            empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
+            empty.setForeground(new Color(107, 114, 128));
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             accountsGrid.add(Box.createVerticalGlue());
             accountsGrid.add(empty);
@@ -250,31 +248,33 @@ public class PersonDashboard extends JPanel {
         row.setBackground(Color.WHITE);
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
         row.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(10, BORDER_COLOR),
+            new Border() {
+                public Insets getBorderInsets(Component c) { return new Insets(11, 11, 12, 10); }
+                public boolean isBorderOpaque() { return true; }
+                public void paintBorder(Component comp, Graphics g, int x, int y, int w, int h) {
+                    Graphics2D g2 = (Graphics2D) g;
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(229, 231, 235));
+                    g2.drawRoundRect(x, y, w-1, h-1, 10, 10);
+                }
+            },
             new EmptyBorder(15, 20, 15, 20)
         ));
 
-        JPanel left = new JPanel(new GridLayout(3, 1, 0, 5));
+        JPanel left = new JPanel(new GridLayout(2, 1, 0, 5));
         left.setOpaque(false);
         
         // Account number
         JLabel accountNumLbl = new JLabel(account.getAccountNumber());
         accountNumLbl.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        accountNumLbl.setForeground(TEXT_DARK);
-        
-        // Account type
-        String accountType = account.getAccountNumber().startsWith("PT") ? "Personal Account" : "Business Account";
-        JLabel typeLbl = new JLabel(accountType);
-        typeLbl.setFont(FONT_SMALL);
-        typeLbl.setForeground(TEXT_MUTED);
+        accountNumLbl.setForeground(new Color(17, 24, 39));
         
         // Balance
         JLabel balanceLbl = new JLabel(String.format("Balance: €%.2f", account.getBalance()));
-        balanceLbl.setFont(FONT_BODY);
-        balanceLbl.setForeground(PRIMARY_COLOR);
+        balanceLbl.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        balanceLbl.setForeground(new Color(79, 70, 229));
 
         left.add(accountNumLbl);
-        left.add(typeLbl);
         left.add(balanceLbl);
 
         row.add(left, BorderLayout.CENTER);
@@ -284,15 +284,52 @@ public class PersonDashboard extends JPanel {
         rightPanel.setOpaque(false);
         
         // Statements button
-        ModernButton statementsBtn = new ModernButton("Statements", PRIMARY_COLOR);
+        JButton statementsBtn = new JButton("Statements") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 10, 10);
+                super.paintComponent(g);
+                g2.dispose();
+            }
+        };
+        statementsBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        statementsBtn.setBackground(new Color(79, 70, 229));
+        statementsBtn.setForeground(Color.WHITE);
+        statementsBtn.setFocusPainted(false);
+        statementsBtn.setBorderPainted(false);
+        statementsBtn.setContentAreaFilled(false);
+        statementsBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        statementsBtn.setBorder(new EmptyBorder(10, 20, 10, 20));
         statementsBtn.addActionListener(e -> showStatementsDialog(account));
         rightPanel.add(statementsBtn);
         
         // Close button if balance is zero
         if (account.getBalance() == 0.0) {
-            ModernButton closeBtn = new ModernButton("Close", Color.WHITE);
-            closeBtn.setForeground(DANGER_COLOR);
-            closeBtn.setBorder(BorderFactory.createLineBorder(DANGER_COLOR));
+            JButton closeBtn = new JButton("Close") {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(getBackground());
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                    super.paintComponent(g);
+                    g2.dispose();
+                }
+            };
+            closeBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            closeBtn.setBackground(Color.WHITE);
+            closeBtn.setForeground(new Color(239, 68, 68));
+            closeBtn.setFocusPainted(false);
+            closeBtn.setBorderPainted(true);
+            closeBtn.setContentAreaFilled(false);
+            closeBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            closeBtn.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(239, 68, 68)),
+                new EmptyBorder(10, 20, 10, 20)
+            ));
             closeBtn.addActionListener(e -> {
                 int confirm = JOptionPane.showConfirmDialog(PersonDashboard.this, 
                     "Are you sure you want to close account " + account.getAccountNumber() + "?",
@@ -321,8 +358,8 @@ public class PersonDashboard extends JPanel {
         panel.setOpaque(false);
 
         JLabel title = new JLabel("What would you like to do?");
-        title.setFont(FONT_TITLE);
-        title.setForeground(TEXT_DARK);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        title.setForeground(new Color(17, 24, 39));
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JPanel grid = new JPanel(new GridLayout(2, 2, 20, 20));
@@ -347,7 +384,17 @@ public class PersonDashboard extends JPanel {
         JPanel card = new JPanel(new BorderLayout());
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(15, BORDER_COLOR),
+            new Border() {
+                public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(229, 231, 235));
+                    g2.drawRoundRect(x, y, width - 1, height - 1, 15, 15);
+                    g2.dispose();
+                }
+                public Insets getBorderInsets(Component c) { return new Insets(1, 1, 1, 1); }
+                public boolean isBorderOpaque() { return false; }
+            },
             new EmptyBorder(20, 20, 20, 20)
         ));
         card.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -356,11 +403,11 @@ public class PersonDashboard extends JPanel {
         textPanel.setOpaque(false);
         JLabel tLbl = new JLabel(title);
         tLbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        tLbl.setForeground(TEXT_DARK);
+        tLbl.setForeground(new Color(17, 24, 39));
         
         JLabel sLbl = new JLabel(subtitle);
-        sLbl.setFont(FONT_SMALL);
-        sLbl.setForeground(TEXT_MUTED);
+        sLbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        sLbl.setForeground(new Color(107, 114, 128));
         
         textPanel.add(tLbl);
         textPanel.add(sLbl);
@@ -371,14 +418,34 @@ public class PersonDashboard extends JPanel {
             public void mouseEntered(MouseEvent e) {
                 card.setBackground(new Color(249, 250, 251));
                 card.setBorder(BorderFactory.createCompoundBorder(
-                    new RoundedBorder(15, PRIMARY_COLOR),
+                    new Border() {
+                        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                            Graphics2D g2 = (Graphics2D) g.create();
+                            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                            g2.setColor(new Color(79, 70, 229));
+                            g2.drawRoundRect(x, y, width - 1, height - 1, 15, 15);
+                            g2.dispose();
+                        }
+                        public Insets getBorderInsets(Component c) { return new Insets(1, 1, 1, 1); }
+                        public boolean isBorderOpaque() { return false; }
+                    },
                     new EmptyBorder(20, 20, 20, 20)
                 ));
             }
             public void mouseExited(MouseEvent e) {
                 card.setBackground(Color.WHITE);
                 card.setBorder(BorderFactory.createCompoundBorder(
-                    new RoundedBorder(15, BORDER_COLOR),
+                    new Border() {
+                        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                            Graphics2D g2 = (Graphics2D) g.create();
+                            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                            g2.setColor(new Color(229, 231, 235));
+                            g2.drawRoundRect(x, y, width - 1, height - 1, 15, 15);
+                            g2.dispose();
+                        }
+                        public Insets getBorderInsets(Component c) { return new Insets(1, 1, 1, 1); }
+                        public boolean isBorderOpaque() { return false; }
+                    },
                     new EmptyBorder(20, 20, 20, 20)
                 ));
             }
@@ -417,8 +484,8 @@ public class PersonDashboard extends JPanel {
 
         if (bills.isEmpty()) {
             JLabel empty = new JLabel("You're all caught up! No unpaid bills.");
-            empty.setFont(FONT_TITLE);
-            empty.setForeground(TEXT_MUTED);
+            empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
+            empty.setForeground(new Color(107, 114, 128));
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             billsListPanel.add(Box.createVerticalGlue());
             billsListPanel.add(empty);
@@ -438,7 +505,17 @@ public class PersonDashboard extends JPanel {
         item.setBackground(Color.WHITE);
         item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
         item.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(10, BORDER_COLOR),
+            new Border() {
+                public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(229, 231, 235));
+                    g2.drawRoundRect(x, y, width - 1, height - 1, 10, 10);
+                    g2.dispose();
+                }
+                public Insets getBorderInsets(Component c) { return new Insets(1, 1, 1, 1); }
+                public boolean isBorderOpaque() { return false; }
+            },
             new EmptyBorder(15, 20, 15, 20)
         ));
 
@@ -447,21 +524,39 @@ public class PersonDashboard extends JPanel {
         
         JLabel issuer = new JLabel(bill.getIssuer().getBusinessName());
         issuer.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        issuer.setForeground(TEXT_DARK);
+        issuer.setForeground(new Color(17, 24, 39));
         
         JLabel amount = new JLabel(String.format("€%.2f", bill.getAmount()));
-        amount.setFont(FONT_BODY);
-        amount.setForeground(PRIMARY_COLOR);
+        amount.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        amount.setForeground(new Color(79, 70, 229));
         
         JLabel date = new JLabel("Due: " + bill.getDueDate());
-        date.setFont(FONT_SMALL);
-        date.setForeground(DANGER_COLOR);
+        date.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        date.setForeground(new Color(239, 68, 68));
         
         left.add(issuer);
         left.add(amount);
         left.add(date);
 
-        ModernButton payBtn = new ModernButton("Pay Now", PRIMARY_COLOR);
+        JButton payBtn = new JButton("Pay Now") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                super.paintComponent(g);
+                g2.dispose();
+            }
+        };
+        payBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        payBtn.setBackground(new Color(79, 70, 229));
+        payBtn.setForeground(Color.WHITE);
+        payBtn.setFocusPainted(false);
+        payBtn.setBorderPainted(false);
+        payBtn.setContentAreaFilled(false);
+        payBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        payBtn.setBorder(new EmptyBorder(10, 20, 10, 20));
         payBtn.addActionListener(e -> showPayBillDialog(bill));
 
         item.add(left, BorderLayout.CENTER);
@@ -478,9 +573,27 @@ public class PersonDashboard extends JPanel {
         header.setOpaque(false);
         header.setBorder(new EmptyBorder(0, 0, 20, 0));
         JLabel title = new JLabel("Standing Orders");
-        title.setFont(FONT_TITLE);
-        title.setForeground(TEXT_DARK);
-        ModernButton createBtn = new ModernButton("+ New Order", ACCENT_COLOR);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        title.setForeground(new Color(17, 24, 39));
+        JButton createBtn = new JButton("+ New Order") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                super.paintComponent(g);
+                g2.dispose();
+            }
+        };
+        createBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        createBtn.setBackground(new Color(99, 102, 241));
+        createBtn.setForeground(Color.WHITE);
+        createBtn.setFocusPainted(false);
+        createBtn.setBorderPainted(false);
+        createBtn.setContentAreaFilled(false);
+        createBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        createBtn.setBorder(new EmptyBorder(10, 20, 10, 20));
         createBtn.addActionListener(e -> showCreateOrderDialog());
         header.add(title, BorderLayout.WEST);
         header.add(createBtn, BorderLayout.EAST);
@@ -508,8 +621,8 @@ public class PersonDashboard extends JPanel {
 
         if (orders.isEmpty()) {
             JLabel empty = new JLabel("No active standing orders.");
-            empty.setFont(FONT_TITLE);
-            empty.setForeground(TEXT_MUTED);
+            empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
+            empty.setForeground(new Color(107, 114, 128));
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             ordersListPanel.add(Box.createVerticalGlue());
             ordersListPanel.add(empty);
@@ -529,7 +642,17 @@ public class PersonDashboard extends JPanel {
         item.setBackground(Color.WHITE);
         item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
         item.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(10, BORDER_COLOR),
+            new Border() {
+                public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(229, 231, 235));
+                    g2.drawRoundRect(x, y, width - 1, height - 1, 10, 10);
+                    g2.dispose();
+                }
+                public Insets getBorderInsets(Component c) { return new Insets(1, 1, 1, 1); }
+                public boolean isBorderOpaque() { return false; }
+            },
             new EmptyBorder(15, 20, 15, 20)
         ));
 
@@ -549,19 +672,19 @@ public class PersonDashboard extends JPanel {
         
         JLabel type = new JLabel(displayText);
         type.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        type.setForeground(TEXT_DARK);
+        type.setForeground(new Color(17, 24, 39));
         
         JLabel desc = new JLabel(order.getDescription());
-        desc.setFont(FONT_SMALL);
-        desc.setForeground(TEXT_MUTED);
+        desc.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        desc.setForeground(new Color(107, 114, 128));
         
         JLabel detail = new JLabel(String.format("€%.2f every %d days", order.getAmount(), order.getFrequencyInDays()));
-        detail.setFont(FONT_BODY);
-        detail.setForeground(TEXT_MUTED);
+        detail.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        detail.setForeground(new Color(107, 114, 128));
         
         JLabel next = new JLabel("Next: " + order.getNextExecutionDate());
-        next.setFont(FONT_SMALL);
-        next.setForeground(PRIMARY_COLOR);
+        next.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        next.setForeground(new Color(79, 70, 229));
 
         left.add(type);
         left.add(desc);
@@ -571,14 +694,33 @@ public class PersonDashboard extends JPanel {
         item.add(left, BorderLayout.CENTER);
 
         if (order.isActive()) {
-            ModernButton cancelBtn = new ModernButton("Cancel", Color.WHITE);
-            cancelBtn.setForeground(DANGER_COLOR);
-            cancelBtn.setBorder(BorderFactory.createLineBorder(DANGER_COLOR));
+            JButton cancelBtn = new JButton("Cancel") {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(getBackground());
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                    super.paintComponent(g);
+                    g2.dispose();
+                }
+            };
+            cancelBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            cancelBtn.setBackground(Color.WHITE);
+            cancelBtn.setForeground(new Color(239, 68, 68));
+            cancelBtn.setFocusPainted(false);
+            cancelBtn.setBorderPainted(true);
+            cancelBtn.setContentAreaFilled(false);
+            cancelBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            cancelBtn.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(239, 68, 68)),
+                new EmptyBorder(10, 20, 10, 20)
+            ));
             cancelBtn.addActionListener(e -> cancelOrder(order));
             item.add(cancelBtn, BorderLayout.EAST);
         } else {
             JLabel status = new JLabel("Inactive");
-            status.setForeground(TEXT_MUTED);
+            status.setForeground(new Color(107, 114, 128));
             item.add(status, BorderLayout.EAST);
         }
 
@@ -598,9 +740,9 @@ public class PersonDashboard extends JPanel {
     private void showCreateAccountDialog() {
         JPanel panel = new JPanel(new GridLayout(2, 1, 5, 5));
         JLabel lbl = new JLabel("Initial Deposit:");
-        lbl.setFont(FONT_BODY);
+        lbl.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         JTextField field = new JTextField();
-        field.setFont(FONT_BODY);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         panel.add(lbl);
         panel.add(field);
 
@@ -638,13 +780,13 @@ public class PersonDashboard extends JPanel {
         }
         
         JTable table = new JTable(model);
-        table.setFont(FONT_BODY);
+        table.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         table.setRowHeight(30);
         table.setShowGrid(false);
         table.setIntercellSpacing(new Dimension(0, 0));
         
         JTableHeader header = table.getTableHeader();
-        header.setBackground(BG_COLOR);
+        header.setBackground(new Color(243, 244, 246));
         header.setFont(new Font("Segoe UI", Font.BOLD, 14));
         
         dialog.add(new JScrollPane(table));
@@ -691,7 +833,7 @@ public class PersonDashboard extends JPanel {
         JTextField toField = new JTextField();
         JLabel toHintLabel = new JLabel();
         toHintLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
-        toHintLabel.setForeground(TEXT_MUTED);
+        toHintLabel.setForeground(new Color(107, 114, 128));
         
         // Initial setup for Simple Transfer
         List<Account> allAccounts = bankService.getAccountDAO().getEntities();
@@ -1021,57 +1163,6 @@ public class PersonDashboard extends JPanel {
                     JOptionPane.showMessageDialog(this, "Transfer Failed");
                 }
             } catch (Exception e) { JOptionPane.showMessageDialog(this, "Error: " + e.getMessage()); }
-        }
-    }
-
-    // ================= CUSTOM COMPONENTS =================
-
-    /** Modern rounded button */
-    private class ModernButton extends JButton {
-        public ModernButton(String text, Color bg) {
-            super(text);
-            setFont(new Font("Segoe UI", Font.BOLD, 14));
-            setBackground(bg);
-            setForeground(Color.WHITE);
-            setFocusPainted(false);
-            setBorderPainted(false);
-            setContentAreaFilled(false);
-            setCursor(new Cursor(Cursor.HAND_CURSOR));
-            setBorder(new EmptyBorder(10, 20, 10, 20));
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            Graphics2D g2 = (Graphics2D) g.create();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(getBackground());
-            g2.fillRoundRect(0, 0, getWidth(), getHeight(), 10, 10);
-            super.paintComponent(g);
-            g2.dispose();
-        }
-    }
-
-    /** Rounded border implementation */
-    private static class RoundedBorder implements Border {
-        private int radius;
-        private Color color;
-
-        RoundedBorder(int radius, Color color) {
-            this.radius = radius;
-            this.color = color;
-        }
-
-        public Insets getBorderInsets(Component c) {
-            return new Insets(this.radius + 1, this.radius + 1, this.radius + 2, this.radius);
-        }
-
-        public boolean isBorderOpaque() { return true; }
-
-        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
-            Graphics2D g2 = (Graphics2D) g;
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(color);
-            g2.drawRoundRect(x, y, width - 1, height - 1, radius, radius);
         }
     }
 }

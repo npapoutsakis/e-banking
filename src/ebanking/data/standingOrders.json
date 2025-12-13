@@ -61,5 +61,25 @@
       "password": "123",
       "userType": "PERSON"
     }
+  },
+  {
+    "orderId": "so-004",
+    "frequencyInDays": 30,
+    "startDate": "2026-03-31",
+    "endDate": "2026-05-31",
+    "nextExecutionDate": "2026-03-31",
+    "isActive": true,
+    "orderType": "INTERBANK_TRANSFER",
+    "sourceAccountNumber": "BTUC000000000000006",
+    "destinationIdentifier": "GR123123",
+    "amount": 150.0,
+    "description": "Standing Order",
+    "owner": {
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
+    }
   }
 ]
