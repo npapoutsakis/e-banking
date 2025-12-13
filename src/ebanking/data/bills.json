@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "billId": "bill-001",
+    "amount": 500.0,
+    "dueDate": "2026-04-11",
+    "issuer": {
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": true
+  },
+  {
+    "billId": "bill-002",
+    "amount": 10.0,
+    "dueDate": "2026-04-28",
+    "issuer": {
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": false
+  },
+  {
+    "billId": "bill-003",
+    "amount": 11.0,
+    "dueDate": "2026-03-29",
+    "issuer": {
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": true
+  },
+  {
+    "billId": "bill-004",
+    "amount": 13.0,
+    "dueDate": "2026-04-29",
+    "issuer": {
+      "businessName": "Super Shop",
+      "userId": "1004",
+      "username": "tuc",
+      "password": "123",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1005",
+    "isPaid": false
+  }
+]

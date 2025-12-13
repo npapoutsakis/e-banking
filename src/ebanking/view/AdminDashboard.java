@@ -14,25 +14,17 @@ import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Fixed Admin Dashboard
- * Fixes: Solved rendering artifacts in sidebar by correctly handling transparency.
- */
 public class AdminDashboard extends JPanel {
     
     // Modern Color Palette (matching PersonDashboard)
     private static final Color BG_COLOR = new Color(243, 244, 246);
     private static final Color SIDEBAR_BG = Color.WHITE;
-    
     private static final Color PRIMARY_COLOR = new Color(79, 70, 229); // Indigo
     private static final Color ACCENT_COLOR = new Color(99, 102, 241);
-    
     private static final Color TEXT_DARK = new Color(17, 24, 39);
     private static final Color TEXT_MUTED = new Color(107, 114, 128);
     private static final Color BORDER_COLOR = new Color(229, 231, 235);
     private static final Color DANGER_COLOR = new Color(239, 68, 68);
-
-    // Fonts
     private static final Font FONT_HEADER = new Font("Segoe UI", Font.BOLD, 24);
     private static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 16);
     private static final Font FONT_BODY = new Font("Segoe UI", Font.PLAIN, 14);
@@ -40,12 +32,10 @@ public class AdminDashboard extends JPanel {
 
     private Controller controller;
     private BankService bankService;
-    
     private CardLayout cardLayout;
     private JPanel contentPanel;
     private Map<String, JButton> navButtons = new HashMap<>();
     
-    // Panels
     private JPanel overviewPanel;
     private JPanel usersPanel;
     private JPanel simPanel;
@@ -59,15 +49,9 @@ public class AdminDashboard extends JPanel {
     private void initializeUI() {
         setLayout(new BorderLayout());
         setBackground(BG_COLOR);
-        
-        // --- Sidebar ---
         add(createSidebar(), BorderLayout.WEST);
-        
-        // --- Main Content Area ---
         JPanel mainArea = new JPanel(new BorderLayout());
         mainArea.setBackground(BG_COLOR);
-        
-        // Top Header
         mainArea.add(createHeader(), BorderLayout.NORTH);
         
         // --- Content Area ---
