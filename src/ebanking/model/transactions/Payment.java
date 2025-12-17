@@ -9,7 +9,6 @@ public class Payment extends Transaction {
     private final Account payerAccount;
     private final Account billAccount;
     private final Bill bill;
-    private static final double PAYMENT_FEE = 0.50;
 
     public Payment(Bill bill, Account payerAccount, Account billAccount, String description) {
         super(bill.getAmount(), description);
@@ -31,13 +30,18 @@ public class Payment extends Transaction {
     }
 
     @Override
+    public double getFee() {
+        return 0.30;
+    }
+
+    @Override
     public boolean execute() {
         // check if the bill is already paid
         if (bill.isPaid()) {
             return false;
         }
 
-        double totalAmount = bill.getAmount() + PAYMENT_FEE;
+        double totalAmount = bill.getAmount() + this.getFee();
 
         // check if the source account has sufficient funds
         if (this.payerAccount.getBalance() < totalAmount) {
@@ -45,7 +49,7 @@ public class Payment extends Transaction {
         }
 
         // remove amount from the source account
-        boolean result = this.payerAccount.removeBalance(bill.getAmount() + PAYMENT_FEE);
+        boolean result = this.payerAccount.removeBalance(bill.getAmount() + this.getFee());
         if (!result) {
             return false;
         }
@@ -54,7 +58,7 @@ public class Payment extends Transaction {
         result = this.billAccount.addBalance(bill.getAmount());
         if (!result) {
             // rollback the deduction from payer account in case of failure
-            this.payerAccount.addBalance(bill.getAmount() + PAYMENT_FEE);
+            this.payerAccount.addBalance(bill.getAmount() + this.getFee());
             return false;
         }
 
@@ -65,8 +69,8 @@ public class Payment extends Transaction {
         Statement payer_record = new Statement(
             this.getDate(),
             this.getTime(),
-            this.getDescription() + " With Fee: " + PAYMENT_FEE + "€",
-            -this.getAmount() - PAYMENT_FEE,
+            this.getDescription() + " With Fee: " + this.getFee() + "€",
+            -this.getAmount() - this.getFee(),
             this.payerAccount.getBalance()
         );
         this.payerAccount.addStatement(payer_record);

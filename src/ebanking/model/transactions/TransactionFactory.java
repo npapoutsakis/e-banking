@@ -25,7 +25,7 @@ public class TransactionFactory {
         TransferGateway gateway = null;
 
         switch (toIban.substring(0, 2)) {
-            case "GR":
+            case "DU":
                 gateway = new SepaTransfer();
                 break;
             case "US":

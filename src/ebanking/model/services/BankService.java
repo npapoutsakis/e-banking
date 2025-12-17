@@ -149,11 +149,11 @@ public class BankService {
     }
 
     // 1.5 Create New User (Admin Only)
-    public User createUser(String username, String password, UserType userType, String... extraInfo) {
+    public User createUser(String username, String password, String afm, UserType userType, String... extraInfo) {
         // Check if admin is logged in
         User currentUser = this.getCurrentUser();
         if (currentUser == null || currentUser.getUserType() != UserType.ADMIN) {
-            return null; // Only admin can create users
+            return null;
         }
 
         // Check if username already exists
@@ -171,14 +171,14 @@ public class BankService {
             case PERSON -> {
                 String firstName = (extraInfo.length > 0) ? extraInfo[0] : "Unknown";
                 String lastName = (extraInfo.length > 1) ? extraInfo[1] : "User";
-                newUser = new Person(userId, username, password, firstName, lastName);
+                newUser = new Person(userId, username, password, afm, firstName, lastName);
             }
             case BUSINESS -> {
                 String businessName = (extraInfo.length > 0) ? extraInfo[0] : "Unknown Business";
-                newUser = new Business(userId, username, password, businessName);
+                newUser = new Business(userId, username, password, afm, businessName);
             }
             default -> {
-                return null; // Cannot create ADMIN users
+                return null;
             }
         }
 
@@ -363,11 +363,13 @@ public class BankService {
             return accounts;
         }
 
-        // filter accounts by owner
+        // filter accounts where current user is one of the owners
         for (Account account : this.accountDAO.getEntities()) {
             String current_user_id = currentUser.getUserId();
-            String account_owner_id = account.getOwner().getUserId();
-            if (account_owner_id.equals(current_user_id)) {
+            // Check if current user is in the owners list
+            boolean isOwner = account.getOwners().stream()
+                .anyMatch(owner -> owner.getUserId().equals(current_user_id));
+            if (isOwner) {
                 accounts.add(account);
             }
         }
@@ -389,18 +391,23 @@ public class BankService {
             return null;
         }
 
-        // check if account belongs to current user
+        // check if current user is one of the owners
         String current_user_id = currentUser.getUserId();
-        String account_owner_id = account.getOwner().getUserId();
-        if (account_owner_id.equals(current_user_id))
-            return account;
-        else
-            return null;
+        boolean isOwner = account.getOwners().stream()
+            .anyMatch(owner -> owner.getUserId().equals(current_user_id));
+        
+        return isOwner ? account : null;
     }
 
 
     // 2.3 Create New Account for Current User
     public Account createUserAccount(double initialAmount) {
+        // Use default interest rate and maintenance fee
+        return createUserAccount(initialAmount, -1, -1);
+    }
+    
+    // 2.3b Create New Account for Current User with custom interest rate and maintenance fee
+    public Account createUserAccount(double initialAmount, double interestRate, double maintenanceFee) {
         // grab current user
         User currentUser = this.getCurrentUser();
         if (currentUser == null) {
@@ -412,12 +419,16 @@ public class BankService {
             case PERSON -> acc = new PersonalAccount(
                     getIdService().generatePersonalAccountID(),
                     (Person) currentUser,
-                    initialAmount
+                    initialAmount,
+                    interestRate,
+                    maintenanceFee
                 );
             case BUSINESS -> acc = new BusinessAccount(
                     getIdService().generateBusinessAccountID(),
                     (Business) currentUser,
-                    initialAmount
+                    initialAmount,
+                    interestRate,
+                    maintenanceFee
                 );
             default -> acc = null;
         }
@@ -549,18 +560,32 @@ public class BankService {
 
 
     // 4. Bill Related Methods
-    // 4.1 List Bills for Current User (unpaid)
+    // 4.1 List Bills for Current User (unpaid and issued)
     public List<Bill> getUserBills() {
         User currentUser = this.getCurrentUser();
-        return this.billDAO.getUnpaidBillsByPayerUserId(currentUser.getUserId());
+        String currentDate = this.systemDate.toString();
+        return this.billDAO.getUnpaidIssuedBillsByPayerUserId(currentUser.getUserId(), currentDate);
     }
 
     // 4.2 Create New Bill for Current User
-    public Bill createNewBill(double amount, String payerUserId, String dueDate) {
+    public Bill createNewBill(String rfCode, String billNumber, double amount, String payerUserId, String issueDate, String dueDate) {
         User currentUser = this.getCurrentUser();
 
         // only business are issuers
         if (currentUser.getUserType() != UserType.BUSINESS) {
+            return null;
+        }
+        
+        // Validate issue date is not in the past
+        try {
+            LocalDate parsedIssueDate = LocalDate.parse(issueDate);
+            if (parsedIssueDate.isBefore(this.getSystemDate())) {
+                System.out.println("Issue date cannot be before current system date " + this.getSystemDate() + ".");
+                return null;
+            }
+        } 
+        catch (Exception e) {
+            System.out.println("Invalid issue date format. Use YYYY-MM-DD.");
             return null;
         }
         
@@ -571,6 +596,13 @@ public class BankService {
                 System.out.println("Due date cannot be before current system date " + this.getSystemDate() + ".");
                 return null;
             }
+            
+            // Due date must be after issue date
+            LocalDate parsedIssueDate = LocalDate.parse(issueDate);
+            if (parsedDueDate.isBefore(parsedIssueDate)) {
+                System.out.println("Due date must be after issue date.");
+                return null;
+            }
         } 
         catch (Exception e) {
             System.out.println("Invalid due date format. Use YYYY-MM-DD.");
@@ -578,9 +610,12 @@ public class BankService {
         }
 
         Bill bill = new BillBuilder(getIdService().generateBillID())
+            .withRfCode(rfCode)
+            .withBillNumber(billNumber)
             .withAmount(amount)
             .fromBusiness((Business) currentUser)
             .toPerson(payerUserId)
+            .withIssueDate(issueDate)
             .withDueDate(dueDate)
             .build();
 
@@ -591,7 +626,7 @@ public class BankService {
 
     // 5. Standing Order Related Methods
     // 5.1 Create Simple Transfer Standing Order
-    public StandingOrder createNewStandingOrder(Account source, Account destination, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
+    public StandingOrder createNewStandingOrder(Account source, Account destination, double amount, String description, String friendlyName, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
 
         // only different accounts
         if (source.getAccountNumber().equals(destination.getAccountNumber())) {
@@ -601,6 +636,7 @@ public class BankService {
         
         StandingOrder order = new StandingOrder(
             getIdService().generateOrderID(),
+            friendlyName,
             OrderType.SIMPLE_TRANSFER,
             getCurrentUser(),
             source.getAccountNumber(),
@@ -608,7 +644,8 @@ public class BankService {
             amount, 
             description,
             startDate,
-            frequencyDays,
+            frequencyInMonths,
+            executionDay,
             endDate
         );
         this.standingOrderDAO.insert(order);
@@ -617,9 +654,10 @@ public class BankService {
 
 
     // 5.2 Create Interbank Transfer Standing Order
-    public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
+    public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, String friendlyName, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
         StandingOrder order = new StandingOrder(
             getIdService().generateOrderID(),
+            friendlyName,
             OrderType.INTERBANK_TRANSFER,
             getCurrentUser(),
             source.getAccountNumber(),
@@ -627,7 +665,8 @@ public class BankService {
             amount,
             description,
             startDate,
-            frequencyDays,
+            frequencyInMonths,
+            executionDay,
             endDate
         );
         this.standingOrderDAO.insert(order);
@@ -635,8 +674,37 @@ public class BankService {
     }
 
 
-    // 5.3 Create Recurring Bill Payment Standing Order (to business account)
-    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyDays, LocalDate endDate) {
+    // 5.3 Create Bill Payment Standing Order (by RF Code)
+    public StandingOrder createBillPaymentStandingOrder(Account source, String rfCode, String friendlyName, double maxAmount, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
+        // Validate RF code is not empty
+        if (rfCode == null || rfCode.trim().isEmpty()) {
+            System.out.println("RF Code is required for bill payment standing order.");
+            return null;
+        }
+        
+        StandingOrder order = new StandingOrder(
+            getIdService().generateOrderID(),
+            rfCode,
+            friendlyName,
+            ebanking.model.enums.OrderType.BILL_PAYMENT,
+            getCurrentUser(),
+            source.getAccountNumber(),
+            null, // No specific destination - matched by RF code
+            0.0,  // No fixed amount - comes from bill
+            maxAmount,
+            "Auto-pay: " + friendlyName,
+            startDate,
+            frequencyInMonths,
+            executionDay,
+            endDate
+        );
+        this.standingOrderDAO.insert(order);
+        return order;
+    }
+    
+    // 5.4 Create Recurring Bill Payment Standing Order (to business account) - DEPRECATED
+    // Use createBillPaymentStandingOrder instead
+    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
 
         // only different accounts
         if (source.getAccountNumber().equals(businessAccount.getAccountNumber())) {
@@ -647,6 +715,7 @@ public class BankService {
         String businessUserId = businessAccount.getOwner().getUserId();
         StandingOrder order = new StandingOrder(
             getIdService().generateOrderID(),
+            description,
             ebanking.model.enums.OrderType.BILL_PAYMENT,
             getCurrentUser(),
             source.getAccountNumber(),
@@ -654,7 +723,8 @@ public class BankService {
             amount,
             description,
             startDate,
-            frequencyDays,
+            frequencyInMonths,
+            executionDay,
             endDate
         );
         this.standingOrderDAO.insert(order);
@@ -662,7 +732,7 @@ public class BankService {
     }
 
 
-    // 5.4 Get user's standing orders
+    // 5.5 Get user's standing orders
     public List<StandingOrder> getUserStandingOrders() {
         User currentUser = getCurrentUser();
         List<StandingOrder> userOrders = new ArrayList<>();

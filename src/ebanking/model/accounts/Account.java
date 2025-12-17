@@ -12,22 +12,25 @@ import java.util.List;
 
 public abstract class Account {
     protected String accountNumber;
-    protected User owner;
+    protected List<User> owners;
     protected double balance;
+    protected double interestRate;
+    protected double maintenanceFee;
     private final List<Statement> statements;
-    private static final double ANNUAL_INTEREST_RATE = 0.10; // 10%
-    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    public Account(String accountNumber, User owner, double initialBalance) {
-        this.owner = owner;
+    public Account(String accountNumber, User owner, double initialBalance, double interestRate, double maintenanceFee) {
+        this.owners = new ArrayList<>();
+        this.owners.add(owner);
         this.balance = initialBalance;
         this.accountNumber = accountNumber;
+        this.interestRate = interestRate;
+        this.maintenanceFee = maintenanceFee;
         this.statements = new ArrayList<>();
         
         // Create opening balance statement if initial deposit is positive
         if (initialBalance > 0) {
             String date = BankService.getInstance().getSystemDate().toString();
-            String time = LocalTime.now().format(TIME_FORMATTER);
+            String time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
             Statement openingStatement = new Statement(
                 date,
                 time,
@@ -47,11 +50,33 @@ public abstract class Account {
         this.accountNumber = accountNumber;
     }
 
-    public User getOwner() {
-        return this.owner;
+    public List<User> getOwners() {
+        return this.owners;
     }
+    public void setOwners(List<User> owners) {
+        this.owners = owners;
+    }
+    
+    public void addOwner(User owner) {
+        if (!this.owners.contains(owner)) {
+            this.owners.add(owner);
+        }
+    }
+    
+    public void removeOwner(User owner) {
+        this.owners.remove(owner);
+    }
+    
+    public User getOwner() {
+        return this.owners.isEmpty() ? null : this.owners.get(0);
+    }
+
     public void setOwner(User owner) {
-        this.owner = owner;
+        if (this.owners.isEmpty()) {
+            this.owners.add(owner);
+        } else {
+            this.owners.set(0, owner);
+        }
     }
 
     public double getBalance() {
@@ -60,7 +85,20 @@ public abstract class Account {
     public void setBalance(double balance) {
         this.balance = balance;
     }
-
+    
+    public double getInterestRate() {
+        return this.interestRate;
+    }
+    public void setInterestRate(double interestRate) {
+        this.interestRate = interestRate;
+    }
+    
+    public double getMaintenanceFee() {
+        return this.maintenanceFee;
+    }
+    public void setMaintenanceFee(double maintenanceFee) {
+        this.maintenanceFee = maintenanceFee;
+    }
 
     public void addStatement(Statement statement) {
         this.statements.add(statement);
@@ -88,12 +126,12 @@ public abstract class Account {
     }
 
     public void applyInterest() {
-        double dailyInterest = (this.balance * ANNUAL_INTEREST_RATE) / 365.0;
+        double dailyInterest = (this.balance * this.interestRate) / 365.0;
         if (this.balance > 0 && dailyInterest > 0) {
             Transaction interestDeposit = TransactionFactory.createDeposit(
-                    this,
-                    dailyInterest,
-                    "Απόδοση Τόκων"
+                this,
+                dailyInterest,
+                "Interest Applied"
             );
             interestDeposit.execute();
         }

@@ -145,4 +145,39 @@ public class BillDAO implements DAO<Bill, String> {
         }
         return unpaid;
     }
+    
+    /**
+     * Get bills that have been issued (issue date <= current date).
+     * Bills with future issue dates are not visible yet.
+     * @param currentDate The current system date
+     * @return List of issued bills
+     */
+    public List<Bill> getIssuedBills(String currentDate) {
+        List<Bill> issued = new ArrayList<>();
+        for (Bill bill : this.bills) {
+            String issueDate = bill.getIssueDate();
+            if (issueDate != null && issueDate.compareTo(currentDate) <= 0) {
+                issued.add(bill);
+            }
+        }
+        return issued;
+    }
+    
+    /**
+     * Get unpaid bills for a payer that have been issued.
+     * @param payerUserId The user ID of the payer
+     * @param currentDate The current system date
+     * @return List of unpaid, issued bills
+     */
+    public List<Bill> getUnpaidIssuedBillsByPayerUserId(String payerUserId, String currentDate) {
+        List<Bill> unpaid = new ArrayList<>();
+        for (Bill bill : this.bills) {
+            String issueDate = bill.getIssueDate();
+            if (bill.getPayerUserId().equals(payerUserId) && !bill.isPaid() 
+                && issueDate != null && issueDate.compareTo(currentDate) <= 0) {
+                unpaid.add(bill);
+            }
+        }
+        return unpaid;
+    }
 }

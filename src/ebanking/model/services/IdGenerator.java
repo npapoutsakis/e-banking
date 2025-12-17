@@ -1,8 +1,8 @@
 package ebanking.model.services;
 
-import ebanking.model.accounts.Account; // <-- Νέο Import
+import ebanking.model.accounts.Account;
 import ebanking.model.bill.Bill;
-import ebanking.model.dao.AccountDAO; // <-- Νέο Import
+import ebanking.model.dao.AccountDAO;
 import ebanking.model.dao.BillDAO;
 import ebanking.model.dao.StandingOrderDAO;
 import ebanking.model.dao.UserDAO;
@@ -105,13 +105,17 @@ public class IdGenerator {
         return String.format("so-%03d", lastOrderId);
     }
 
-    public String generatePersonalAccountID() {
+    public String generateAccountID() {
         lastAccountNumber++;
-        return "PTUC" + String.format("%015d", lastAccountNumber);
+        return "GR" + String.format("%020d", lastAccountNumber);
+    }
+    
+    // Keep old methods for backward compatibility
+    public String generatePersonalAccountID() {
+        return generateAccountID();
     }
 
     public String generateBusinessAccountID() {
-        lastAccountNumber++;
-        return "BTUC" + String.format("%015d", lastAccountNumber);
+        return generateAccountID();
     }
 }

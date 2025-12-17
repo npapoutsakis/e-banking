@@ -6,12 +6,14 @@ public abstract class User {
     protected final String userId;
     protected String username;
     protected String password;
+    protected String afm;
     protected UserType userType;
 
-    public User(String userId, String username, String password) {
+    public User(String userId, String username, String password, String afm) {
         this.userId = userId;
         this.username = username;
         this.password = password;
+        this.afm = afm;
     }
 
     public String getUsername() {
@@ -30,6 +32,14 @@ public abstract class User {
 
     public String getUserId() {
         return userId;
+    }
+
+    public String getAfm() {
+        return afm;
+    }
+
+    public void setAfm(String afm) {
+        this.afm = afm;
     }
 
     public UserType getUserType() {

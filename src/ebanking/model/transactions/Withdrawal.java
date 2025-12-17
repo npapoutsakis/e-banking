@@ -17,7 +17,11 @@ public class Withdrawal extends Transaction {
     public void setSource(Account source) {
         this.source = source;
     }
-
+    
+    @Override
+    public double getFee() {
+        return 0.0;
+    }
     @Override
     public boolean execute() {
         boolean result = this.source.removeBalance(this.amount);

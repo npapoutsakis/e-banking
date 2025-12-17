@@ -7,8 +7,8 @@ public class Admin extends User {
     
     private String systemDate;
 
-    public Admin(String userId, String username, String password) {
-        super(userId, username, password);
+    public Admin(String userId, String username, String password, String afm) {
+        super(userId, username, password, afm);
         super.userType = UserType.ADMIN;
         this.systemDate = LocalDate.now().toString();
     }
@@ -23,6 +23,6 @@ public class Admin extends User {
 
     @Override
     public String toString() {
-        return "Admin{" + "userId=" + userId + ", username='" + username + ", password='" + password + ", systemDate='" + systemDate + "'}";
+        return "Admin{" + "userId=" + userId + ", afm='" + afm + "', username='" + username + ", password='" + password + ", systemDate='" + systemDate + "'}";
     }
 }
