@@ -18,6 +18,11 @@ public class Deposit extends Transaction {
     }
 
     @Override
+    public double getFee() {
+        return 0.0;
+    }
+
+    @Override
     public boolean execute() {
         boolean result = this.target.addBalance(this.amount);
         if (result) {

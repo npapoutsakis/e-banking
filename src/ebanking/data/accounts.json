@@ -1,1559 +1,1901 @@
 [
   {
-    "accountNumber": "PTUC000000000000001",
-    "owner": {
-      "firstName": "Nikolaos",
-      "lastName": "Papoutsakis",
-      "userId": "1002",
-      "username": "papou",
-      "password": "123",
-      "userType": "PERSON"
-    },
-    "balance": 998.269836229198,
+    "accountNumber": "GR100202503111546001",
+    "owners": [
+      {
+        "firstName": "ΝΕΚΤΑΡΙΟΣ",
+        "lastName": "ΓΙΟΛΔΑΣΗΣ",
+        "userId": "1002",
+        "username": "ngioldasis",
+        "password": "ngioldasis",
+        "afm": "067688302",
+        "userType": "PERSON"
+      },
+      {
+        "firstName": "ΓΕΏΡΓΙΟΣ",
+        "lastName": "ΧΑΛΚΙΑΔΑΚΗΣ",
+        "userId": "1004",
+        "username": "gchalkiadakis",
+        "password": "gchalkiadakis",
+        "afm": "067688304",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 1001.0964610620535,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-09",
-        "time": "20:25:25",
+        "date": "2025-12-16",
+        "time": "23:54:26",
         "description": "Opening Balance",
         "amount": 1000.0,
         "balanceAfter": 1000.0
       },
       {
-        "date": "2025-12-09",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.273972602739726,
-        "balanceAfter": 1000.2739726027397
-      },
-      {
-        "date": "2025-12-10",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.274047663726778,
-        "balanceAfter": 1000.5480202664666
-      },
-      {
-        "date": "2025-12-11",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.27412274527848396,
-        "balanceAfter": 1000.8221430117451
-      },
-      {
-        "date": "2025-12-12",
-        "time": "20:38:54.349038100",
-        "description": "Monthly Transfer",
-        "amount": 200.0,
-        "balanceAfter": 1200.822143011745
-      },
-      {
-        "date": "2025-12-12",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.32899236794842335,
-        "balanceAfter": 1201.1511353796934
-      },
-      {
-        "date": "2025-12-13",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3290825028437516,
-        "balanceAfter": 1201.480217882537
-      },
-      {
-        "date": "2025-12-14",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3291726624335718,
-        "balanceAfter": 1201.8093905449707
-      },
-      {
-        "date": "2025-12-15",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3292628467246495,
-        "balanceAfter": 1202.1386533916955
-      },
-      {
         "date": "2025-12-16",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.32935305572375223,
-        "balanceAfter": 1202.4680064474192
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0547945205479452,
+        "balanceAfter": 1000.054794520548
       },
       {
         "date": "2025-12-17",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3294432894376491,
-        "balanceAfter": 1202.7974497368568
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05479752298742729,
+        "balanceAfter": 1000.1095920435354
       },
       {
         "date": "2025-12-18",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3295335478731115,
-        "balanceAfter": 1203.12698328473
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0548005255914266,
+        "balanceAfter": 1000.1643925691268
       },
       {
         "date": "2025-12-19",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.32962383103691234,
-        "balanceAfter": 1203.456607115767
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05480352835995215,
+        "balanceAfter": 1000.2191960974867
       },
       {
         "date": "2025-12-20",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3297141389358266,
-        "balanceAfter": 1203.7863212547027
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.054806531293012974,
+        "balanceAfter": 1000.2740026287797
       },
       {
         "date": "2025-12-21",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3298044715766309,
-        "balanceAfter": 1204.1161257262793
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05480953439061807,
+        "balanceAfter": 1000.3288121631704
       },
       {
         "date": "2025-12-22",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3298948289661039,
-        "balanceAfter": 1204.4460205552455
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05481253765277646,
+        "balanceAfter": 1000.3836247008231
       },
       {
         "date": "2025-12-23",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3299852111110262,
-        "balanceAfter": 1204.7760057663565
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05481554107949716,
+        "balanceAfter": 1000.4384402419026
       },
       {
         "date": "2025-12-24",
-        "time": "20:38:54",
-        "description": "Bill Payment to Power Company With Fee: 0.5€",
-        "amount": -100.5,
-        "balanceAfter": 1104.2760057663565
-      },
-      {
-        "date": "2025-12-24",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30254137144283744,
-        "balanceAfter": 1104.5785471377994
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.054818544670789185,
+        "balanceAfter": 1000.4932587865734
       },
       {
         "date": "2025-12-25",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3026242594898081,
-        "balanceAfter": 1104.8811713972893
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05482154842666156,
+        "balanceAfter": 1000.548080335
       },
       {
         "date": "2025-12-26",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3027071702458327,
-        "balanceAfter": 1105.1838785675352
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05482455234712329,
+        "balanceAfter": 1000.6029048873471
       },
       {
         "date": "2025-12-27",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30279010371713294,
-        "balanceAfter": 1105.4866686712523
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0548275564321834,
+        "balanceAfter": 1000.6577324437793
       },
       {
         "date": "2025-12-28",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30287305990993213,
-        "balanceAfter": 1105.7895417311622
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05483056068185092,
+        "balanceAfter": 1000.7125630044611
       },
       {
         "date": "2025-12-29",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3029560388304554,
-        "balanceAfter": 1106.0924977699926
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05483356509613485,
+        "balanceAfter": 1000.7673965695573
       },
       {
         "date": "2025-12-30",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30303904048492947,
-        "balanceAfter": 1106.3955368104776
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05483656967504423,
+        "balanceAfter": 1000.8222331392323
       },
       {
         "date": "2025-12-31",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3031220648795829,
-        "balanceAfter": 1106.698658875357
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.054839574418588076,
+        "balanceAfter": 1000.8770727136508
       },
       {
         "date": "2026-01-01",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30320511202064576,
-        "balanceAfter": 1107.0018639873776
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05484257932677539,
+        "balanceAfter": 1000.9319152929776
       },
       {
         "date": "2026-01-02",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30328818191435003,
-        "balanceAfter": 1107.305152169292
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.054845584399615205,
+        "balanceAfter": 1000.9867608773772
       },
       {
         "date": "2026-01-03",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3033712745669293,
-        "balanceAfter": 1107.6085234438588
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.054848589637116564,
+        "balanceAfter": 1001.0416094670143
       },
       {
         "date": "2026-01-04",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3034543899846189,
-        "balanceAfter": 1107.9119778338434
-      },
-      {
-        "date": "2026-01-05",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30353752817365576,
-        "balanceAfter": 1108.215515362017
-      },
-      {
-        "date": "2026-01-06",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3036206891402786,
-        "balanceAfter": 1108.5191360511571
-      },
-      {
-        "date": "2026-01-07",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.30370387289072803,
-        "balanceAfter": 1108.822839924048
-      },
-      {
-        "date": "2026-01-08",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.303787079431246,
-        "balanceAfter": 1109.1266270034791
-      },
-      {
-        "date": "2026-01-09",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3038703087680765,
-        "balanceAfter": 1109.4304973122473
-      },
-      {
-        "date": "2026-01-10",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.303953560907465,
-        "balanceAfter": 1109.7344508731549
-      },
-      {
-        "date": "2026-01-11",
-        "time": "20:38:54.360443400",
-        "description": "Monthly Transfer",
-        "amount": 200.0,
-        "balanceAfter": 1309.7344508731549
-      },
-      {
-        "date": "2026-01-11",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3588313564036041,
-        "balanceAfter": 1310.0932822295586
-      },
-      {
-        "date": "2026-01-12",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35892966636426266,
-        "balanceAfter": 1310.4522118959228
-      },
-      {
-        "date": "2026-01-13",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35902800325915696,
-        "balanceAfter": 1310.811239899182
-      },
-      {
-        "date": "2026-01-14",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3591263670956663,
-        "balanceAfter": 1311.1703662662778
-      },
-      {
-        "date": "2026-01-15",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35922475788117203,
-        "balanceAfter": 1311.529591024159
-      },
-      {
-        "date": "2026-01-16",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35932317562305727,
-        "balanceAfter": 1311.888914199782
-      },
-      {
-        "date": "2026-01-17",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3594216203287074,
-        "balanceAfter": 1312.2483358201107
-      },
-      {
-        "date": "2026-01-18",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35952009200550983,
-        "balanceAfter": 1312.6078559121163
-      },
-      {
-        "date": "2026-01-19",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3596185906608538,
-        "balanceAfter": 1312.9674745027771
-      },
-      {
-        "date": "2026-01-20",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3597171163021307,
-        "balanceAfter": 1313.3271916190793
-      },
-      {
-        "date": "2026-01-21",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35981566893673406,
-        "balanceAfter": 1313.687007288016
-      },
-      {
-        "date": "2026-01-22",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35991424857205917,
-        "balanceAfter": 1314.0469215365881
-      },
-      {
-        "date": "2026-01-23",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.36001285521550364,
-        "balanceAfter": 1314.4069343918036
-      },
-      {
-        "date": "2026-01-24",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.36011148887446676,
-        "balanceAfter": 1314.767045880678
-      },
-      {
-        "date": "2026-01-25",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.36021014955635017,
-        "balanceAfter": 1315.1272560302345
-      },
-      {
-        "date": "2026-01-26",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3603088372685574,
-        "balanceAfter": 1315.4875648675031
-      },
-      {
-        "date": "2026-01-27",
-        "time": "20:38:54",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.360407552018494,
-        "balanceAfter": 1315.8479724195215
-      },
-      {
-        "date": "2026-01-28",
-        "time": "21:36:57",
-        "description": "Withdrawal",
-        "amount": -40.0,
-        "balanceAfter": 1275.8479724195215
-      },
-      {
-        "date": "2026-01-28",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.34954738970397853,
-        "balanceAfter": 1276.1975198092255
-      },
-      {
-        "date": "2026-01-29",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3496431561121166,
-        "balanceAfter": 1276.5471629653375
-      },
-      {
-        "date": "2026-01-30",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.34973894875762673,
-        "balanceAfter": 1276.8969019140952
-      },
-      {
-        "date": "2026-01-31",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.34983476764769733,
-        "balanceAfter": 1277.246736681743
-      },
-      {
-        "date": "2026-02-01",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.34993061278951865,
-        "balanceAfter": 1277.5966672945324
-      },
-      {
-        "date": "2026-02-02",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35002648419028287,
-        "balanceAfter": 1277.9466937787226
-      },
-      {
-        "date": "2026-02-03",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3501223818571843,
-        "balanceAfter": 1278.2968161605797
-      },
-      {
-        "date": "2026-02-04",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35021830579741914,
-        "balanceAfter": 1278.6470344663771
-      },
-      {
-        "date": "2026-02-05",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35031425601818555,
-        "balanceAfter": 1278.9973487223954
-      },
-      {
-        "date": "2026-02-06",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.3504102325266837,
-        "balanceAfter": 1279.347758954922
-      },
-      {
-        "date": "2026-02-07",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35050623533011566,
-        "balanceAfter": 1279.6982651902522
-      },
-      {
-        "date": "2026-02-08",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35060226443568554,
-        "balanceAfter": 1280.048867454688
-      },
-      {
-        "date": "2026-02-09",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.35069831985059946,
-        "balanceAfter": 1280.3995657745386
-      },
-      {
-        "date": "2026-02-10",
-        "time": "22:28:15.161492500",
-        "description": "Monthly Transfer",
-        "amount": 200.0,
-        "balanceAfter": 1480.3995657745386
-      },
-      {
-        "date": "2026-02-10",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4055889221300106,
-        "balanceAfter": 1480.8051546966685
-      },
-      {
-        "date": "2026-02-11",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40570004238264895,
-        "balanceAfter": 1481.2108547390512
-      },
-      {
-        "date": "2026-02-12",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40581119307919217,
-        "balanceAfter": 1481.6166659321304
-      },
-      {
-        "date": "2026-02-13",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.405922374227981,
-        "balanceAfter": 1482.0225883063583
-      },
-      {
-        "date": "2026-02-14",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40603358583735844,
-        "balanceAfter": 1482.4286218921957
-      },
-      {
-        "date": "2026-02-15",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4061448279156701,
-        "balanceAfter": 1482.8347667201112
-      },
-      {
-        "date": "2026-02-16",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4062561004712633,
-        "balanceAfter": 1483.2410228205824
-      },
-      {
-        "date": "2026-02-17",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40636740351248835,
-        "balanceAfter": 1483.6473902240948
-      },
-      {
-        "date": "2026-02-18",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4064787370476972,
-        "balanceAfter": 1484.0538689611426
-      },
-      {
-        "date": "2026-02-19",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40659010108524457,
-        "balanceAfter": 1484.4604590622278
-      },
-      {
-        "date": "2026-02-20",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4067014956334871,
-        "balanceAfter": 1484.8671605578613
-      },
-      {
-        "date": "2026-02-21",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4068129207007839,
-        "balanceAfter": 1485.273973478562
-      },
-      {
-        "date": "2026-02-22",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40692437629549644,
-        "balanceAfter": 1485.6808978548577
-      },
-      {
-        "date": "2026-02-23",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4070358624259884,
-        "balanceAfter": 1486.0879337172837
-      },
-      {
-        "date": "2026-02-24",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4071473791006257,
-        "balanceAfter": 1486.4950810963844
-      },
-      {
-        "date": "2026-02-25",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40725892632777655,
-        "balanceAfter": 1486.9023400227122
-      },
-      {
-        "date": "2026-02-26",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4073705041158116,
-        "balanceAfter": 1487.309710526828
-      },
-      {
-        "date": "2026-02-27",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40748211247310356,
-        "balanceAfter": 1487.7171926393012
-      },
-      {
-        "date": "2026-02-28",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4075937514080277,
-        "balanceAfter": 1488.1247863907092
-      },
-      {
-        "date": "2026-03-01",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4077054209289614,
-        "balanceAfter": 1488.5324918116382
-      },
-      {
-        "date": "2026-03-02",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4078171210442844,
-        "balanceAfter": 1488.9403089326825
-      },
-      {
-        "date": "2026-03-03",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40792885176237875,
-        "balanceAfter": 1489.3482377844448
-      },
-      {
-        "date": "2026-03-04",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40804061309162876,
-        "balanceAfter": 1489.7562783975363
-      },
-      {
-        "date": "2026-03-05",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4081524050404209,
-        "balanceAfter": 1490.1644308025768
-      },
-      {
-        "date": "2026-03-06",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40826422761714437,
-        "balanceAfter": 1490.572695030194
-      },
-      {
-        "date": "2026-03-07",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4083760808301901,
-        "balanceAfter": 1490.9810711110242
-      },
-      {
-        "date": "2026-03-08",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40848796468795184,
-        "balanceAfter": 1491.3895590757122
-      },
-      {
-        "date": "2026-03-09",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40859987919882523,
-        "balanceAfter": 1491.798158954911
-      },
-      {
-        "date": "2026-03-10",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.40871182437120857,
-        "balanceAfter": 1492.2068707792823
-      },
-      {
-        "date": "2026-03-11",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.408823800213502,
-        "balanceAfter": 1492.6156945794958
-      },
-      {
-        "date": "2026-03-12",
-        "time": "23:13:20.297861100",
-        "description": "Monthly Transfer",
-        "amount": 200.0,
-        "balanceAfter": 1692.6156945794958
-      },
-      {
-        "date": "2026-03-12",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46373032728205366,
-        "balanceAfter": 1693.0794249067778
-      },
-      {
-        "date": "2026-03-13",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46385737668678845,
-        "balanceAfter": 1693.5432822834646
-      },
-      {
-        "date": "2026-03-14",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4639844608995794,
-        "balanceAfter": 1694.0072667443642
-      },
-      {
-        "date": "2026-03-15",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4641115799299629,
-        "balanceAfter": 1694.4713783242942
-      },
-      {
-        "date": "2026-03-16",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4642387337874779,
-        "balanceAfter": 1694.9356170580816
-      },
-      {
-        "date": "2026-03-17",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4643659224816662,
-        "balanceAfter": 1695.3999829805632
-      },
-      {
-        "date": "2026-03-18",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46449314602207215,
-        "balanceAfter": 1695.8644761265853
-      },
-      {
-        "date": "2026-03-19",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46462040441824254,
-        "balanceAfter": 1696.3290965310034
-      },
-      {
-        "date": "2026-03-20",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46474769767972696,
-        "balanceAfter": 1696.7938442286832
-      },
-      {
-        "date": "2026-03-21",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46487502581607765,
-        "balanceAfter": 1697.2587192544993
-      },
-      {
-        "date": "2026-03-22",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4650023888368492,
-        "balanceAfter": 1697.7237216433361
-      },
-      {
-        "date": "2026-03-23",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.465129786751599,
-        "balanceAfter": 1698.1888514300877
-      },
-      {
-        "date": "2026-03-24",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.465257219569887,
-        "balanceAfter": 1698.6541086496575
-      },
-      {
-        "date": "2026-03-25",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.465384687301276,
-        "balanceAfter": 1699.1194933369588
-      },
-      {
-        "date": "2026-03-26",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4655121899553312,
-        "balanceAfter": 1699.585005526914
-      },
-      {
-        "date": "2026-03-27",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.4656397275416203,
-        "balanceAfter": 1700.0506452544557
-      },
-      {
-        "date": "2026-03-28",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.46576730006971395,
-        "balanceAfter": 1700.5164125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:37:33",
-        "description": "Deposit",
-        "amount": 2.0,
-        "balanceAfter": 1702.5164125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:06",
-        "description": "Interbank Transfer",
-        "amount": -1.0,
-        "balanceAfter": 1701.5164125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:06",
-        "description": "Προμήθεια Εμβάσματος",
-        "amount": -1.5,
-        "balanceAfter": 1700.0164125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:27",
-        "description": "Interbank Transfer",
-        "amount": -0.2,
-        "balanceAfter": 1699.8164125545254
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:27",
-        "description": "Προμήθεια Εμβάσματος",
-        "amount": -1.5,
-        "balanceAfter": 1698.3164125545254
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:41",
-        "description": "Deposit",
-        "amount": 1.67,
-        "balanceAfter": 1699.9864125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:46",
-        "description": "Deposit",
-        "amount": 0.1,
-        "balanceAfter": 1700.0864125545254
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:49:52",
-        "description": "Withdrawal",
-        "amount": -0.09,
-        "balanceAfter": 1699.9964125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "21:54:58",
-        "description": "Transfer",
-        "amount": -200.0,
-        "balanceAfter": 1499.9964125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "19:12:09",
-        "description": "Bill Payment to Super Shop With Fee: 0.5€",
-        "amount": -500.5,
-        "balanceAfter": 999.4964125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "13:58:35",
-        "description": "Internal Transfer",
-        "amount": 10.0,
-        "balanceAfter": 1009.4964125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Bill Payment to Super Shop With Fee: 0.5€",
-        "amount": -11.5,
-        "balanceAfter": 997.9964125545255
-      },
-      {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.27342367467247275,
-        "balanceAfter": 998.269836229198
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.05485159503928846,
+        "balanceAfter": 1001.0964610620535
       }
     ]
   },
   {
-    "accountNumber": "BTUC000000000000006",
-    "owner": {
-      "businessName": "Super Shop",
-      "userId": "1004",
-      "username": "tuc",
-      "password": "123",
-      "userType": "BUSINESS"
-    },
-    "balance": 2407.8408668894854,
+    "accountNumber": "GR100202503111546002",
+    "owners": [
+      {
+        "firstName": "ΝΙΚΟΣ",
+        "lastName": "ΠΑΠΠΑΣ",
+        "userId": "1003",
+        "username": "pappas",
+        "password": "pappas",
+        "afm": "067688303",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 1670.9122707091713,
+    "interestRate": 0.0132,
+    "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2026-01-28",
-        "time": "22:24:22",
+        "date": "2025-12-16",
+        "time": "23:54:26",
         "description": "Opening Balance",
-        "amount": 1500.0,
-        "balanceAfter": 1500.0
-      },
-      {
-        "date": "2026-01-28",
-        "time": "22:24:27",
-        "description": "Business Deposit",
-        "amount": 500.0,
+        "amount": 2000.0,
         "balanceAfter": 2000.0
       },
       {
-        "date": "2026-01-28",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.547945205479452,
-        "balanceAfter": 2000.5479452054794
+        "date": "2025-12-16",
+        "time": "23:55:42",
+        "description": "Bill Payment to NOVA With Fee: 0.3€",
+        "amount": -150.3,
+        "balanceAfter": 1849.7
       },
       {
-        "date": "2026-01-29",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.548095327453556,
-        "balanceAfter": 2001.096040532933
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0668932602739726,
+        "balanceAfter": 1849.766893260274
       },
       {
-        "date": "2026-01-30",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5482454905569679,
-        "balanceAfter": 2001.6442860234902
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06689567942749484,
+        "balanceAfter": 1849.8337889397014
       },
       {
-        "date": "2026-01-31",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5483956948009563,
-        "balanceAfter": 2002.1926817182912
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06689809866850427,
+        "balanceAfter": 1849.90068703837
       },
       {
-        "date": "2026-02-01",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5485459401967921,
-        "balanceAfter": 2002.741227658488
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06690051799700407,
+        "balanceAfter": 1849.967587556367
       },
       {
-        "date": "2026-02-02",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5486962267557501,
-        "balanceAfter": 2003.2899238852438
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06690293741299738,
+        "balanceAfter": 1850.0344904937801
       },
       {
-        "date": "2026-02-03",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5488465544891079,
-        "balanceAfter": 2003.8387704397328
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0669053569164874,
+        "balanceAfter": 1850.1013958506967
       },
       {
-        "date": "2026-02-04",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.548996923408146,
-        "balanceAfter": 2004.387767363141
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06690777650747724,
+        "balanceAfter": 1850.168303627204
       },
       {
-        "date": "2026-02-05",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5491473335241482,
-        "balanceAfter": 2004.936914696665
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06691019618597012,
+        "balanceAfter": 1850.23521382339
       },
       {
-        "date": "2026-02-06",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5492977848484014,
-        "balanceAfter": 2005.4862124815136
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06691261595196916,
+        "balanceAfter": 1850.302126439342
       },
       {
-        "date": "2026-02-07",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5494482773921955,
-        "balanceAfter": 2006.0356607589058
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06691503580547757,
+        "balanceAfter": 1850.3690414751475
       },
       {
-        "date": "2026-02-08",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5495988111668235,
-        "balanceAfter": 2006.5852595700726
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06691745574649849,
+        "balanceAfter": 1850.435958930894
       },
       {
-        "date": "2026-02-09",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5497493861835816,
-        "balanceAfter": 2007.1350089562561
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06691987577503507,
+        "balanceAfter": 1850.502878806669
       },
       {
-        "date": "2026-02-10",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5499000024537688,
-        "balanceAfter": 2007.68490895871
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0669222958910905,
+        "balanceAfter": 1850.5698011025602
       },
       {
-        "date": "2026-02-11",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5500506599886876,
-        "balanceAfter": 2008.2349596186987
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06692471609466794,
+        "balanceAfter": 1850.636725818655
       },
       {
-        "date": "2026-02-12",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5502013587996435,
-        "balanceAfter": 2008.7851609774982
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06692713638577052,
+        "balanceAfter": 1850.7036529550408
       },
       {
-        "date": "2026-02-13",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5503520988979448,
-        "balanceAfter": 2009.3355130763962
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06692955676440147,
+        "balanceAfter": 1850.770582511805
       },
       {
-        "date": "2026-02-14",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.550502880294903,
-        "balanceAfter": 2009.8860159566912
+        "date": "2026-01-01",
+        "time": "23:56:43.788545700",
+        "description": "ΑΓΓΛΙΚΑ Α With Fee: 0.1€",
+        "amount": -180.1,
+        "balanceAfter": 1670.6705825118052
       },
       {
-        "date": "2026-02-15",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5506537030018333,
-        "balanceAfter": 2010.436669659693
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06041877175111185,
+        "balanceAfter": 1670.7310012835562
       },
       {
-        "date": "2026-02-16",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.550804567030053,
-        "balanceAfter": 2010.9874742267232
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06042095675874779,
+        "balanceAfter": 1670.791422240315
       },
       {
-        "date": "2026-02-17",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.550955472390883,
-        "balanceAfter": 2011.538429699114
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.06042314184540317,
+        "balanceAfter": 1670.8518453821603
       },
       {
-        "date": "2026-02-18",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5511064190956477,
-        "balanceAfter": 2012.0895361182097
-      },
-      {
-        "date": "2026-02-19",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.551257407155674,
-        "balanceAfter": 2012.6407935253653
-      },
-      {
-        "date": "2026-02-20",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5514084365822919,
-        "balanceAfter": 2013.1922019619476
-      },
-      {
-        "date": "2026-02-21",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.551559507386835,
-        "balanceAfter": 2013.7437614693345
-      },
-      {
-        "date": "2026-02-22",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5517106195806396,
-        "balanceAfter": 2014.2954720889152
-      },
-      {
-        "date": "2026-02-23",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5518617731750453,
-        "balanceAfter": 2014.8473338620902
-      },
-      {
-        "date": "2026-02-24",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5520129681813946,
-        "balanceAfter": 2015.3993468302715
-      },
-      {
-        "date": "2026-02-25",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5521642046110333,
-        "balanceAfter": 2015.9515110348825
-      },
-      {
-        "date": "2026-02-26",
-        "time": "22:28:15",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5523154824753103,
-        "balanceAfter": 2016.5038265173578
-      },
-      {
-        "date": "2026-02-27",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5524668017855775,
-        "balanceAfter": 2017.0562933191434
-      },
-      {
-        "date": "2026-02-28",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.55261816255319,
-        "balanceAfter": 2017.6089114816966
-      },
-      {
-        "date": "2026-03-01",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5527695647895059,
-        "balanceAfter": 2018.1616810464861
-      },
-      {
-        "date": "2026-03-02",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5529210085058867,
-        "balanceAfter": 2018.714602054992
-      },
-      {
-        "date": "2026-03-03",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5530724937136965,
-        "balanceAfter": 2019.2676745487056
-      },
-      {
-        "date": "2026-03-04",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.553224020424303,
-        "balanceAfter": 2019.82089856913
-      },
-      {
-        "date": "2026-03-05",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5533755886490768,
-        "balanceAfter": 2020.374274157779
-      },
-      {
-        "date": "2026-03-06",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5535271983993915,
-        "balanceAfter": 2020.9278013561784
-      },
-      {
-        "date": "2026-03-07",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5536788496866243,
-        "balanceAfter": 2021.481480205865
-      },
-      {
-        "date": "2026-03-08",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5538305425221548,
-        "balanceAfter": 2022.035310748387
-      },
-      {
-        "date": "2026-03-09",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5539822769173663,
-        "balanceAfter": 2022.5892930253044
-      },
-      {
-        "date": "2026-03-10",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.554134052883645,
-        "balanceAfter": 2023.143427078188
-      },
-      {
-        "date": "2026-03-11",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5542858704323803,
-        "balanceAfter": 2023.6977129486204
-      },
-      {
-        "date": "2026-03-12",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5544377295749645,
-        "balanceAfter": 2024.2521506781954
-      },
-      {
-        "date": "2026-03-13",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5545896303227933,
-        "balanceAfter": 2024.8067403085183
-      },
-      {
-        "date": "2026-03-14",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5547415726872653,
-        "balanceAfter": 2025.3614818812057
-      },
-      {
-        "date": "2026-03-15",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5548935566797825,
-        "balanceAfter": 2025.9163754378856
-      },
-      {
-        "date": "2026-03-16",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5550455823117495,
-        "balanceAfter": 2026.4714210201973
-      },
-      {
-        "date": "2026-03-17",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5551976495945746,
-        "balanceAfter": 2027.026618669792
-      },
-      {
-        "date": "2026-03-18",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5553497585396691,
-        "balanceAfter": 2027.5819684283317
-      },
-      {
-        "date": "2026-03-19",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.555501909158447,
-        "balanceAfter": 2028.1374703374902
-      },
-      {
-        "date": "2026-03-20",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5556541014623261,
-        "balanceAfter": 2028.6931244389525
-      },
-      {
-        "date": "2026-03-21",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5558063354627267,
-        "balanceAfter": 2029.2489307744152
-      },
-      {
-        "date": "2026-03-22",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5559586111710727,
-        "balanceAfter": 2029.8048893855862
-      },
-      {
-        "date": "2026-03-23",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5561109285987907,
-        "balanceAfter": 2030.361000314185
-      },
-      {
-        "date": "2026-03-24",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.556263287757311,
-        "balanceAfter": 2030.9172636019423
-      },
-      {
-        "date": "2026-03-25",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5564156886580663,
-        "balanceAfter": 2031.4736792906003
-      },
-      {
-        "date": "2026-03-26",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.5565681313124933,
-        "balanceAfter": 2032.030247421913
-      },
-      {
-        "date": "2026-03-27",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.556720615732031,
-        "balanceAfter": 2032.586968037645
-      },
-      {
-        "date": "2026-03-28",
-        "time": "23:13:20",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.556873141928122,
-        "balanceAfter": 2033.143841179573
-      },
-      {
-        "date": "2026-03-29",
-        "time": "19:12:09",
-        "description": "Bill Payment to Super Shop",
-        "amount": 500.0,
-        "balanceAfter": 2533.143841179573
-      },
-      {
-        "date": "2026-03-29",
-        "time": "13:49:38",
-        "description": "Business Deposit",
-        "amount": 10.0,
-        "balanceAfter": 2543.143841179573
-      },
-      {
-        "date": "2026-03-29",
-        "time": "13:58:35",
-        "description": "Internal Transfer",
-        "amount": -10.0,
-        "balanceAfter": 2533.143841179573
-      },
-      {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Bill Payment to Super Shop",
-        "amount": 11.0,
-        "balanceAfter": 2544.143841179573
-      },
-      {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.6970257099122118,
-        "balanceAfter": 2544.8408668894854
-      },
-      {
-        "date": "2026-03-30",
-        "time": "18:07:14",
-        "description": "Internal Transfer",
-        "amount": -150.0,
-        "balanceAfter": 2394.8408668894854
-      },
-      {
-        "date": "2026-03-30",
-        "time": "18:19:03",
-        "description": "Bill Payment to Super Shop",
-        "amount": 13.0,
-        "balanceAfter": 2407.8408668894854
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.060425327011080866,
+        "balanceAfter": 1670.9122707091713
       }
     ]
   },
   {
-    "accountNumber": "PTUC000000000000009",
-    "owner": {
-      "firstName": "Sokratis",
-      "lastName": "Siganos",
-      "userId": "1005",
-      "username": "swkos",
-      "password": "123",
-      "userType": "PERSON"
-    },
-    "balance": 686.6917808219179,
+    "accountNumber": "GR100202503111546003",
+    "owners": [
+      {
+        "firstName": "ΓΕΏΡΓΙΟΣ",
+        "lastName": "ΧΑΛΚΙΑΔΑΚΗΣ",
+        "userId": "1004",
+        "username": "gchalkiadakis",
+        "password": "gchalkiadakis",
+        "afm": "067688304",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 3503.4428444831333,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2026-03-29",
-        "time": "21:52:53",
+        "date": "2025-12-16",
+        "time": "23:54:26",
         "description": "Opening Balance",
-        "amount": 500.0,
-        "balanceAfter": 500.0
+        "amount": 3050.0,
+        "balanceAfter": 3050.0
       },
       {
-        "date": "2026-03-29",
-        "time": "21:54:58",
-        "description": "Transfer",
-        "amount": 200.0,
-        "balanceAfter": 700.0
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16712328767123288,
+        "balanceAfter": 3050.167123287671
       },
       {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.1917808219178082,
-        "balanceAfter": 700.1917808219179
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.1671324451116532,
+        "balanceAfter": 3050.334255732783
       },
       {
-        "date": "2026-03-30",
-        "time": "18:19:03",
-        "description": "Bill Payment to Super Shop With Fee: 0.5€",
-        "amount": -13.5,
-        "balanceAfter": 686.6917808219179
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16714160305385112,
+        "balanceAfter": 3050.501397335837
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16715076149785407,
+        "balanceAfter": 3050.6685480973347
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16715992044368957,
+        "balanceAfter": 3050.8357080177784
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16716907989138513,
+        "balanceAfter": 3051.0028770976696
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.1671782398409682,
+        "balanceAfter": 3051.170055337511
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16718740029246634,
+        "balanceAfter": 3051.337242737803
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.167196561245907,
+        "balanceAfter": 3051.504439299049
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16720572270131775,
+        "balanceAfter": 3051.6716450217505
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16721488465872605,
+        "balanceAfter": 3051.838859906409
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.1672240471181594,
+        "balanceAfter": 3052.006083953527
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16723321007964534,
+        "balanceAfter": 3052.173317163607
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16724237354321136,
+        "balanceAfter": 3052.34055953715
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16725153750888494,
+        "balanceAfter": 3052.507811074659
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.16726070197669365,
+        "balanceAfter": 3052.675071776636
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43.788545700",
+        "description": "GIOLDASIS RENT",
+        "amount": 450.0,
+        "balanceAfter": 3502.675071776636
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.19192740119324034,
+        "balanceAfter": 3502.8669991778293
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.19193791776316874,
+        "balanceAfter": 3503.0589370955922
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.19194843490934752,
+        "balanceAfter": 3503.2508855305014
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.19195895263180832,
+        "balanceAfter": 3503.4428444831333
       }
     ]
   },
   {
-    "accountNumber": "PTUC000000000000010",
-    "owner": {
-      "firstName": "Nikolaos",
-      "lastName": "Papoutsakis",
-      "userId": "1002",
-      "username": "papou",
-      "password": "123",
-      "userType": "PERSON"
-    },
-    "balance": 9901.21191780822,
+    "accountNumber": "GR100202503111546004",
+    "owners": [
+      {
+        "firstName": "ΝΕΚΤΑΡΙΟΣ",
+        "lastName": "ΓΙΟΛΔΑΣΗΣ",
+        "userId": "1002",
+        "username": "ngioldasis",
+        "password": "ngioldasis",
+        "afm": "067688302",
+        "userType": "PERSON"
+      },
+      {
+        "firstName": "ΝΙΚΟΣ",
+        "lastName": "ΠΑΠΠΑΣ",
+        "userId": "1003",
+        "username": "pappas",
+        "password": "pappas",
+        "afm": "067688303",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 1293.711375006619,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2026-03-29",
-        "time": "22:01:53",
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 1742.0,
+        "balanceAfter": 1742.0
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09545205479452055,
+        "balanceAfter": 1742.0954520547946
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09545728504409834,
+        "balanceAfter": 1742.1909093398388
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09546251558026514,
+        "balanceAfter": 1742.286371855419
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09546774640303665,
+        "balanceAfter": 1742.381839601822
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0954729775124286,
+        "balanceAfter": 1742.4773125793345
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09547820890845668,
+        "balanceAfter": 1742.5727907882429
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0954834405911366,
+        "balanceAfter": 1742.668274228834
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09548867256048404,
+        "balanceAfter": 1742.7637629013946
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09549390481651478,
+        "balanceAfter": 1742.859256806211
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09549913735924445,
+        "balanceAfter": 1742.9547559435703
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09550437018868879,
+        "balanceAfter": 1743.050260313759
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09550960330486351,
+        "balanceAfter": 1743.145769917064
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09551483670778432,
+        "balanceAfter": 1743.2412847537717
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09552007039746693,
+        "balanceAfter": 1743.3368048241691
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09552530437392709,
+        "balanceAfter": 1743.432330128543
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.09553053863718045,
+        "balanceAfter": 1743.5278606671802
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43.788545700",
+        "description": "GIOLDASIS RENT With Fee: 0.1€",
+        "amount": -450.1,
+        "balanceAfter": 1293.42786066718
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.07087275948861262,
+        "balanceAfter": 1293.4987334266687
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0708766429274887,
+        "balanceAfter": 1293.5696100695961
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.07088052657915596,
+        "balanceAfter": 1293.6404905961754
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.07088441044362605,
+        "balanceAfter": 1293.711375006619
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR100202503111546005",
+    "owners": [
+      {
+        "firstName": "ΕΛΕΝΗ",
+        "lastName": "ΔΗΜΗΤΡΙΟΥ",
+        "userId": "1007",
+        "username": "edimitriou",
+        "password": "edimitriou",
+        "afm": "067688307",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 54.37955976489077,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 54.32,
+        "balanceAfter": 54.32
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029764383561643837,
+        "balanceAfter": 54.322976438356164
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.00297660144867705,
+        "balanceAfter": 54.325953039804844
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.002976764550126293,
+        "balanceAfter": 54.32892980435497
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029769276605126015,
+        "balanceAfter": 54.33190673201548
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029770907798364653,
+        "balanceAfter": 54.33488382279532
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.002977253908098374,
+        "balanceAfter": 54.33786107670342
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029774170452988176,
+        "balanceAfter": 54.34083849374872
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029775801914382863,
+        "balanceAfter": 54.34381607394016
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029777433465172694,
+        "balanceAfter": 54.34679381728668
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029779065105362567,
+        "balanceAfter": 54.34977172379722
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.002978069683495738,
+        "balanceAfter": 54.35274979348071
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029782328653962034,
+        "balanceAfter": 54.35572802634611
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.002978396056238143,
+        "balanceAfter": 54.35870642240234
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029785592560220464,
+        "balanceAfter": 54.361684981658364
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029787224647484034,
+        "balanceAfter": 54.36466370412311
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029788856824177045,
+        "balanceAfter": 54.36764258980553
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.00297904890903044,
+        "balanceAfter": 54.37062163871456
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029792121445870994,
+        "balanceAfter": 54.37360085085915
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0029793753890881725,
+        "balanceAfter": 54.37658022624824
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.00297953864253415,
+        "balanceAfter": 54.37955976489077
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR100202503111546006",
+    "owners": [
+      {
+        "firstName": "ΜΑΡΙΑ",
+        "lastName": "ΤΕΡΑΝΟΒΑ",
+        "userId": "1005",
+        "username": "mteranova",
+        "password": "mteranova",
+        "afm": "067688305",
+        "userType": "PERSON"
+      },
+      {
+        "firstName": "ΝΙΚΟΣ",
+        "lastName": "ΠΑΠΠΑΣ",
+        "userId": "1003",
+        "username": "pappas",
+        "password": "pappas",
+        "afm": "067688303",
+        "userType": "PERSON"
+      },
+      {
+        "firstName": "ΝΕΚΤΑΡΙΟΣ",
+        "lastName": "ΓΙΟΛΔΑΣΗΣ",
+        "userId": "1002",
+        "username": "ngioldasis",
+        "password": "ngioldasis",
+        "afm": "067688302",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 805.8849188951008,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 625.16,
+        "balanceAfter": 625.16
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03425534246575342,
+        "balanceAfter": 625.1942553424657
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03425721947082004,
+        "balanceAfter": 625.2285125619366
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.034259096578736256,
+        "balanceAfter": 625.2627716585152
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03426097378950768,
+        "balanceAfter": 625.2970326323048
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03426285110313999,
+        "balanceAfter": 625.3312954834079
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.034264728519638785,
+        "balanceAfter": 625.3655602119275
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.034266606039009724,
+        "balanceAfter": 625.3998268179664
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03426848366125843,
+        "balanceAfter": 625.4340953016276
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03427036138639056,
+        "balanceAfter": 625.468365663014
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03427223921441172,
+        "balanceAfter": 625.5026379022283
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03427411714532758,
+        "balanceAfter": 625.5369120193736
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.034275995179143766,
+        "balanceAfter": 625.5711880145528
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03427787331586591,
+        "balanceAfter": 625.6054658878687
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03427975155549966,
+        "balanceAfter": 625.6397456394242
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.03428162989805064,
+        "balanceAfter": 625.6740272693222
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.034283508343524505,
+        "balanceAfter": 625.7083107776657
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43.788545700",
+        "description": "ΑΓΓΛΙΚΑ Α",
+        "amount": 180.0,
+        "balanceAfter": 805.7083107776657
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.044148400590557024,
+        "balanceAfter": 805.7524591782562
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.04415081968100035,
+        "balanceAfter": 805.7966099979373
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.04415323890399656,
+        "balanceAfter": 805.8407632368412
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.04415565825955295,
+        "balanceAfter": 805.8849188951008
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR100202503111546007",
+    "owners": [
+      {
+        "firstName": "ΝΙΚΟΣ",
+        "lastName": "ΠΑΠΠΑΣ",
+        "userId": "1003",
+        "username": "pappas",
+        "password": "pappas",
+        "afm": "067688303",
+        "userType": "PERSON"
+      }
+    ],
+    "balance": 25.02741152655134,
+    "interestRate": 0.02,
+    "maintenanceFee": 0.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 25.0,
+        "balanceAfter": 25.0
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013698630136986301,
+        "balanceAfter": 25.0013698630137
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013699380746856821,
+        "balanceAfter": 25.002739801088385
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370013139785665,
+        "balanceAfter": 25.00410981422817
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370088208998804,
+        "balanceAfter": 25.005479902437166
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013701632823253241,
+        "balanceAfter": 25.00685006571949
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013702383597654513,
+        "balanceAfter": 25.008220304079256
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370313441319411,
+        "balanceAfter": 25.009590617520576
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370388526987429,
+        "balanceAfter": 25.010961006047562
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013704636167697294,
+        "balanceAfter": 25.012331469664332
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013705387106665388,
+        "balanceAfter": 25.013702008375
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370613808678082,
+        "balanceAfter": 25.015072622183677
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370688910804585,
+        "balanceAfter": 25.01644331109448
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001370764017046273,
+        "balanceAfter": 25.017814075111527
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013708391274033713,
+        "balanceAfter": 25.01918491423893
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013709142418761057,
+        "balanceAfter": 25.020555828480806
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013709893604647017,
+        "balanceAfter": 25.02192681784127
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013710644831693845,
+        "balanceAfter": 25.02329788232444
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013711396099903804,
+        "balanceAfter": 25.02466902193443
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.001371214740927914,
+        "balanceAfter": 25.026040236675357
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.0013712898759822114,
+        "balanceAfter": 25.02741152655134
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR200202503131719401",
+    "owners": [
+      {
+        "businessName": "VODAFONE GR",
+        "userId": "1008",
+        "username": "vodafone",
+        "password": "vodafone",
+        "afm": "090800700",
+        "userType": "BUSINESS"
+      }
+    ],
+    "balance": 10016.451197925178,
+    "interestRate": 0.03,
+    "maintenanceFee": 5.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
         "description": "Opening Balance",
         "amount": 10000.0,
         "balanceAfter": 10000.0
       },
       {
-        "date": "2026-03-29",
-        "time": "19:02:20",
-        "description": "Interbank Transfer",
-        "amount": -100.0,
-        "balanceAfter": 9900.0
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.821917808219178,
+        "balanceAfter": 10000.82191780822
       },
       {
-        "date": "2026-03-29",
-        "time": "19:02:20",
-        "description": "Προμήθεια Εμβάσματος",
-        "amount": -1.5,
-        "balanceAfter": 9898.5
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.821985363107525,
+        "balanceAfter": 10001.643903171327
       },
       {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Απόδοση Τόκων",
-        "amount": 2.711917808219178,
-        "balanceAfter": 9901.21191780822
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8220529235483283,
+        "balanceAfter": 10002.465956094875
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8221204895420445,
+        "balanceAfter": 10003.288076584417
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8221880610891301,
+        "balanceAfter": 10004.110264645506
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8222556381900414,
+        "balanceAfter": 10004.932520283695
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8223232208452352,
+        "balanceAfter": 10005.754843504541
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8223908090551677,
+        "balanceAfter": 10006.577234313596
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8224584028202956,
+        "balanceAfter": 10007.399692716415
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8225260021410752,
+        "balanceAfter": 10008.222218718556
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8225936070179635,
+        "balanceAfter": 10009.044812325574
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.822661217451417,
+        "balanceAfter": 10009.867473543025
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8227288334418924,
+        "balanceAfter": 10010.690202376467
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8227964549898467,
+        "balanceAfter": 10011.512998831457
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8228640820957361,
+        "balanceAfter": 10012.335862913553
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.822931714760018,
+        "balanceAfter": 10013.158794628313
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.822999352983149,
+        "balanceAfter": 10013.981793981297
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.823066996765586,
+        "balanceAfter": 10014.804860978062
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8231346461077859,
+        "balanceAfter": 10015.627995624169
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.8232023010102056,
+        "balanceAfter": 10016.451197925178
       }
     ]
   },
   {
-    "accountNumber": "BTUC000000000000011",
-    "owner": {
-      "businessName": "Super Shop",
-      "userId": "1004",
-      "username": "tuc",
-      "password": "123",
-      "userType": "BUSINESS"
-    },
-    "balance": 1000.2739726027397,
-    "statements": [
+    "accountNumber": "GR200202503131719402",
+    "owners": [
       {
-        "date": "2026-03-29",
-        "time": "13:49:44",
-        "description": "Business Deposit",
-        "amount": 1000.0,
-        "balanceAfter": 1000.0
-      },
-      {
-        "date": "2026-03-29",
-        "time": "14:02:30",
-        "description": "Απόδοση Τόκων",
-        "amount": 0.273972602739726,
-        "balanceAfter": 1000.2739726027397
+        "businessName": "COSMOTE",
+        "userId": "1009",
+        "username": "cosmote",
+        "password": "cosmote",
+        "afm": "090800800",
+        "userType": "BUSINESS"
       }
-    ]
-  },
-  {
-    "accountNumber": "BTUC000000000000012",
-    "owner": {
-      "businessName": "Super Shop",
-      "userId": "1004",
-      "username": "tuc",
-      "password": "123",
-      "userType": "BUSINESS"
-    },
-    "balance": 5.000000015E10,
+    ],
+    "balance": 20511.235800818427,
+    "interestRate": 0.01,
+    "maintenanceFee": 5.0,
     "statements": [
       {
-        "date": "2026-03-30",
-        "time": "17:06:03",
+        "date": "2025-12-16",
+        "time": "23:54:26",
         "description": "Opening Balance",
-        "amount": 5.0E10,
-        "balanceAfter": 5.0E10
+        "amount": 20500.0,
+        "balanceAfter": 20500.0
       },
       {
-        "date": "2026-03-30",
-        "time": "18:07:14",
-        "description": "Internal Transfer",
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5616438356164384,
+        "balanceAfter": 20500.561643835616
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.561659223118784,
+        "balanceAfter": 20501.123303058735
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5616746110427051,
+        "balanceAfter": 20501.684977669778
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5616899993882132,
+        "balanceAfter": 20502.246667669166
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617053881553197,
+        "balanceAfter": 20502.80837305732
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617207773440361,
+        "balanceAfter": 20503.370093834663
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617361669543743,
+        "balanceAfter": 20503.931830001617
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617515569863456,
+        "balanceAfter": 20504.493581558603
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617669474399617,
+        "balanceAfter": 20505.055348506045
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.561782338315234,
+        "balanceAfter": 20505.61713084436
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5617977296121742,
+        "balanceAfter": 20506.178928573972
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5618131213307938,
+        "balanceAfter": 20506.740741695303
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5618285134711042,
+        "balanceAfter": 20507.302570208773
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5618439060331171,
+        "balanceAfter": 20507.864414114807
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.561859299016844,
+        "balanceAfter": 20508.426273413825
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5618746924222966,
+        "balanceAfter": 20508.988148106248
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5618900862494863,
+        "balanceAfter": 20509.550038192498
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5619054804984246,
+        "balanceAfter": 20510.111943672997
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5619208751691231,
+        "balanceAfter": 20510.673864548167
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.5619362702615937,
+        "balanceAfter": 20511.235800818427
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR200202503131719403",
+    "owners": [
+      {
+        "businessName": "DEI",
+        "userId": "1010",
+        "username": "dei",
+        "password": "dei",
+        "afm": "090800900",
+        "userType": "BUSINESS"
+      }
+    ],
+    "balance": 100065.77396539524,
+    "interestRate": 0.012,
+    "maintenanceFee": 8.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 100000.0,
+        "balanceAfter": 100000.0
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.287671232876712,
+        "balanceAfter": 100003.28767123287
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.287779320698067,
+        "balanceAfter": 100006.57545055357
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2878874120729944,
+        "balanceAfter": 100009.86333796565
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2879955070016105,
+        "balanceAfter": 100013.15133347265
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2881036054840322,
+        "balanceAfter": 100016.43943707814
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288211707520377,
+        "balanceAfter": 100019.72764878566
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288319813110762,
+        "balanceAfter": 100023.01596859877
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288427922255302,
+        "balanceAfter": 100026.30439652102
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288536034954116,
+        "balanceAfter": 100029.59293255598
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.28864415120732,
+        "balanceAfter": 100032.8815767072
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288752271015031,
+        "balanceAfter": 100036.1703289782
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2888603943773655,
+        "balanceAfter": 100039.45918937257
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.288968521294441,
+        "balanceAfter": 100042.74815789388
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.289076651766374,
+        "balanceAfter": 100046.03723454564
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.289184785793281,
+        "balanceAfter": 100049.32641933144
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2892929233752803,
+        "balanceAfter": 100052.61571225482
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2894010645124876,
+        "balanceAfter": 100055.90511331933
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.289509209205019,
+        "balanceAfter": 100059.19462252854
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2896173574529928,
+        "balanceAfter": 100062.48423988599
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 3.2897255092565256,
+        "balanceAfter": 100065.77396539524
+      }
+    ]
+  },
+  {
+    "accountNumber": "GR200202503131719404",
+    "owners": [
+      {
+        "businessName": "NOVA",
+        "userId": "1011",
+        "username": "nova",
+        "password": "nova",
+        "afm": "090800600",
+        "userType": "BUSINESS"
+      }
+    ],
+    "balance": 7384.125807538762,
+    "interestRate": 0.0102,
+    "maintenanceFee": 5.0,
+    "statements": [
+      {
+        "date": "2025-12-16",
+        "time": "23:54:26",
+        "description": "Opening Balance",
+        "amount": 7230.0,
+        "balanceAfter": 7230.0
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:55:42",
+        "description": "Bill Payment to NOVA",
         "amount": 150.0,
-        "balanceAfter": 5.000000015E10
+        "balanceAfter": 7380.0
+      },
+      {
+        "date": "2025-12-16",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.2062356164383562,
+        "balanceAfter": 7380.206235616439
+      },
+      {
+        "date": "2025-12-17",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20624137973503473,
+        "balanceAfter": 7380.412476996174
+      },
+      {
+        "date": "2025-12-18",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.2062471431927698,
+        "balanceAfter": 7380.618724139366
+      },
+      {
+        "date": "2025-12-19",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20625290681156588,
+        "balanceAfter": 7380.824977046178
+      },
+      {
+        "date": "2025-12-20",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20625867059142744,
+        "balanceAfter": 7381.0312357167695
+      },
+      {
+        "date": "2025-12-21",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20626443453235904,
+        "balanceAfter": 7381.237500151302
+      },
+      {
+        "date": "2025-12-22",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20627019863436516,
+        "balanceAfter": 7381.443770349936
+      },
+      {
+        "date": "2025-12-23",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20627596289745026,
+        "balanceAfter": 7381.650046312833
+      },
+      {
+        "date": "2025-12-24",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20628172732161892,
+        "balanceAfter": 7381.856328040155
+      },
+      {
+        "date": "2025-12-25",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20628749190687556,
+        "balanceAfter": 7382.0626155320615
+      },
+      {
+        "date": "2025-12-26",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20629325665322473,
+        "balanceAfter": 7382.268908788715
+      },
+      {
+        "date": "2025-12-27",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20629902156067095,
+        "balanceAfter": 7382.475207810276
+      },
+      {
+        "date": "2025-12-28",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.2063047866292187,
+        "balanceAfter": 7382.681512596905
+      },
+      {
+        "date": "2025-12-29",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20631055185887243,
+        "balanceAfter": 7382.887823148764
+      },
+      {
+        "date": "2025-12-30",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.2063163172496367,
+        "balanceAfter": 7383.094139466014
+      },
+      {
+        "date": "2025-12-31",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.206322082801516,
+        "balanceAfter": 7383.300461548815
+      },
+      {
+        "date": "2026-01-01",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20632784851451486,
+        "balanceAfter": 7383.50678939733
+      },
+      {
+        "date": "2026-01-02",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.2063336143886377,
+        "balanceAfter": 7383.713123011718
+      },
+      {
+        "date": "2026-01-03",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20633938042388913,
+        "balanceAfter": 7383.919462392142
+      },
+      {
+        "date": "2026-01-04",
+        "time": "23:56:43",
+        "description": "Interest Applied",
+        "amount": 0.20634514662027356,
+        "balanceAfter": 7384.125807538762
       }
     ]
   }

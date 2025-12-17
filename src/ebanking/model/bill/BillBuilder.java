@@ -4,7 +4,10 @@ import ebanking.model.users.Business;
 
 public class BillBuilder {
     public final String billId;
+    public String rfCode;
+    public String billNumber;
     public double amount;
+    public String issueDate;
     public String dueDate;
     public Business issuer;
     public String payerUserId;
@@ -13,8 +16,23 @@ public class BillBuilder {
         this.billId = billId;
     }
 
+    public BillBuilder withRfCode(String rfCode) {
+        this.rfCode = rfCode;
+        return this;
+    }
+
+    public BillBuilder withBillNumber(String billNumber) {
+        this.billNumber = billNumber;
+        return this;
+    }
+
     public BillBuilder withAmount(double amount) {
         this.amount = amount;
+        return this;
+    }
+
+    public BillBuilder withIssueDate(String issueDate) {
+        this.issueDate = issueDate;
         return this;
     }
 

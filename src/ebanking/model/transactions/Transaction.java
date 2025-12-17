@@ -9,14 +9,12 @@ public abstract class Transaction {
     protected String date;
     protected String time;
     protected String description;
-    
-    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     public Transaction(double amount, String description) {
         this.amount = amount;
         this.description = description;
         this.date = BankService.getInstance().getSystemDate().toString();
-        this.time = LocalTime.now().format(TIME_FORMATTER);
+        this.time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
     }
 
     public double getAmount() {
@@ -43,4 +41,5 @@ public abstract class Transaction {
 
     // Abstract method to execute the transaction
     public abstract boolean execute();
+    public abstract double getFee();
 }

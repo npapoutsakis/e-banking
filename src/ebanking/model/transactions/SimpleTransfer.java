@@ -27,14 +27,24 @@ public class SimpleTransfer extends Transaction {
     }
 
     @Override
+    public double getFee() {
+        return 0.10;
+    }
+
+    @Override
     public boolean execute() {
-        boolean result = this.source.removeBalance(this.amount);
+        // Check if source has sufficient funds (amount + fee)
+        if (this.source.getBalance() < this.amount + this.getFee()) {
+            return false;
+        }
+        
+        boolean result = this.source.removeBalance(this.amount + this.getFee());
         if (result) {
             this.source.addStatement(new Statement(
                 this.getDate(),
                 this.getTime(),
-                this.getDescription(),
-                -this.getAmount(),
+                this.getDescription() + " With Fee: " + this.getFee() + "€",
+                -this.getAmount() - this.getFee(),   
                 this.source.getBalance()
             ));
 

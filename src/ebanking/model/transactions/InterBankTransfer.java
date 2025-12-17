@@ -7,8 +7,7 @@ import ebanking.model.statement.Statement;
 public class InterBankTransfer extends Transaction {
     private Account source;
     private String externalIban;
-    private static final double INTERBANK_FEE = 1.50; // 1.50 EUR
-
+    
     // connect with implementor gateway
     private TransferGateway gateway;
 
@@ -18,7 +17,6 @@ public class InterBankTransfer extends Transaction {
         this.externalIban = externalIban;
         this.gateway = gateway;
     }
-
     public Account getSource() {
         return this.source;
     }
@@ -42,6 +40,17 @@ public class InterBankTransfer extends Transaction {
     }
 
     @Override
+    public double getFee() {
+        if (externalIban.startsWith("DU")) {
+            return 1.2; 
+        }
+        else if (externalIban.startsWith("US")) {
+            return 4.0; 
+        }
+        return 4.0;
+    }
+
+    @Override
     public boolean execute() {
         // make sure we have a gateway
         if (this.gateway == null) {
@@ -56,7 +65,7 @@ public class InterBankTransfer extends Transaction {
         }
         
         // add extra fee
-        double total = this.amount + INTERBANK_FEE;
+        double total = this.amount + this.getFee();
 
         // check sufficient funds
         if (this.source.getBalance() < total) {
@@ -66,28 +75,23 @@ public class InterBankTransfer extends Transaction {
 
         // send via gateway
         boolean result = this.gateway.transfer(this.externalIban, this.amount, this.description);
+
+        // json response from the api
+        // {"status": "success", "transaction_id": "1234567890", "message": "Transfer completed successfully."}
         if (result) {
             // remove amount from source account
-            this.source.removeBalance(this.amount);
+            this.source.removeBalance(this.amount + this.getFee());
             // add statement for that
             this.source.addStatement(new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    this.getDescription(),
-                    -this.getAmount(),
-                    this.source.getBalance()
-            ));
-
-            this.source.removeBalance(INTERBANK_FEE);
-            this.source.addStatement(new Statement(
-                    this.getDate(),
-                    this.getTime(),
-                    "Προμήθεια Εμβάσματος",
-                    -INTERBANK_FEE,
-                    this.source.getBalance()
+                this.getDate(),
+                this.getTime(),
+                this.getDescription() + " With Fee: " + this.getFee() + "€",
+                -this.getAmount() - this.getFee(),
+                this.source.getBalance()
             ));
             return true;
         }
+        System.out.println("InterBank Transfer Failed: Gateway transfer failed");
         return false;
     }
 }
