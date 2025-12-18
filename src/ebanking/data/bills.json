@@ -302,24 +302,5 @@
     "payerUserId": "1005",
     "isPaid": false,
     "isOverdue": false
-  },
-  {
-    "billId": "bill-017",
-    "rfCode": "RF22075420",
-    "billNumber": "BILL-5425",
-    "amount": 150.0,
-    "issueDate": "2025-12-16",
-    "dueDate": "2026-01-15",
-    "issuer": {
-      "businessName": "NOVA",
-      "userId": "1011",
-      "username": "nova",
-      "password": "nova",
-      "afm": "090800600",
-      "userType": "BUSINESS"
-    },
-    "payerUserId": "1003",
-    "isPaid": true,
-    "isOverdue": false
   }
 ]

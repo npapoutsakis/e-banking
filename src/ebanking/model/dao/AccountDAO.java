@@ -39,12 +39,32 @@ public class AccountDAO implements DAO<Account, String> {
 
         JsonDeserializer<Account> accountDeserializer = (json, typeOfT, context) -> {
             JsonObject accountObject = json.getAsJsonObject();
-            JsonObject ownerObject = accountObject.getAsJsonObject("owner");
-            if(ownerObject.has("firstName")) {
-                return context.deserialize(accountObject, PersonalAccount.class);
-            }
-            else if (ownerObject.has("businessName")) {
-                return context.deserialize(accountObject, BusinessAccount.class);
+            
+            // Handle both old format (owner) and new format (owners array)
+            if (accountObject.has("owners") && accountObject.get("owners").isJsonArray()) {
+                // New format with owners array
+                JsonObject firstOwner = accountObject.getAsJsonArray("owners").get(0).getAsJsonObject();
+                if(firstOwner.has("firstName")) {
+                    return context.deserialize(accountObject, PersonalAccount.class);
+                }
+                else if (firstOwner.has("businessName")) {
+                    return context.deserialize(accountObject, BusinessAccount.class);
+                }
+            } else if (accountObject.has("owner")) {
+                // Old format with single owner - convert to new format
+                JsonObject ownerObject = accountObject.getAsJsonObject("owner");
+                
+                // Create owners array from single owner for backward compatibility
+                accountObject.add("owners", new com.google.gson.JsonArray());
+                accountObject.getAsJsonArray("owners").add(ownerObject);
+                accountObject.remove("owner");
+                
+                if(ownerObject.has("firstName")) {
+                    return context.deserialize(accountObject, PersonalAccount.class);
+                }
+                else if (ownerObject.has("businessName")) {
+                    return context.deserialize(accountObject, BusinessAccount.class);
+                }
             }
             return null;
         };
@@ -61,12 +81,13 @@ public class AccountDAO implements DAO<Account, String> {
         };
 
         this.gson = new GsonBuilder()
-                .registerTypeAdapter(Account.class, accountDeserializer)
-                .registerTypeAdapter(User.class, userDeserializer)
-                .registerTypeAdapter(ebanking.model.statement.Statement.class, statementDeserializer)
-                .setPrettyPrinting()
-                .create();
+            .registerTypeAdapter(Account.class, accountDeserializer)
+            .registerTypeAdapter(User.class, userDeserializer)
+            .registerTypeAdapter(ebanking.model.statement.Statement.class, statementDeserializer)
+            .setPrettyPrinting()
+            .create();
 
+        // load accounts
         this.load();
     }
 
@@ -88,6 +109,9 @@ public class AccountDAO implements DAO<Account, String> {
             else
                 this.accounts = new ArrayList<>(List.of(accounts));
             reader.close();
+//            for(Account account : this.accounts) {
+//                System.out.println(account.toString());
+//            }
         }
         catch (Exception e) {
             this.accounts = new ArrayList<>();

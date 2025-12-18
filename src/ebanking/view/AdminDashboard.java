@@ -25,7 +25,7 @@ public class AdminDashboard extends JPanel {
 
     public AdminDashboard(Controller controller) {
         this.controller = controller;
-        this.bankService = controller.getBankService();
+        this.bankService = controller.getModel();
         
         this.setLayout(new BorderLayout());
         this.add(createSidebar(), BorderLayout.WEST);

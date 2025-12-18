@@ -37,7 +37,7 @@ public class PersonDashboard extends JPanel {
 
     public PersonDashboard(Controller controller) {
         this.controller = controller;
-        this.bankService = controller.getBankService();
+        this.bankService = controller.getModel();
         this.currentUser = (Person) bankService.getCurrentUser();
         
         this.setLayout(new BorderLayout());
@@ -655,7 +655,7 @@ public class PersonDashboard extends JPanel {
     }
 
     private void showStatements(Account account) {
-        JDialog dialog = new JDialog(controller.getMainFrame(), "Statements - " + account.getAccountNumber(), true);
+        JDialog dialog = new JDialog(controller.getMainPanel(), "Statements - " + account.getAccountNumber(), true);
         dialog.setSize(800, 500);
         dialog.setLocationRelativeTo(this);
         

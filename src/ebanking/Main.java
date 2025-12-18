@@ -13,14 +13,13 @@ public class Main {
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         
         // Initialize sample data - Force initialization for testing
-        // IMPORTANT: Delete JSON files in src/ebanking/data/ before running if you want fresh data
-        SampleDataInit dataInit = new SampleDataInit();
-        System.out.println("=".repeat(80));
-        System.out.println("Initializing sample data...");
-        System.out.println("=".repeat(80));
-        dataInit.initializeAllSampleData();
-        System.out.println("=".repeat(80));
-        System.out.println();
+//         SampleDataInit dataInit = new SampleDataInit();
+//         System.out.println("=".repeat(80));
+//         System.out.println("Initializing sample data...");
+//         System.out.println("=".repeat(80));
+//         dataInit.initializeAllSampleData();
+//         System.out.println("=".repeat(80));
+//         System.out.println();
         
         // Run simulation for 180 days (6 months) to test standing orders
         // System.out.println("\n" + "=".repeat(80));

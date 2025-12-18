@@ -21,156 +21,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 1001.0964610620535,
+    "balance": 1000.0,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 1000.0,
         "balanceAfter": 1000.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0547945205479452,
-        "balanceAfter": 1000.054794520548
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05479752298742729,
-        "balanceAfter": 1000.1095920435354
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0548005255914266,
-        "balanceAfter": 1000.1643925691268
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05480352835995215,
-        "balanceAfter": 1000.2191960974867
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.054806531293012974,
-        "balanceAfter": 1000.2740026287797
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05480953439061807,
-        "balanceAfter": 1000.3288121631704
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05481253765277646,
-        "balanceAfter": 1000.3836247008231
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05481554107949716,
-        "balanceAfter": 1000.4384402419026
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.054818544670789185,
-        "balanceAfter": 1000.4932587865734
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05482154842666156,
-        "balanceAfter": 1000.548080335
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05482455234712329,
-        "balanceAfter": 1000.6029048873471
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0548275564321834,
-        "balanceAfter": 1000.6577324437793
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05483056068185092,
-        "balanceAfter": 1000.7125630044611
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05483356509613485,
-        "balanceAfter": 1000.7673965695573
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05483656967504423,
-        "balanceAfter": 1000.8222331392323
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.054839574418588076,
-        "balanceAfter": 1000.8770727136508
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05484257932677539,
-        "balanceAfter": 1000.9319152929776
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.054845584399615205,
-        "balanceAfter": 1000.9867608773772
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.054848589637116564,
-        "balanceAfter": 1001.0416094670143
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.05485159503928846,
-        "balanceAfter": 1001.0964610620535
       }
     ]
   },
@@ -187,170 +47,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 1670.9122707091713,
+    "balance": 2000.0,
     "interestRate": 0.0132,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 2000.0,
         "balanceAfter": 2000.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:55:42",
-        "description": "Bill Payment to NOVA With Fee: 0.3€",
-        "amount": -150.3,
-        "balanceAfter": 1849.7
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0668932602739726,
-        "balanceAfter": 1849.766893260274
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06689567942749484,
-        "balanceAfter": 1849.8337889397014
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06689809866850427,
-        "balanceAfter": 1849.90068703837
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06690051799700407,
-        "balanceAfter": 1849.967587556367
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06690293741299738,
-        "balanceAfter": 1850.0344904937801
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0669053569164874,
-        "balanceAfter": 1850.1013958506967
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06690777650747724,
-        "balanceAfter": 1850.168303627204
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06691019618597012,
-        "balanceAfter": 1850.23521382339
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06691261595196916,
-        "balanceAfter": 1850.302126439342
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06691503580547757,
-        "balanceAfter": 1850.3690414751475
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06691745574649849,
-        "balanceAfter": 1850.435958930894
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06691987577503507,
-        "balanceAfter": 1850.502878806669
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0669222958910905,
-        "balanceAfter": 1850.5698011025602
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06692471609466794,
-        "balanceAfter": 1850.636725818655
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06692713638577052,
-        "balanceAfter": 1850.7036529550408
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06692955676440147,
-        "balanceAfter": 1850.770582511805
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43.788545700",
-        "description": "ΑΓΓΛΙΚΑ Α With Fee: 0.1€",
-        "amount": -180.1,
-        "balanceAfter": 1670.6705825118052
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06041877175111185,
-        "balanceAfter": 1670.7310012835562
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06042095675874779,
-        "balanceAfter": 1670.791422240315
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.06042314184540317,
-        "balanceAfter": 1670.8518453821603
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.060425327011080866,
-        "balanceAfter": 1670.9122707091713
       }
     ]
   },
@@ -367,163 +73,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 3503.4428444831333,
+    "balance": 3050.0,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 3050.0,
         "balanceAfter": 3050.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16712328767123288,
-        "balanceAfter": 3050.167123287671
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.1671324451116532,
-        "balanceAfter": 3050.334255732783
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16714160305385112,
-        "balanceAfter": 3050.501397335837
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16715076149785407,
-        "balanceAfter": 3050.6685480973347
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16715992044368957,
-        "balanceAfter": 3050.8357080177784
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16716907989138513,
-        "balanceAfter": 3051.0028770976696
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.1671782398409682,
-        "balanceAfter": 3051.170055337511
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16718740029246634,
-        "balanceAfter": 3051.337242737803
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.167196561245907,
-        "balanceAfter": 3051.504439299049
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16720572270131775,
-        "balanceAfter": 3051.6716450217505
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16721488465872605,
-        "balanceAfter": 3051.838859906409
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.1672240471181594,
-        "balanceAfter": 3052.006083953527
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16723321007964534,
-        "balanceAfter": 3052.173317163607
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16724237354321136,
-        "balanceAfter": 3052.34055953715
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16725153750888494,
-        "balanceAfter": 3052.507811074659
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.16726070197669365,
-        "balanceAfter": 3052.675071776636
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43.788545700",
-        "description": "GIOLDASIS RENT",
-        "amount": 450.0,
-        "balanceAfter": 3502.675071776636
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.19192740119324034,
-        "balanceAfter": 3502.8669991778293
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.19193791776316874,
-        "balanceAfter": 3503.0589370955922
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.19194843490934752,
-        "balanceAfter": 3503.2508855305014
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.19195895263180832,
-        "balanceAfter": 3503.4428444831333
       }
     ]
   },
@@ -549,163 +108,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 1293.711375006619,
+    "balance": 1742.0,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 1742.0,
         "balanceAfter": 1742.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09545205479452055,
-        "balanceAfter": 1742.0954520547946
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09545728504409834,
-        "balanceAfter": 1742.1909093398388
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09546251558026514,
-        "balanceAfter": 1742.286371855419
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09546774640303665,
-        "balanceAfter": 1742.381839601822
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0954729775124286,
-        "balanceAfter": 1742.4773125793345
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09547820890845668,
-        "balanceAfter": 1742.5727907882429
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0954834405911366,
-        "balanceAfter": 1742.668274228834
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09548867256048404,
-        "balanceAfter": 1742.7637629013946
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09549390481651478,
-        "balanceAfter": 1742.859256806211
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09549913735924445,
-        "balanceAfter": 1742.9547559435703
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09550437018868879,
-        "balanceAfter": 1743.050260313759
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09550960330486351,
-        "balanceAfter": 1743.145769917064
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09551483670778432,
-        "balanceAfter": 1743.2412847537717
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09552007039746693,
-        "balanceAfter": 1743.3368048241691
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09552530437392709,
-        "balanceAfter": 1743.432330128543
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.09553053863718045,
-        "balanceAfter": 1743.5278606671802
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43.788545700",
-        "description": "GIOLDASIS RENT With Fee: 0.1€",
-        "amount": -450.1,
-        "balanceAfter": 1293.42786066718
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.07087275948861262,
-        "balanceAfter": 1293.4987334266687
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0708766429274887,
-        "balanceAfter": 1293.5696100695961
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.07088052657915596,
-        "balanceAfter": 1293.6404905961754
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.07088441044362605,
-        "balanceAfter": 1293.711375006619
       }
     ]
   },
@@ -722,156 +134,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 54.37955976489077,
+    "balance": 54.32,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 54.32,
         "balanceAfter": 54.32
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029764383561643837,
-        "balanceAfter": 54.322976438356164
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.00297660144867705,
-        "balanceAfter": 54.325953039804844
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.002976764550126293,
-        "balanceAfter": 54.32892980435497
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029769276605126015,
-        "balanceAfter": 54.33190673201548
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029770907798364653,
-        "balanceAfter": 54.33488382279532
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.002977253908098374,
-        "balanceAfter": 54.33786107670342
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029774170452988176,
-        "balanceAfter": 54.34083849374872
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029775801914382863,
-        "balanceAfter": 54.34381607394016
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029777433465172694,
-        "balanceAfter": 54.34679381728668
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029779065105362567,
-        "balanceAfter": 54.34977172379722
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.002978069683495738,
-        "balanceAfter": 54.35274979348071
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029782328653962034,
-        "balanceAfter": 54.35572802634611
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.002978396056238143,
-        "balanceAfter": 54.35870642240234
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029785592560220464,
-        "balanceAfter": 54.361684981658364
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029787224647484034,
-        "balanceAfter": 54.36466370412311
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029788856824177045,
-        "balanceAfter": 54.36764258980553
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.00297904890903044,
-        "balanceAfter": 54.37062163871456
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029792121445870994,
-        "balanceAfter": 54.37360085085915
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0029793753890881725,
-        "balanceAfter": 54.37658022624824
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.00297953864253415,
-        "balanceAfter": 54.37955976489077
       }
     ]
   },
@@ -906,163 +178,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 805.8849188951008,
+    "balance": 625.16,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 625.16,
         "balanceAfter": 625.16
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03425534246575342,
-        "balanceAfter": 625.1942553424657
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03425721947082004,
-        "balanceAfter": 625.2285125619366
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.034259096578736256,
-        "balanceAfter": 625.2627716585152
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03426097378950768,
-        "balanceAfter": 625.2970326323048
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03426285110313999,
-        "balanceAfter": 625.3312954834079
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.034264728519638785,
-        "balanceAfter": 625.3655602119275
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.034266606039009724,
-        "balanceAfter": 625.3998268179664
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03426848366125843,
-        "balanceAfter": 625.4340953016276
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03427036138639056,
-        "balanceAfter": 625.468365663014
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03427223921441172,
-        "balanceAfter": 625.5026379022283
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03427411714532758,
-        "balanceAfter": 625.5369120193736
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.034275995179143766,
-        "balanceAfter": 625.5711880145528
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03427787331586591,
-        "balanceAfter": 625.6054658878687
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03427975155549966,
-        "balanceAfter": 625.6397456394242
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.03428162989805064,
-        "balanceAfter": 625.6740272693222
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.034283508343524505,
-        "balanceAfter": 625.7083107776657
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43.788545700",
-        "description": "ΑΓΓΛΙΚΑ Α",
-        "amount": 180.0,
-        "balanceAfter": 805.7083107776657
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.044148400590557024,
-        "balanceAfter": 805.7524591782562
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.04415081968100035,
-        "balanceAfter": 805.7966099979373
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.04415323890399656,
-        "balanceAfter": 805.8407632368412
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.04415565825955295,
-        "balanceAfter": 805.8849188951008
       }
     ]
   },
@@ -1079,156 +204,16 @@
         "userType": "PERSON"
       }
     ],
-    "balance": 25.02741152655134,
+    "balance": 25.0,
     "interestRate": 0.02,
     "maintenanceFee": 0.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 25.0,
         "balanceAfter": 25.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013698630136986301,
-        "balanceAfter": 25.0013698630137
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013699380746856821,
-        "balanceAfter": 25.002739801088385
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370013139785665,
-        "balanceAfter": 25.00410981422817
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370088208998804,
-        "balanceAfter": 25.005479902437166
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013701632823253241,
-        "balanceAfter": 25.00685006571949
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013702383597654513,
-        "balanceAfter": 25.008220304079256
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370313441319411,
-        "balanceAfter": 25.009590617520576
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370388526987429,
-        "balanceAfter": 25.010961006047562
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013704636167697294,
-        "balanceAfter": 25.012331469664332
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013705387106665388,
-        "balanceAfter": 25.013702008375
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370613808678082,
-        "balanceAfter": 25.015072622183677
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370688910804585,
-        "balanceAfter": 25.01644331109448
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001370764017046273,
-        "balanceAfter": 25.017814075111527
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013708391274033713,
-        "balanceAfter": 25.01918491423893
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013709142418761057,
-        "balanceAfter": 25.020555828480806
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013709893604647017,
-        "balanceAfter": 25.02192681784127
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013710644831693845,
-        "balanceAfter": 25.02329788232444
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013711396099903804,
-        "balanceAfter": 25.02466902193443
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.001371214740927914,
-        "balanceAfter": 25.026040236675357
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.0013712898759822114,
-        "balanceAfter": 25.02741152655134
       }
     ]
   },
@@ -1244,156 +229,16 @@
         "userType": "BUSINESS"
       }
     ],
-    "balance": 10016.451197925178,
+    "balance": 10000.0,
     "interestRate": 0.03,
     "maintenanceFee": 5.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 10000.0,
         "balanceAfter": 10000.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.821917808219178,
-        "balanceAfter": 10000.82191780822
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.821985363107525,
-        "balanceAfter": 10001.643903171327
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8220529235483283,
-        "balanceAfter": 10002.465956094875
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8221204895420445,
-        "balanceAfter": 10003.288076584417
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8221880610891301,
-        "balanceAfter": 10004.110264645506
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8222556381900414,
-        "balanceAfter": 10004.932520283695
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8223232208452352,
-        "balanceAfter": 10005.754843504541
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8223908090551677,
-        "balanceAfter": 10006.577234313596
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8224584028202956,
-        "balanceAfter": 10007.399692716415
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8225260021410752,
-        "balanceAfter": 10008.222218718556
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8225936070179635,
-        "balanceAfter": 10009.044812325574
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.822661217451417,
-        "balanceAfter": 10009.867473543025
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8227288334418924,
-        "balanceAfter": 10010.690202376467
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8227964549898467,
-        "balanceAfter": 10011.512998831457
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8228640820957361,
-        "balanceAfter": 10012.335862913553
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.822931714760018,
-        "balanceAfter": 10013.158794628313
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.822999352983149,
-        "balanceAfter": 10013.981793981297
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.823066996765586,
-        "balanceAfter": 10014.804860978062
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8231346461077859,
-        "balanceAfter": 10015.627995624169
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.8232023010102056,
-        "balanceAfter": 10016.451197925178
       }
     ]
   },
@@ -1409,156 +254,16 @@
         "userType": "BUSINESS"
       }
     ],
-    "balance": 20511.235800818427,
+    "balance": 20500.0,
     "interestRate": 0.01,
     "maintenanceFee": 5.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 20500.0,
         "balanceAfter": 20500.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5616438356164384,
-        "balanceAfter": 20500.561643835616
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.561659223118784,
-        "balanceAfter": 20501.123303058735
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5616746110427051,
-        "balanceAfter": 20501.684977669778
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5616899993882132,
-        "balanceAfter": 20502.246667669166
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617053881553197,
-        "balanceAfter": 20502.80837305732
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617207773440361,
-        "balanceAfter": 20503.370093834663
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617361669543743,
-        "balanceAfter": 20503.931830001617
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617515569863456,
-        "balanceAfter": 20504.493581558603
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617669474399617,
-        "balanceAfter": 20505.055348506045
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.561782338315234,
-        "balanceAfter": 20505.61713084436
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5617977296121742,
-        "balanceAfter": 20506.178928573972
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5618131213307938,
-        "balanceAfter": 20506.740741695303
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5618285134711042,
-        "balanceAfter": 20507.302570208773
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5618439060331171,
-        "balanceAfter": 20507.864414114807
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.561859299016844,
-        "balanceAfter": 20508.426273413825
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5618746924222966,
-        "balanceAfter": 20508.988148106248
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5618900862494863,
-        "balanceAfter": 20509.550038192498
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5619054804984246,
-        "balanceAfter": 20510.111943672997
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5619208751691231,
-        "balanceAfter": 20510.673864548167
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.5619362702615937,
-        "balanceAfter": 20511.235800818427
       }
     ]
   },
@@ -1574,156 +279,16 @@
         "userType": "BUSINESS"
       }
     ],
-    "balance": 100065.77396539524,
+    "balance": 100000.0,
     "interestRate": 0.012,
     "maintenanceFee": 8.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 100000.0,
         "balanceAfter": 100000.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.287671232876712,
-        "balanceAfter": 100003.28767123287
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.287779320698067,
-        "balanceAfter": 100006.57545055357
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2878874120729944,
-        "balanceAfter": 100009.86333796565
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2879955070016105,
-        "balanceAfter": 100013.15133347265
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2881036054840322,
-        "balanceAfter": 100016.43943707814
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288211707520377,
-        "balanceAfter": 100019.72764878566
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288319813110762,
-        "balanceAfter": 100023.01596859877
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288427922255302,
-        "balanceAfter": 100026.30439652102
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288536034954116,
-        "balanceAfter": 100029.59293255598
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.28864415120732,
-        "balanceAfter": 100032.8815767072
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288752271015031,
-        "balanceAfter": 100036.1703289782
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2888603943773655,
-        "balanceAfter": 100039.45918937257
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.288968521294441,
-        "balanceAfter": 100042.74815789388
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.289076651766374,
-        "balanceAfter": 100046.03723454564
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.289184785793281,
-        "balanceAfter": 100049.32641933144
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2892929233752803,
-        "balanceAfter": 100052.61571225482
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2894010645124876,
-        "balanceAfter": 100055.90511331933
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.289509209205019,
-        "balanceAfter": 100059.19462252854
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2896173574529928,
-        "balanceAfter": 100062.48423988599
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 3.2897255092565256,
-        "balanceAfter": 100065.77396539524
       }
     ]
   },
@@ -1739,163 +304,16 @@
         "userType": "BUSINESS"
       }
     ],
-    "balance": 7384.125807538762,
+    "balance": 7230.0,
     "interestRate": 0.0102,
     "maintenanceFee": 5.0,
     "statements": [
       {
-        "date": "2025-12-16",
-        "time": "23:54:26",
+        "date": "2025-12-17",
+        "time": "22:56:33",
         "description": "Opening Balance",
         "amount": 7230.0,
         "balanceAfter": 7230.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:55:42",
-        "description": "Bill Payment to NOVA",
-        "amount": 150.0,
-        "balanceAfter": 7380.0
-      },
-      {
-        "date": "2025-12-16",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.2062356164383562,
-        "balanceAfter": 7380.206235616439
-      },
-      {
-        "date": "2025-12-17",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20624137973503473,
-        "balanceAfter": 7380.412476996174
-      },
-      {
-        "date": "2025-12-18",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.2062471431927698,
-        "balanceAfter": 7380.618724139366
-      },
-      {
-        "date": "2025-12-19",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20625290681156588,
-        "balanceAfter": 7380.824977046178
-      },
-      {
-        "date": "2025-12-20",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20625867059142744,
-        "balanceAfter": 7381.0312357167695
-      },
-      {
-        "date": "2025-12-21",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20626443453235904,
-        "balanceAfter": 7381.237500151302
-      },
-      {
-        "date": "2025-12-22",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20627019863436516,
-        "balanceAfter": 7381.443770349936
-      },
-      {
-        "date": "2025-12-23",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20627596289745026,
-        "balanceAfter": 7381.650046312833
-      },
-      {
-        "date": "2025-12-24",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20628172732161892,
-        "balanceAfter": 7381.856328040155
-      },
-      {
-        "date": "2025-12-25",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20628749190687556,
-        "balanceAfter": 7382.0626155320615
-      },
-      {
-        "date": "2025-12-26",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20629325665322473,
-        "balanceAfter": 7382.268908788715
-      },
-      {
-        "date": "2025-12-27",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20629902156067095,
-        "balanceAfter": 7382.475207810276
-      },
-      {
-        "date": "2025-12-28",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.2063047866292187,
-        "balanceAfter": 7382.681512596905
-      },
-      {
-        "date": "2025-12-29",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20631055185887243,
-        "balanceAfter": 7382.887823148764
-      },
-      {
-        "date": "2025-12-30",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.2063163172496367,
-        "balanceAfter": 7383.094139466014
-      },
-      {
-        "date": "2025-12-31",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.206322082801516,
-        "balanceAfter": 7383.300461548815
-      },
-      {
-        "date": "2026-01-01",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20632784851451486,
-        "balanceAfter": 7383.50678939733
-      },
-      {
-        "date": "2026-01-02",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.2063336143886377,
-        "balanceAfter": 7383.713123011718
-      },
-      {
-        "date": "2026-01-03",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20633938042388913,
-        "balanceAfter": 7383.919462392142
-      },
-      {
-        "date": "2026-01-04",
-        "time": "23:56:43",
-        "description": "Interest Applied",
-        "amount": 0.20634514662027356,
-        "balanceAfter": 7384.125807538762
       }
     ]
   }

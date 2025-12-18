@@ -420,6 +420,30 @@ public class StandingOrder {
         this.isActive = false;
     }
 
+
+    @Override
+    public String toString() {
+        return "StandingOrder{" +
+                "orderId='" + orderId + '\'' +
+                ", rfCode='" + rfCode + '\'' +
+                ", friendlyName='" + friendlyName + '\'' +
+                ", frequencyInMonths=" + frequencyInMonths +
+                ", executionDay=" + executionDay +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", nextExecutionDate=" + nextExecutionDate +
+                ", lastExecutionDate=" + lastExecutionDate +
+                ", isActive=" + isActive +
+                ", orderType=" + orderType +
+                ", sourceAccountNumber='" + sourceAccountNumber + '\'' +
+                ", destinationIdentifier='" + destinationIdentifier + '\'' +
+                ", amount=" + amount +
+                ", maxAmount=" + maxAmount +
+                ", description='" + description + '\'' +
+                ", owner=" + owner.getUserId() +
+                '}';
+    }
+
     // public static void main(String[] args) {
 
         

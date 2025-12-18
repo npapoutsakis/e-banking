@@ -42,7 +42,7 @@ public class BusinessDashboard extends JPanel {
 
     public BusinessDashboard(Controller controller) {
         this.controller = controller;
-        this.bankService = controller.getBankService();
+        this.bankService = controller.getModel();
         this.currentUser = (Business) bankService.getCurrentUser();
         
         // show main frame
@@ -698,7 +698,7 @@ public class BusinessDashboard extends JPanel {
     }
 
     private void showStatements(Account account) {
-        JDialog dialog = new JDialog(controller.getMainFrame(), "Statements - " + account.getAccountNumber(), true);
+        JDialog dialog = new JDialog(controller.getMainPanel(), "Statements - " + account.getAccountNumber(), true);
         dialog.setSize(800, 500);
         dialog.setLocationRelativeTo(this);
         
