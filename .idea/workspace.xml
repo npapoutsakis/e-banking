@@ -5,21 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c96e0674-ff6b-4d2a-bcfc-10a128c2fba1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/discord.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/discord.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/gson_2_10_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PLH302.SampleData.2025.xlsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/controllers/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/controllers/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/data/accounts.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/data/accounts.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/data/bills.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/data/bills.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/data/standingOrders.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/data/standingOrders.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/data/users.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/data/users.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/model/accounts/Account.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/accounts/Account.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/model/dao/AccountDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/dao/AccountDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/model/dao/BillDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/dao/BillDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/model/dao/StandingOrderDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/dao/StandingOrderDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/model/dao/UserDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/dao/UserDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/model/orders/StandingOrder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/orders/StandingOrder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ebanking/model/services/IdGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/services/IdGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ebanking/model/services/SampleDataInit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/services/SampleDataInit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ebanking/model/services/SimulationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/model/services/SimulationService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/view/AdminDashboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/view/AdminDashboard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/view/BusinessDashboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/view/BusinessDashboard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ebanking/view/LoginPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/view/LoginPanel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ebanking/view/PersonDashboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ebanking/view/PersonDashboard.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -51,42 +54,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Application.SepaTransfer.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "dev",
-    "kotlin-language-version-configured": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.SepaTransfer.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Papou/Desktop/e-banking&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
-    <configuration name="SepaTransfer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="ebanking.model.transactions.SepaTransfer" />
-      <module name="e-banking" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ebanking.model.transactions.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
+    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="24" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="jdk.tools.jmod.Main" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.SepaTransfer" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
         <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.27397.103" />
       </set>
     </attachedChunks>
   </component>
@@ -98,7 +101,27 @@
       <option name="presentableId" value="Default" />
       <updated>1766004283556</updated>
       <workItem from="1766004285729" duration="103000" />
+      <workItem from="1766084535790" duration="5000" />
+      <workItem from="1766084564435" duration="873000" />
+      <workItem from="1766089855780" duration="182000" />
+      <workItem from="1766090056579" duration="820000" />
+      <workItem from="1766091808518" duration="610000" />
+      <workItem from="1766095718506" duration="18000" />
+      <workItem from="1766095749208" duration="25000" />
+      <workItem from="1766095800950" duration="148000" />
+      <workItem from="1766095975772" duration="85000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

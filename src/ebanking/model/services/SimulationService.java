@@ -71,7 +71,7 @@ public class SimulationService {
             billsMarkedOverdue = markOverdueBills(currentDate);
             totalBillsOverdue += billsMarkedOverdue;
 
-            // Process standing orders (includes bill payments via autopay)
+            // Process standing orders (all types now follow scheduled execution)
             List<StandingOrder> allOrders = this.bankService.getStandingOrderDAO().getEntities();
             List<StandingOrder> activeOrders = allOrders.stream()
                     .filter(StandingOrder::isActive)
@@ -79,27 +79,22 @@ public class SimulationService {
             
             for (StandingOrder order : activeOrders) {
                 boolean wasActive = order.isActive();
-                boolean shouldExecute = currentDate.isEqual(order.getNextExecutionDate()) || currentDate.isAfter(order.getNextExecutionDate());
-                
-                // For bill payments, check daily for unpaid bills (ignore schedule)
-                boolean isBillPayment = order.getOrderType() == ebanking.model.enums.OrderType.BILL_PAYMENT;
                 
                 int result = order.checkAndExecute(currentDate);
                 
-                if (isBillPayment && result > 0) {
-                    // Bill was paid
-                    billsPaid += result;
+                if (result > 0) {
+                    // Order executed successfully (transfer or bill payment)
                     ordersExecuted++;
                     totalStandingOrdersExecuted++;
-                } else if (!isBillPayment && shouldExecute) {
-                    // Regular transfer executed
-                    if (order.isActive()) {
-                        ordersExecuted++;
-                        totalStandingOrdersExecuted++;
-                    } else if (wasActive && !order.isActive()) {
-                        ordersFailed++;
-                        totalStandingOrdersFailed++;
+                    
+                    // Track bill payments separately
+                    if (order.getOrderType() == ebanking.model.enums.OrderType.BILL_PAYMENT) {
+                        billsPaid += result;
                     }
+                } else if (wasActive && !order.isActive()) {
+                    // Order was active but is now cancelled (failed)
+                    ordersFailed++;
+                    totalStandingOrdersFailed++;
                 }
             }
 

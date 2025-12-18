@@ -70,16 +70,32 @@ public class AdminDashboard extends JPanel {
         addTabButton(tabsPanel, "System Overview", "overview");
         addTabButton(tabsPanel, "User Management", "users");
         addTabButton(tabsPanel, "System Simulation", "simulation");
+        
+        tabsPanel.add(Box.createVerticalStrut(20));
+        
+        JButton resetBtn = new JButton("Reset Data");
+        resetBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        resetBtn.setForeground(Color.RED);
+        resetBtn.setBorder(new EmptyBorder(12, 20, 12, 20));
+        resetBtn.setHorizontalAlignment(SwingConstants.LEFT);
+        resetBtn.setFocusPainted(false);
+        resetBtn.setBorderPainted(false);
+        resetBtn.setOpaque(true);
+        resetBtn.setMaximumSize(new Dimension(240, 50));
+        resetBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        resetBtn.addActionListener(e -> handleResetData());
+        tabsPanel.add(resetBtn);
+        
         sidebar.add(tabsPanel, BorderLayout.CENTER);
 
         JPanel logoutBox = new JPanel(new BorderLayout());
-        logoutBox.setBackground(new Color(249, 250, 251));
-        logoutBox.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(229, 231, 235)));
+        logoutBox.setBackground(Color.LIGHT_GRAY);
+        logoutBox.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.LIGHT_GRAY));
         logoutBox.setPreferredSize(new Dimension(0, 50));
         
         JButton logoutBtn = new JButton("Logout");
         logoutBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        logoutBtn.setForeground(new Color(220, 38, 38));
+        logoutBtn.setForeground(Color.RED);
         logoutBtn.setBackground(Color.WHITE);
         logoutBtn.setBorder(new EmptyBorder(12, 20, 12, 20));
         logoutBtn.setHorizontalAlignment(SwingConstants.CENTER);
@@ -159,22 +175,24 @@ public class AdminDashboard extends JPanel {
         JPanel mainContainer = new JPanel();
         mainContainer.setLayout(new BoxLayout(mainContainer, BoxLayout.Y_AXIS));
         
-        // Stats container
-        JPanel gridContainer = new JPanel(new GridLayout(2, 2, 20, 20));
+        // Stats container - vertical rows
+        JPanel statsContainer = new JPanel();
+        statsContainer.setLayout(new BoxLayout(statsContainer, BoxLayout.Y_AXIS));
         
         int users = bankService.getUserDAO().getEntities().size();
         int accounts = bankService.getAccountDAO().getEntities().size();
         int bills = bankService.getBillDAO().getEntities().size();
         int orders = bankService.getStandingOrderDAO().getEntities().size();
         
-        gridContainer.add(createStatCard("Total Users", String.valueOf(users)));
-        gridContainer.add(createStatCard("Total Accounts", String.valueOf(accounts)));
-        gridContainer.add(createStatCard("Active Bills", String.valueOf(bills)));
-        gridContainer.add(createStatCard("Standing Orders", String.valueOf(orders)));
+        statsContainer.add(createStatCard("Total Users", String.valueOf(users)));
+        statsContainer.add(Box.createVerticalStrut(15));
+        statsContainer.add(createStatCard("Total Accounts", String.valueOf(accounts)));
+        statsContainer.add(Box.createVerticalStrut(15));
+        statsContainer.add(createStatCard("Active Bills", String.valueOf(bills)));
+        statsContainer.add(Box.createVerticalStrut(15));
+        statsContainer.add(createStatCard("Standing Orders", String.valueOf(orders)));
         
-        mainContainer.add(gridContainer);
-        mainContainer.add(Box.createVerticalStrut(30));
-        mainContainer.add(createDangerZonePanel());
+        mainContainer.add(statsContainer);
         
         JScrollPane scrollPane = new JScrollPane(mainContainer);
         scrollPane.setBorder(null);
@@ -187,59 +205,24 @@ public class AdminDashboard extends JPanel {
     
     private JPanel createStatCard(String label, String value) {
         JPanel card = new JPanel(new BorderLayout());
-        card.setBackground(new Color(79, 70, 229));
+        card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235)),
-            new EmptyBorder(20, 20, 20, 20)
+            BorderFactory.createLineBorder(Color.LIGHT_GRAY, 2, true),
+            new EmptyBorder(20, 30, 20, 30)
         ));
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
         
         JLabel titleLabel = new JLabel(label);
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        titleLabel.setForeground(Color.DARK_GRAY);
         
         JLabel valueLabel = new JLabel(value);
         valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 36));
-        valueLabel.setForeground(Color.WHITE);
+        valueLabel.setForeground(Color.BLUE);
         
-        card.add(titleLabel, BorderLayout.NORTH);
-        card.add(valueLabel, BorderLayout.CENTER);
+        card.add(titleLabel, BorderLayout.WEST);
+        card.add(valueLabel, BorderLayout.EAST);
         return card;
-    }
-    
-    private JPanel createDangerZonePanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(239, 68, 68)),
-            new EmptyBorder(20, 20, 20, 20)
-        ));
-        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
-        
-        JLabel titleLabel = new JLabel("⚠️ Danger Zone");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        titleLabel.setForeground(new Color(239, 68, 68));
-        
-        JLabel descLabel = new JLabel("Irreversible actions that will permanently delete data");
-        descLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        descLabel.setForeground(new Color(107, 114, 128));
-        
-        JButton resetBtn = new JButton("Reset All Data");
-        resetBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        resetBtn.setForeground(Color.WHITE);
-        resetBtn.setBackground(new Color(239, 68, 68));
-        resetBtn.setBorder(new EmptyBorder(10, 20, 10, 20));
-        resetBtn.setFocusPainted(false);
-        resetBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        resetBtn.addActionListener(e -> handleResetData());
-        
-        panel.add(titleLabel);
-        panel.add(Box.createVerticalStrut(5));
-        panel.add(descLabel);
-        panel.add(Box.createVerticalStrut(15));
-        panel.add(resetBtn);
-        
-        return panel;
     }
     
     private void handleResetData() {
@@ -424,7 +407,6 @@ public class AdminDashboard extends JPanel {
         
         JPanel wrapper = new JPanel(new BorderLayout());
         wrapper.add(card, BorderLayout.NORTH);
-        
         simPanel.add(header, BorderLayout.NORTH);
         simPanel.add(wrapper, BorderLayout.CENTER);
     }
