@@ -12,8 +12,15 @@ import ebanking.model.users.User;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-/*
-    TODO: Should apply builder pattern!!!
+
+/**
+ * Represents a standing order for automatic recurring transactions.
+ * Use StandingOrderBuilder for creating new instances.
+ * 
+ * Supports three types:
+ * - SIMPLE_TRANSFER: Regular transfers between accounts
+ * - INTERBANK_TRANSFER: Transfers to external accounts (SEPA/SWIFT)
+ * - BILL_PAYMENT: Automatic bill payments by RF code
  */
 public class StandingOrder {
     private final String orderId;
@@ -168,7 +175,17 @@ public class StandingOrder {
             return 0;
         }
 
-        // All order types now follow scheduled execution based on frequency and execution day
+        // Bill payments check DAILY within the date range
+        if (this.orderType == OrderType.BILL_PAYMENT) {
+            // Check if we're within the active period
+            if (currentDate.isBefore(this.startDate)) {
+                return 0; // Not started yet
+            }
+            
+            return checkAndPayBills(currentDate);
+        }
+        
+        // Transfers follow scheduled execution based on frequency and execution day
         if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
             
             // Get source account first
@@ -184,13 +201,6 @@ public class StandingOrder {
             // Create fresh transaction based on order type
             Transaction transaction = createTransaction(currentDate, sourceAccount);
             
-            // For bill payments, null transaction means no bills to pay (not an error)
-            if (transaction == null && this.orderType == OrderType.BILL_PAYMENT) {
-                // Move to next execution date and continue
-                updateNextExecutionDate();
-                return 0;
-            }
-            
             if (transaction == null) {
                 System.out.println("    Order " + this.orderId + " FAILED (invalid accounts) - Cancelled");
                 this.cancelOrder();
@@ -200,10 +210,10 @@ public class StandingOrder {
             boolean success = transaction.execute();
             if (success) {
                 // Apply standing order fee based on order type
+                // NOTE: Bill payments already include their fee in Payment.execute()
+                // Only charge additional fee for transfers
                 double orderFee = 0.0;
-                if (this.orderType == OrderType.BILL_PAYMENT) {
-                    orderFee = 0.30;
-                } else if (this.orderType == OrderType.SIMPLE_TRANSFER) {
+                if (this.orderType == OrderType.SIMPLE_TRANSFER) {
                     orderFee = 0.10;
                 } else if (this.orderType == OrderType.INTERBANK_TRANSFER) {
                     if (this.destinationIdentifier != null) {
@@ -222,17 +232,17 @@ public class StandingOrder {
                 // Deduct fee if applicable
                 if (orderFee > 0) {
                     sourceAccount.removeBalance(orderFee);
+                    try { Thread.sleep(100); } catch (InterruptedException e) { /* ignore */ }
                     sourceAccount.addStatement(new Statement(
                         currentDate.toString(), 
-                        java.time.LocalTime.now().toString(), 
+                        java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")), 
                         "Standing Order Fee", 
                         -orderFee, 
                         sourceAccount.getBalance()
                     ));
                 }
                 
-                String amountStr = (this.orderType == OrderType.BILL_PAYMENT) ? 
-                    "bill payment" : String.format("€%.2f", this.amount);
+                String amountStr = String.format("€%.2f", this.amount);
                 
                 System.out.println("    → Order " + this.orderId + " executed: " + amountStr + 
                                  (orderFee > 0 ? " + fee €" + String.format("%.2f", orderFee) : "") +
@@ -247,6 +257,115 @@ public class StandingOrder {
             }
         }
         return 0;
+    }
+    
+    /**
+     * Check daily for new bills to pay (for BILL_PAYMENT orders)
+     * Returns 0 if no bills paid, or number of bills paid
+     */
+    private int checkAndPayBills(LocalDate currentDate) {
+        AccountDAO accountDAO = AccountDAO.getInstance();
+        Account sourceAccount = accountDAO.getEntity(this.sourceAccountNumber);
+        
+        if (sourceAccount == null) {
+            System.out.println("    Order " + this.orderId + " FAILED (source account not found) - Cancelled");
+            this.cancelOrder();
+            return 0;
+        }
+        
+        // Find and pay unpaid bills
+        BillDAO billDAO = BillDAO.getInstance();
+        List<Bill> allBills = billDAO.getEntities();
+        
+        int billsPaidToday = 0;
+        
+        // Find unpaid bills that have been issued (issue date <= current date)
+        for (Bill bill : allBills) {
+            // Skip paid bills
+            if (bill.isPaid()) {
+                continue;
+            }
+            
+            // Skip bills that haven't been issued yet
+            try {
+                LocalDate issueDate = LocalDate.parse(bill.getIssueDate());
+                if (currentDate.isBefore(issueDate)) {
+                    continue; // Bill not issued yet
+                }
+                
+                // Check if bill was issued today (match the issue date)
+                if (!currentDate.isEqual(issueDate)) {
+                    continue; // Only pay bills issued today
+                }
+                
+            } catch (Exception e) {
+                continue; // Invalid date format
+            }
+            
+            // Match by rfCode and payer
+            if (this.rfCode != null && !this.rfCode.isEmpty()) {
+                if (bill.getRfCode() != null && bill.getRfCode().equals(this.rfCode) &&
+                    bill.getPayerUserId().equals(this.owner.getUserId())) {
+                    
+                    // Check if bill amount is within max allowed amount
+                    if (bill.getAmount() > this.maxAmount) {
+                        System.out.println("    Bill " + bill.getBillId() + " exceeds max amount (€" + 
+                                         String.format("%.2f", bill.getAmount()) + " > €" + 
+                                         String.format("%.2f", this.maxAmount) + ") - SKIPPED");
+                        continue;
+                    }
+                    
+                    // Find the business account
+                    Account businessAccount = null;
+                    for (Account acc : accountDAO.getEntities()) {
+                        if (acc.getOwner().getUserId().equals(bill.getIssuer().getUserId())) {
+                            businessAccount = acc;
+                            break;
+                        }
+                    }
+                    
+                    if (businessAccount == null) {
+                        System.out.println("    Business account not found for bill " + bill.getBillId());
+                        continue;
+                    }
+                    
+                    // Create and execute payment transaction
+                    Transaction transaction = TransactionFactory.createPayment(
+                        bill,
+                        sourceAccount,
+                        businessAccount,
+                        "Auto-pay via Standing Order: " + this.friendlyName
+                    );
+                    
+                    if (transaction != null) {
+                        transaction.setDate(currentDate.toString());
+                        try { Thread.sleep(100); } catch (InterruptedException e) { /* ignore */ }
+                        transaction.setTime(LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")));
+                        
+                        boolean success = transaction.execute();
+                        if (success) {
+                            bill.setPaid(true);
+                            billsPaidToday++;
+                            this.lastExecutionDate = currentDate;
+                            
+                            System.out.println("    → Order " + this.orderId + " paid bill " + 
+                                             bill.getBillId() + " (€" + String.format("%.2f", bill.getAmount()) + 
+                                             " + fee €0.30)");
+                        } else {
+                            System.out.println("    Order " + this.orderId + " FAILED to pay bill " + 
+                                             bill.getBillId() + " (insufficient funds)");
+                        }
+                    }
+                }
+            }
+        }
+        
+        if (billsPaidToday > 0) {
+            billDAO.save();
+            accountDAO.save();
+        }
+        
+        return billsPaidToday;
     }
     
     private String calculateNextDate() {
@@ -279,137 +398,21 @@ public class StandingOrder {
                 );
                 break;
             case BILL_PAYMENT:
-                // On execution day, check for unpaid bills and pay one
-                transaction = findAndPayNextBill(sourceAccount, currentDate);
-                if (transaction == null) {
-                    // No bills to pay - this is normal, continue to next scheduled date
-                    System.out.println("    Order " + this.orderId + " executed but no bills to pay | Next: " + calculateNextDate());
-                }
-                break;
+                // Bill payments are handled separately in checkAndPayBills()
+                return null;
         }
         
         // Set the transaction date and time to current simulation date
         if (transaction != null) {
             transaction.setDate(currentDate.toString());
-            transaction.setTime(LocalTime.now().toString());
+            try { Thread.sleep(100); } catch (InterruptedException e) { /* ignore */ }
+            transaction.setTime(LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")));
         }
         
         return transaction;
     }
 
-    /**
-     * Find and pay the next unpaid bill matching the rfCode
-     * If rfCode is specified, only pay bills with matching rfCode
-     * Otherwise, use destinationIdentifier (business user ID)
-     */
-    private Transaction findAndPayNextBill(Account sourceAccount, LocalDate currentDate) {
-        BillDAO billDAO = BillDAO.getInstance();
-        List<Bill> allBills = billDAO.getEntities();
-        
-        // Find unpaid bills that have been issued (issue date <= current date)
-        Bill nextBill = null;
-        for (Bill bill : allBills) {
-            // Skip bills that haven't been issued yet
-            boolean isOverdue = false;
-            try {
-                LocalDate issueDate = LocalDate.parse(bill.getIssueDate());
-                if (currentDate.isBefore(issueDate)) {
-                    continue; // Bill not issued yet
-                }
-                
-                // Check if bill is overdue (for logging purposes)
-                LocalDate dueDate = LocalDate.parse(bill.getDueDate());
-                isOverdue = currentDate.isAfter(dueDate);
-                
-            } catch (Exception e) {
-                continue; // Invalid date format
-            }
-            
-            // If rfCode is specified, match by rfCode and payer
-            if (this.rfCode != null && !this.rfCode.isEmpty()) {
-                if (bill.getRfCode() != null && bill.getRfCode().equals(this.rfCode) &&
-                    bill.getPayerUserId().equals(this.owner.getUserId()) &&
-                    !bill.isPaid()) {
-                    // Check if bill amount is within max allowed amount
-                    if (bill.getAmount() <= this.maxAmount) {
-                        nextBill = bill;
-                        // Log if paying overdue bill
-                        if (isOverdue) {
-                            System.out.println("    Paying OVERDUE bill " + bill.getBillId() + 
-                                             " (was due: " + bill.getDueDate() + ")");
-                        }
-                        break;
-                    } else {
-                        System.out.println("    Bill " + bill.getBillId() + " exceeds max amount (€" + 
-                                         String.format("%.2f", bill.getAmount()) + " > €" + 
-                                         String.format("%.2f", this.maxAmount) + ")");
-                        continue; // Skip this bill, check next one
-                    }
-                }
-            } else {
-                // Fallback: match by business issuer
-                if (bill.getIssuer().getUserId().equals(this.destinationIdentifier) &&
-                    bill.getPayerUserId().equals(this.owner.getUserId()) &&
-                    !bill.isPaid()) {
-                    if (bill.getAmount() <= this.maxAmount) {
-                        nextBill = bill;
-                        // Log if paying overdue bill
-                        if (isOverdue) {
-                            System.out.println("    Paying OVERDUE bill " + bill.getBillId() + 
-                                             " (was due: " + bill.getDueDate() + ")");
-                        }
-                        break;
-                    }
-                }
-            }
-        }
-        
-        if (nextBill == null) {
-            // No unpaid bills - this is normal, don't log anything
-            return null;
-        }
-        
-        // Find the business account
-        AccountDAO accountDAO = AccountDAO.getInstance();
-        Account businessAccount = null;
-        for (Account acc : accountDAO.getEntities()) {
-            if (acc.getOwner().getUserId().equals(nextBill.getIssuer().getUserId())) {
-                businessAccount = acc;
-                break;
-            }
-        }
-        
-        if (businessAccount == null) {
-            System.out.println("Business account not found");
-            return null;
-        }
-        
-        // Create payment transaction for the bill
-        Transaction transaction = TransactionFactory.createPayment(
-            nextBill,
-            sourceAccount,
-            businessAccount,
-            "Auto-pay: " + this.description
-        );
-        
-        // If transaction executes successfully, mark bill as paid
-        if (transaction != null) {
-            boolean success = transaction.execute();
-            if (success) {
-                System.out.println("    [PAID] Bill " + nextBill.getBillId() + " (€" + 
-                                 String.format("%.2f", nextBill.getAmount()) + ")");
-                nextBill.setPaid(true);
-                this.lastExecutionDate = currentDate;
-                billDAO.save();
-                return transaction;
-            } 
-            else {
-                System.out.println("    Failed to pay bill " + nextBill.getBillId() + " (insufficient funds or error)");
-                return null;
-            }
-        }
-        return null;
-    }
+
 
     private void updateNextExecutionDate() {
         // Monthly frequency with specific execution day

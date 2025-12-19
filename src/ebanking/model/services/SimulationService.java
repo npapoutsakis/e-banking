@@ -83,13 +83,14 @@ public class SimulationService {
                 int result = order.checkAndExecute(currentDate);
                 
                 if (result > 0) {
-                    // Order executed successfully (transfer or bill payment)
-                    ordersExecuted++;
-                    totalStandingOrdersExecuted++;
-                    
-                    // Track bill payments separately
+                    // Track bill payments separately (result = number of bills paid)
                     if (order.getOrderType() == ebanking.model.enums.OrderType.BILL_PAYMENT) {
                         billsPaid += result;
+                        totalStandingOrdersExecuted += result;
+                    } else {
+                        // For transfers, result is always 1
+                        ordersExecuted++;
+                        totalStandingOrdersExecuted++;
                     }
                 } else if (wasActive && !order.isActive()) {
                     // Order was active but is now cancelled (failed)
