@@ -1,6 +1,7 @@
 package ebanking.model.orders;
 
 import ebanking.model.enums.OrderType;
+import ebanking.model.statement.Statement;
 import ebanking.model.transactions.Transaction;
 import ebanking.model.transactions.TransactionFactory;
 import ebanking.model.accounts.Account;
@@ -167,49 +168,80 @@ public class StandingOrder {
             return 0;
         }
 
-        // Special handling for bill payments - check daily for unpaid bills (ignore frequency)
-        if (this.orderType == OrderType.BILL_PAYMENT) {
+        // All order types now follow scheduled execution based on frequency and execution day
+        if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
+            
+            // Get source account first
             AccountDAO accountDAO = AccountDAO.getInstance();
             Account sourceAccount = accountDAO.getEntity(this.sourceAccountNumber);
             
             if (sourceAccount == null) {
-                System.out.println("    ✗ Order " + this.orderId + " FAILED (source account not found) - Cancelled");
+                System.out.println("    Order " + this.orderId + " FAILED (source account not found) - Cancelled");
                 this.cancelOrder();
                 return 0;
             }
             
-            // Check daily for unpaid bills matching this standing order
-            Transaction transaction = findAndPayNextBill(sourceAccount, currentDate);
-            
-            // If a bill was paid, return 1
-            if (transaction != null) {
-                return 1;
-            }
-            // If no bills found, just continue (don't cancel the order)
-            return 0;
-        }
-        
-        // For regular transfers, use scheduled execution
-        if (currentDate.isEqual(this.nextExecutionDate) || currentDate.isAfter(this.nextExecutionDate)) {
-            
             // Create fresh transaction based on order type
-            Transaction transaction = createTransaction(currentDate);
+            Transaction transaction = createTransaction(currentDate, sourceAccount);
+            
+            // For bill payments, null transaction means no bills to pay (not an error)
+            if (transaction == null && this.orderType == OrderType.BILL_PAYMENT) {
+                // Move to next execution date and continue
+                updateNextExecutionDate();
+                return 0;
+            }
             
             if (transaction == null) {
-                System.out.println("    ✗ Order " + this.orderId + " FAILED (invalid accounts) - Cancelled");
+                System.out.println("    Order " + this.orderId + " FAILED (invalid accounts) - Cancelled");
                 this.cancelOrder();
                 return 0;
             }
             
             boolean success = transaction.execute();
             if (success) {
-                System.out.println("    → Order " + this.orderId + " executed: €" + 
-                                 String.format("%.2f", this.amount) + " | Next: " + 
-                                 calculateNextDate());
+                // Apply standing order fee based on order type
+                double orderFee = 0.0;
+                if (this.orderType == OrderType.BILL_PAYMENT) {
+                    orderFee = 0.30;
+                } else if (this.orderType == OrderType.SIMPLE_TRANSFER) {
+                    orderFee = 0.10;
+                } else if (this.orderType == OrderType.INTERBANK_TRANSFER) {
+                    if (this.destinationIdentifier != null) {
+                        if (this.destinationIdentifier.startsWith("DU")) {
+                            orderFee = 1.20;
+                        } else if (this.destinationIdentifier.startsWith("US")) {
+                            orderFee = 4.00;
+                        } else {
+                            orderFee = 1.20;
+                        }
+                    } else {
+                        orderFee = 1.20;
+                    }
+                }
+                
+                // Deduct fee if applicable
+                if (orderFee > 0) {
+                    sourceAccount.removeBalance(orderFee);
+                    sourceAccount.addStatement(new Statement(
+                        currentDate.toString(), 
+                        java.time.LocalTime.now().toString(), 
+                        "Standing Order Fee", 
+                        -orderFee, 
+                        sourceAccount.getBalance()
+                    ));
+                }
+                
+                String amountStr = (this.orderType == OrderType.BILL_PAYMENT) ? 
+                    "bill payment" : String.format("€%.2f", this.amount);
+                
+                System.out.println("    → Order " + this.orderId + " executed: " + amountStr + 
+                                 (orderFee > 0 ? " + fee €" + String.format("%.2f", orderFee) : "") +
+                                 " | Next: " + calculateNextDate());
                 updateNextExecutionDate();
+                accountDAO.save();
                 return 1;
             } else {
-                System.out.println("    ✗ Order " + this.orderId + " FAILED (transaction execution failed) - Cancelled");
+                System.out.println("    Order " + this.orderId + " FAILED (transaction execution failed) - Cancelled");
                 this.cancelOrder();
                 return 0;
             }
@@ -223,17 +255,11 @@ public class StandingOrder {
         return next.toString();
     }
 
-    private Transaction createTransaction(LocalDate currentDate) {
-        AccountDAO accountDAO = AccountDAO.getInstance();
-        Account sourceAccount = accountDAO.getEntity(this.sourceAccountNumber);
-        
-        if (sourceAccount == null) {
-            return null;
-        }
-
+    private Transaction createTransaction(LocalDate currentDate, Account sourceAccount) {
         Transaction transaction = null;
         switch (this.orderType) {
             case SIMPLE_TRANSFER:
+                AccountDAO accountDAO = AccountDAO.getInstance();
                 Account destinationAccount = accountDAO.getEntity(this.destinationIdentifier);
                 if (destinationAccount != null) {
                     transaction = TransactionFactory.createTransfer(
@@ -253,7 +279,12 @@ public class StandingOrder {
                 );
                 break;
             case BILL_PAYMENT:
+                // On execution day, check for unpaid bills and pay one
                 transaction = findAndPayNextBill(sourceAccount, currentDate);
+                if (transaction == null) {
+                    // No bills to pay - this is normal, continue to next scheduled date
+                    System.out.println("    Order " + this.orderId + " executed but no bills to pay | Next: " + calculateNextDate());
+                }
                 break;
         }
         
@@ -304,7 +335,7 @@ public class StandingOrder {
                         nextBill = bill;
                         // Log if paying overdue bill
                         if (isOverdue) {
-                            System.out.println("    ⚠ Paying OVERDUE bill " + bill.getBillId() + 
+                            System.out.println("    Paying OVERDUE bill " + bill.getBillId() + 
                                              " (was due: " + bill.getDueDate() + ")");
                         }
                         break;
@@ -324,7 +355,7 @@ public class StandingOrder {
                         nextBill = bill;
                         // Log if paying overdue bill
                         if (isOverdue) {
-                            System.out.println("    ⚠ Paying OVERDUE bill " + bill.getBillId() + 
+                            System.out.println("    Paying OVERDUE bill " + bill.getBillId() + 
                                              " (was due: " + bill.getDueDate() + ")");
                         }
                         break;
@@ -365,7 +396,7 @@ public class StandingOrder {
         if (transaction != null) {
             boolean success = transaction.execute();
             if (success) {
-                System.out.println("    [PAID] Auto-paid bill " + nextBill.getBillId() + " (€" + 
+                System.out.println("    [PAID] Bill " + nextBill.getBillId() + " (€" + 
                                  String.format("%.2f", nextBill.getAmount()) + ")");
                 nextBill.setPaid(true);
                 this.lastExecutionDate = currentDate;
@@ -418,6 +449,30 @@ public class StandingOrder {
 
     public void cancelOrder() {
         this.isActive = false;
+    }
+
+
+    @Override
+    public String toString() {
+        return "StandingOrder{" +
+                "orderId='" + orderId + '\'' +
+                ", rfCode='" + rfCode + '\'' +
+                ", friendlyName='" + friendlyName + '\'' +
+                ", frequencyInMonths=" + frequencyInMonths +
+                ", executionDay=" + executionDay +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", nextExecutionDate=" + nextExecutionDate +
+                ", lastExecutionDate=" + lastExecutionDate +
+                ", isActive=" + isActive +
+                ", orderType=" + orderType +
+                ", sourceAccountNumber='" + sourceAccountNumber + '\'' +
+                ", destinationIdentifier='" + destinationIdentifier + '\'' +
+                ", amount=" + amount +
+                ", maxAmount=" + maxAmount +
+                ", description='" + description + '\'' +
+                ", owner=" + owner.getUserId() +
+                '}';
     }
 
     // public static void main(String[] args) {

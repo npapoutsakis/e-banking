@@ -37,7 +37,7 @@ public class PersonDashboard extends JPanel {
 
     public PersonDashboard(Controller controller) {
         this.controller = controller;
-        this.bankService = controller.getBankService();
+        this.bankService = controller.getModel();
         this.currentUser = (Person) bankService.getCurrentUser();
         
         this.setLayout(new BorderLayout());
@@ -382,18 +382,22 @@ public class PersonDashboard extends JPanel {
     private JPanel createBillItem(Bill bill) {
         JPanel item = new JPanel(new BorderLayout());
         item.setBackground(Color.WHITE);
-        item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
+        item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
         item.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(new Color(229, 231, 235), 1),
             new EmptyBorder(15, 20, 15, 20)
         ));
 
-        JPanel left = new JPanel(new GridLayout(3, 1, 0, 5));
+        JPanel left = new JPanel(new GridLayout(4, 1, 0, 5));
         left.setOpaque(false);
         
-        JLabel issuer = new JLabel(bill.getIssuer().getBusinessName());
-        issuer.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        issuer.setForeground(new Color(17, 24, 39));
+        JLabel billInfo = new JLabel("Bill #" + bill.getBillNumber() + " | RF: " + bill.getRfCode());
+        billInfo.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        billInfo.setForeground(new Color(17, 24, 39));
+        
+        JLabel issuer = new JLabel("Issued by: " + bill.getIssuer().getBusinessName());
+        issuer.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        issuer.setForeground(new Color(107, 114, 128));
         
         JLabel amount = new JLabel(String.format("€%.2f", bill.getAmount()));
         amount.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -403,6 +407,7 @@ public class PersonDashboard extends JPanel {
         date.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         date.setForeground(new Color(239, 68, 68));
         
+        left.add(billInfo);
         left.add(issuer);
         left.add(amount);
         left.add(date);
@@ -655,7 +660,7 @@ public class PersonDashboard extends JPanel {
     }
 
     private void showStatements(Account account) {
-        JDialog dialog = new JDialog(controller.getMainFrame(), "Statements - " + account.getAccountNumber(), true);
+        JDialog dialog = new JDialog(controller.getMainPanel(), "Statements - " + account.getAccountNumber(), true);
         dialog.setSize(800, 500);
         dialog.setLocationRelativeTo(this);
         
@@ -1168,11 +1173,6 @@ public class PersonDashboard extends JPanel {
         JTextField descField = new JTextField("Interbank Transfer");
         descField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         
-        JLabel feeLabel = new JLabel("Fee:");
-        feeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        JLabel feeValue = new JLabel("1.50 €");
-        feeValue.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        
         panel.add(accLabel);
         panel.add(accCombo);
         panel.add(ibanLabel);
@@ -1181,8 +1181,6 @@ public class PersonDashboard extends JPanel {
         panel.add(amountField);
         panel.add(descLabel);
         panel.add(descField);
-        panel.add(feeLabel);
-        panel.add(feeValue);
         
         int res = JOptionPane.showConfirmDialog(this, panel, "Interbank Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if(res == JOptionPane.OK_OPTION) {

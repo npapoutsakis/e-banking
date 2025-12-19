@@ -23,14 +23,29 @@ public class UserDAO implements DAO<User, String> {
 
         JsonDeserializer<User> deserializer = (json, typeOfT, context) -> {
             JsonObject jsonObject = json.getAsJsonObject();
+            String userType = jsonObject.get("userType").getAsString();
+            String userId = jsonObject.get("userId").getAsString();
+            String username = jsonObject.get("username").getAsString();
+            String password = jsonObject.get("password").getAsString();
+            String afm = jsonObject.get("afm").getAsString();
 
-            // determine type of object
-            if (jsonObject.get("userType").getAsString().equals("ADMIN"))
-                return context.deserialize(jsonObject, Admin.class);
-            else if (jsonObject.get("userType").getAsString().equals("PERSON"))
-                return context.deserialize(jsonObject, Person.class);
-            else if (jsonObject.get("userType").getAsString().equals("BUSINESS"))
-                return context.deserialize(jsonObject, Business.class);
+            // determine type and create object
+            if (userType.equals("ADMIN")) {
+                Admin admin = new Admin(userId, username, password, afm);
+                if (jsonObject.has("systemDate")) {
+                    admin.setSystemDate(jsonObject.get("systemDate").getAsString());
+                }
+                return admin;
+            } 
+            else if (userType.equals("PERSON")) {
+                String firstName = jsonObject.get("firstName").getAsString();
+                String lastName = jsonObject.get("lastName").getAsString();
+                return new Person(userId, username, password, afm, firstName, lastName);
+            } 
+            else if (userType.equals("BUSINESS")) {
+                String businessName = jsonObject.get("businessName").getAsString();
+                return new Business(userId, username, password, afm, businessName);
+            }
 
             return null;
         };
@@ -62,6 +77,9 @@ public class UserDAO implements DAO<User, String> {
             User[] users = gson.fromJson(reader, User[].class);
             this.users = new ArrayList<>(List.of(users));
             reader.close();
+//            for (User user : this.users) {
+//               System.out.println(user.toString());
+//            }
         }
         catch (Exception e) {
             // empty list

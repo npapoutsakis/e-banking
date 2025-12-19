@@ -4,107 +4,101 @@ import ebanking.model.services.BankService;
 import ebanking.model.users.User;
 import ebanking.view.*;
 import javax.swing.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 /**
  * Main Controller
  */
 public class Controller {
     
-    private final BankService bankService;
-    private JFrame mainFrame;
+    private final BankService model;
+    private JFrame mainPanel;
     private LoginPanel loginPanel;
     private PersonDashboard personDashboard;
     private BusinessDashboard businessDashboard;
     private AdminDashboard adminDashboard;
     
     public Controller() {
-        this.bankService = BankService.getInstance();
+        this.model = BankService.getInstance();
         initializeFrame();
     }
     
     private void initializeFrame() {
-        mainFrame = new JFrame("Bank Of TUC - E-Banking System");
-        mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        mainFrame.setSize(1200, 800);
-        mainFrame.setLocationRelativeTo(null);
+        mainPanel = new JFrame("Bank Of TUC - E-Banking System");
+        mainPanel.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mainPanel.setSize(1200, 800);
+        mainPanel.setLocationRelativeTo(null);
         
-        // Add window closing handler to save data
-        mainFrame.addWindowListener(new java.awt.event.WindowAdapter() {
+        // window listeenr to handle shutdown
+        mainPanel.addWindowListener(new WindowAdapter() {
             @Override
-            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
-                bankService.shutdownSystem();
+            public void windowClosing(WindowEvent windowEvent) {
+                model.shutdownSystem();
             }
         });
     }
     
     public void start() {
         showLoginScreen();
-        mainFrame.setVisible(true);
+        mainPanel.setVisible(true);
     }
     
     public void showLoginScreen() {
         loginPanel = new LoginPanel(this);
-        mainFrame.getContentPane().removeAll();
-        mainFrame.getContentPane().add(loginPanel);
-        mainFrame.revalidate();
-        mainFrame.repaint();
+        mainPanel.getContentPane().removeAll();
+        mainPanel.getContentPane().add(loginPanel);
+        mainPanel.revalidate();
+        mainPanel.repaint();
     }
     
     public void handleLogin(String username, String password) {
-        boolean success = bankService.login(username, password);
-        
+        boolean success = model.login(username, password);
         if (success) {
-            User currentUser = bankService.getCurrentUser();
+            User currentUser = model.getCurrentUser();
             showDashboard(currentUser);
-        } else {
-            JOptionPane.showMessageDialog(mainFrame,
-                "Invalid username or password",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE);
+        } 
+        else {
+            JOptionPane.showMessageDialog(mainPanel, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
         }
     }
     
     private void showDashboard(User user) {
-        mainFrame.getContentPane().removeAll();
+        mainPanel.getContentPane().removeAll();
         
         switch (user.getUserType()) {
             case PERSON:
                 personDashboard = new PersonDashboard(this);
-                mainFrame.getContentPane().add(personDashboard);
+                mainPanel.getContentPane().add(personDashboard);
                 break;
                 
             case BUSINESS:
                 businessDashboard = new BusinessDashboard(this);
-                mainFrame.getContentPane().add(businessDashboard);
+                mainPanel.getContentPane().add(businessDashboard);
                 break;
                 
             case ADMIN:
                 adminDashboard = new AdminDashboard(this);
-                mainFrame.getContentPane().add(adminDashboard);
+                mainPanel.getContentPane().add(adminDashboard);
                 break;
         }
         
-        mainFrame.revalidate();
-        mainFrame.repaint();
+        mainPanel.revalidate();
+        mainPanel.repaint();
     }
     
     public void handleLogout() {
-        int confirm = JOptionPane.showConfirmDialog(mainFrame,
-            "Are you sure you want to logout?",
-            "Confirm Logout",
-            JOptionPane.YES_NO_OPTION);
-            
-        if (confirm == JOptionPane.YES_OPTION) {
-            bankService.logout();
-            showLoginScreen();
-        }
+        model.logout();
+        showLoginScreen();
     }
     
-    public BankService getBankService() {
-        return bankService;
+    // Model
+    public BankService getModel() {
+        return model;
     }
     
-    public JFrame getMainFrame() {
-        return mainFrame;
+    // View
+    public JFrame getMainPanel() {
+        return mainPanel;
     }
 }

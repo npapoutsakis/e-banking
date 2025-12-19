@@ -40,8 +40,6 @@ public class BillDAO implements DAO<Bill, String> {
             double amount = obj.get("amount").getAsDouble();
             String dueDate = obj.get("dueDate").getAsString();
             Business issuer = context.deserialize(obj.get("issuer"), Business.class);
-            
-            // Handle both old (payerIban) and new (payerUserId) format for backward compatibility
             String payerUserId;
             if (obj.has("payerUserId")) {
                 payerUserId = obj.get("payerUserId").getAsString();
@@ -51,18 +49,33 @@ public class BillDAO implements DAO<Bill, String> {
                 payerUserId = "";
             }
 
-            Bill bill = new BillBuilder(billId)
+            BillBuilder builder = new BillBuilder(billId)
                     .withAmount(amount)
                     .withDueDate(dueDate)
                     .fromBusiness(issuer)
-                    .toPerson(payerUserId)
-                    .build();
-
-            bill.setPaid(obj.get("isPaid").getAsBoolean());
+                    .toPerson(payerUserId);
+            
+            // Load optional attributes if present
+            if (obj.has("rfCode")) {
+                builder.withRfCode(obj.get("rfCode").getAsString());
+            }
+            if (obj.has("billNumber")) {
+                builder.withBillNumber(obj.get("billNumber").getAsString());
+            }
+            if (obj.has("issueDate")) {
+                builder.withIssueDate(obj.get("issueDate").getAsString());
+            }
+            
+            Bill bill = builder.build();
+            if (obj.has("isPaid")) {
+                bill.setPaid(obj.get("isPaid").getAsBoolean());
+            }
+            if (obj.has("isOverdue")) {
+                bill.setOverdue(obj.get("isOverdue").getAsBoolean());
+            }
             return bill;
         };
 
-        // 3. Ρύθμιση του Gson
         this.gson = new GsonBuilder()
                 .registerTypeAdapter(User.class, userDeserializer)
                 .registerTypeAdapter(Bill.class, billDeserializer)
@@ -91,6 +104,9 @@ public class BillDAO implements DAO<Bill, String> {
                 this.bills = new ArrayList<>();
             }
             reader.close();
+//            for (Bill bill : this.bills) {
+//                System.out.println(bill.toString());
+//            }
         } catch (Exception e) {
             this.bills = new ArrayList<>();
             System.err.println("Could not load Bills from " + FILE_PATH + ". Creating new file." + e.getMessage());

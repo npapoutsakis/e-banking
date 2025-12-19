@@ -139,6 +139,12 @@ public abstract class Account {
 
     @Override
     public String toString() {
-        return accountNumber + " (" + String.format("%.2f €", balance) + ")";
+        return "Account{" +
+                "accountNumber='" + accountNumber + '\'' +
+                ", owners=" + owners +
+                ", balance=" + balance +
+                ", interestRate=" + interestRate +
+                ", maintenanceFee=" + maintenanceFee +
+                '}';
     }
 }

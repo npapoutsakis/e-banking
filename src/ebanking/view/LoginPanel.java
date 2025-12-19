@@ -166,7 +166,7 @@ public class LoginPanel extends JPanel {
         exitButton.setOpaque(false);
         exitButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         exitButton.addActionListener(e -> {
-            controller.getBankService().shutdownSystem();
+            controller.getModel().shutdownSystem();
             System.exit(0);
         });
         

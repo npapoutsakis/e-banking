@@ -1,6 +1,7 @@
 package ebanking.model.dao;
 
 import com.google.gson.*;
+import ebanking.model.enums.OrderType;
 import ebanking.model.orders.StandingOrder;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
@@ -36,6 +37,66 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
             return null;
         };
 
+        // --- StandingOrder Deserializer ---
+        JsonDeserializer<StandingOrder> orderDeserializer = (json, typeOfT, context) -> {
+            JsonObject obj = json.getAsJsonObject();
+            
+            String orderId = obj.get("orderId").getAsString();
+            String friendlyName = obj.get("friendlyName").getAsString();
+            OrderType orderType = OrderType.valueOf(obj.get("orderType").getAsString());
+            User owner = context.deserialize(obj.get("owner"), User.class);
+            String sourceAccountNumber = obj.get("sourceAccountNumber").getAsString();
+            String destinationIdentifier = obj.get("destinationIdentifier").getAsString();
+            double amount = obj.get("amount").getAsDouble();
+            String description = obj.get("description").getAsString();
+            LocalDate startDate = LocalDate.parse(obj.get("startDate").getAsString());
+            int frequencyInMonths = obj.get("frequencyInMonths").getAsInt();
+            int executionDay = obj.get("executionDay").getAsInt();
+            LocalDate endDate = obj.has("endDate") && !obj.get("endDate").isJsonNull() 
+                    ? LocalDate.parse(obj.get("endDate").getAsString()) 
+                    : null;
+            
+            StandingOrder order;
+            
+            // Use appropriate constructor based on whether rfCode exists (bill payment)
+            if (obj.has("rfCode") && !obj.get("rfCode").isJsonNull()) {
+                String rfCode = obj.get("rfCode").getAsString();
+                double maxAmount = obj.has("maxAmount") ? obj.get("maxAmount").getAsDouble() : amount;
+                order = new StandingOrder(orderId, rfCode, friendlyName, orderType, owner,
+                        sourceAccountNumber, destinationIdentifier, amount, maxAmount,
+                        description, startDate, frequencyInMonths, executionDay, endDate);
+            } else {
+                order = new StandingOrder(orderId, friendlyName, orderType, owner,
+                        sourceAccountNumber, destinationIdentifier, amount,
+                        description, startDate, frequencyInMonths, executionDay, endDate);
+            }
+            
+            // Override calculated fields with saved state if present
+            try {
+                if (obj.has("nextExecutionDate") && !obj.get("nextExecutionDate").isJsonNull()) {
+                    java.lang.reflect.Field nextExecField = StandingOrder.class.getDeclaredField("nextExecutionDate");
+                    nextExecField.setAccessible(true);
+                    nextExecField.set(order, LocalDate.parse(obj.get("nextExecutionDate").getAsString()));
+                }
+                
+                if (obj.has("lastExecutionDate") && !obj.get("lastExecutionDate").isJsonNull()) {
+                    java.lang.reflect.Field lastExecField = StandingOrder.class.getDeclaredField("lastExecutionDate");
+                    lastExecField.setAccessible(true);
+                    lastExecField.set(order, LocalDate.parse(obj.get("lastExecutionDate").getAsString()));
+                }
+                
+                if (obj.has("isActive")) {
+                    java.lang.reflect.Field activeField = StandingOrder.class.getDeclaredField("isActive");
+                    activeField.setAccessible(true);
+                    activeField.set(order, obj.get("isActive").getAsBoolean());
+                }
+            } catch (NoSuchFieldException | IllegalAccessException e) {
+                System.err.println("Error setting standing order fields via reflection: " + e.getMessage());
+            }
+            
+            return order;
+        };
+
         // --- Gson Builder ---
         this.gson = new GsonBuilder()
                 // LocalDate serialization
@@ -45,6 +106,8 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
                         new JsonPrimitive(src.toString()))
                 // User deserializer
                 .registerTypeAdapter(User.class, userDeserializer)
+                // StandingOrder deserializer
+                .registerTypeAdapter(StandingOrder.class, orderDeserializer)
                 .setPrettyPrinting()
                 .create();
 
@@ -70,6 +133,9 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
                 this.standingOrders = new ArrayList<>();
             }
             reader.close();
+//            for (StandingOrder order : this.standingOrders) {
+//                System.out.println(order.toString());
+//            }
         }
         catch (Exception e) {
             this.standingOrders = new ArrayList<>();

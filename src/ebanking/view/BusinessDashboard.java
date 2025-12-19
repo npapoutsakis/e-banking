@@ -42,7 +42,7 @@ public class BusinessDashboard extends JPanel {
 
     public BusinessDashboard(Controller controller) {
         this.controller = controller;
-        this.bankService = controller.getBankService();
+        this.bankService = controller.getModel();
         this.currentUser = (Business) bankService.getCurrentUser();
         
         // show main frame
@@ -68,14 +68,14 @@ public class BusinessDashboard extends JPanel {
         JPanel sidebar = new JPanel(new BorderLayout());
         sidebar.setBackground(Color.WHITE);
         sidebar.setPreferredSize(new Dimension(260, 0));
-        sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, new Color(229, 231, 235)));
+        sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Color.LIGHT_GRAY));
 
         // Brand
         JPanel brandPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 25));
         brandPanel.setBackground(Color.WHITE);
         JLabel brandLabel = new JLabel("Bank Of TUC");
         brandLabel.setFont(new Font("Segoe UI", Font.BOLD, 22));
-        brandLabel.setForeground(new Color(79, 70, 229));
+        brandLabel.setForeground(Color.BLUE);
         brandPanel.add(brandLabel);
         sidebar.add(brandPanel, BorderLayout.NORTH);
 
@@ -94,14 +94,14 @@ public class BusinessDashboard extends JPanel {
 
         // User Profile with Logout Button
         JPanel userPanel = new JPanel(new BorderLayout());
-        userPanel.setBackground(new Color(249, 250, 251));
-        userPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(229, 231, 235)));
-        userPanel.setPreferredSize(new Dimension(0, 80));
+        userPanel.setBackground(Color.LIGHT_GRAY);
+        userPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.LIGHT_GRAY));
+        userPanel.setPreferredSize(new Dimension(0, 50));
         
         // Logout button
         JButton logoutBtn = new JButton("Logout");
         logoutBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        logoutBtn.setForeground(new Color(220, 38, 38));
+        logoutBtn.setForeground(Color.RED);
         logoutBtn.setBackground(Color.WHITE);
         logoutBtn.setBorder(new EmptyBorder(12, 20, 12, 20));
         logoutBtn.setHorizontalAlignment(SwingConstants.CENTER);
@@ -118,8 +118,8 @@ public class BusinessDashboard extends JPanel {
     private void addNavButton(JPanel panel, String text, String viewName) {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        btn.setForeground(viewName.equals("accounts") ? new Color(79, 70, 229) : new Color(107, 114, 128));
-        btn.setBackground(viewName.equals("accounts") ? new Color(238, 242, 255) : Color.WHITE);
+        btn.setForeground(viewName.equals("accounts") ? Color.BLUE : Color.GRAY);
+        btn.setBackground(viewName.equals("accounts") ? Color.LIGHT_GRAY : Color.WHITE);
         btn.setBorder(new EmptyBorder(12, 20, 12, 20));
         btn.setHorizontalAlignment(SwingConstants.LEFT);
         btn.setFocusPainted(false);
@@ -143,10 +143,10 @@ public class BusinessDashboard extends JPanel {
     private void updateNavState(String activeView) {
         navButtons.forEach((view, btn) -> {
             if (view.equals(activeView)) {
-                btn.setForeground(new Color(79, 70, 229));
-                btn.setBackground(new Color(238, 242, 255));
+                btn.setForeground(Color.BLUE);
+                btn.setBackground(Color.LIGHT_GRAY);
             } else {
-                btn.setForeground(new Color(107, 114, 128));
+                btn.setForeground(Color.GRAY);
                 btn.setBackground(Color.WHITE);
             }
         });
@@ -159,11 +159,11 @@ public class BusinessDashboard extends JPanel {
         JPanel textPanel = new JPanel(new GridLayout(2, 1));
         JLabel title = new JLabel("Welcome, " + currentUser.getBusinessName());
         title.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        title.setForeground(new Color(17, 24, 39));
+        title.setForeground(Color.DARK_GRAY);
         
         JLabel dateLabel = new JLabel(bankService.getSystemDate().format(DateTimeFormatter.ofPattern("MMMM dd, yyyy")));
         dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        dateLabel.setForeground(new Color(107, 114, 128));
+        dateLabel.setForeground(Color.GRAY);
         textPanel.add(title);
         textPanel.add(dateLabel);
         header.add(textPanel, BorderLayout.WEST);
@@ -173,7 +173,7 @@ public class BusinessDashboard extends JPanel {
         
         JButton createAccountButton = new JButton("+ New Account");
         createAccountButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        createAccountButton.setBackground(new Color(79, 70, 229));
+        createAccountButton.setBackground(Color.BLUE);
         createAccountButton.setForeground(Color.WHITE);
         createAccountButton.setFocusPainted(false);
         createAccountButton.setBorderPainted(false);
@@ -215,7 +215,7 @@ public class BusinessDashboard extends JPanel {
         if (accounts.isEmpty()) {
             JLabel empty = new JLabel("No business accounts found.");
             empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
-            empty.setForeground(new Color(107, 114, 128));
+            empty.setForeground(Color.GRAY);
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             accountsPanel.add(Box.createVerticalGlue());
             accountsPanel.add(empty);
@@ -246,12 +246,12 @@ public class BusinessDashboard extends JPanel {
         // Account number
         JLabel acountNumber = new JLabel(account.getAccountNumber());
         acountNumber.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        acountNumber.setForeground(new Color(17, 24, 39));
+        acountNumber.setForeground(Color.DARK_GRAY);
         
         // Balance
         JLabel balanceLbl = new JLabel(String.format("Balance: €%.2f", account.getBalance()));
         balanceLbl.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        balanceLbl.setForeground(new Color(79, 70, 229));
+        balanceLbl.setForeground(Color.BLUE);
 
         // Co-owners
         StringBuilder ownersText = new StringBuilder("Owners: ");
@@ -269,11 +269,11 @@ public class BusinessDashboard extends JPanel {
         }
         JLabel ownersLabel = new JLabel(ownersText.toString());
         ownersLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        ownersLabel.setForeground(new Color(107, 114, 128));
+        ownersLabel.setForeground(Color.GRAY);
         
         JLabel accountType = new JLabel("Type: Business Account");
         accountType.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        accountType.setForeground(new Color(107, 114, 128));
+        accountType.setForeground(Color.GRAY);
         
         left.add(acountNumber);
         left.add(balanceLbl);
@@ -284,7 +284,7 @@ public class BusinessDashboard extends JPanel {
         // Statements button
         JButton statementsButton = new JButton("Statements");
         statementsButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        statementsButton.setBackground(new Color(79, 70, 229));
+        statementsButton.setBackground(Color.BLUE);
         statementsButton.setForeground(Color.WHITE);
         statementsButton.setFocusPainted(false);
         statementsButton.setBorderPainted(false);
@@ -303,7 +303,7 @@ public class BusinessDashboard extends JPanel {
 
         JLabel title = new JLabel("Transactions");
         title.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        title.setForeground(new Color(17, 24, 39));
+        title.setForeground(Color.DARK_GRAY);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JPanel grid = new JPanel(new GridLayout(2, 2, 20, 20));
@@ -327,7 +327,7 @@ public class BusinessDashboard extends JPanel {
         JPanel card = new JPanel(new BorderLayout());
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1),
+            BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1),
             new EmptyBorder(20, 20, 20, 20)
         ));
         card.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -336,11 +336,11 @@ public class BusinessDashboard extends JPanel {
         textPanel.setOpaque(false);
         JLabel tLbl = new JLabel(title);
         tLbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        tLbl.setForeground(new Color(17, 24, 39));
+        tLbl.setForeground(Color.DARK_GRAY);
         
         JLabel sLbl = new JLabel(subtitle);
         sLbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        sLbl.setForeground(new Color(107, 114, 128));
+        sLbl.setForeground(Color.GRAY);
         
         textPanel.add(tLbl);
         textPanel.add(sLbl);
@@ -368,11 +368,11 @@ public class BusinessDashboard extends JPanel {
         
         JLabel title = new JLabel("Issued Bills");
         title.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        title.setForeground(new Color(17, 24, 39));
+        title.setForeground(Color.DARK_GRAY);
         
         JButton createBtn = new JButton("+ New Bill");
         createBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        createBtn.setBackground(new Color(79, 70, 229));
+        createBtn.setBackground(Color.BLUE);
         createBtn.setForeground(Color.WHITE);
         createBtn.setFocusPainted(false);
         createBtn.setBorderPainted(false);
@@ -416,7 +416,7 @@ public class BusinessDashboard extends JPanel {
         if (myBills.isEmpty()) {
             JLabel empty = new JLabel("No bills created yet.");
             empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
-            empty.setForeground(new Color(107, 114, 128));
+            empty.setForeground(Color.GRAY);
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             billsPanel.add(Box.createVerticalGlue());
             billsPanel.add(empty);
@@ -436,28 +436,41 @@ public class BusinessDashboard extends JPanel {
         item.setBackground(Color.WHITE);
         item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
         item.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1),
+            BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1),
             new EmptyBorder(15, 20, 15, 20)
         ));
 
         JPanel left = new JPanel(new GridLayout(4, 1, 0, 5));
         left.setOpaque(false);
         
-        JLabel idLabel = new JLabel("RF: " + bill.getRfCode() + " | Bill #" + bill.getBillId());
+        // Get client name from payerUserId
+        String clientName = bill.getPayerUserId();
+        User payerUser = bankService.getUserDAO().getEntity(bill.getPayerUserId());
+        if (payerUser != null) {
+            if (payerUser instanceof Person) {
+                Person person = (Person) payerUser;
+                clientName = person.getFirstName() + " " + person.getLastName();
+            } else if (payerUser instanceof Business) {
+                Business business = (Business) payerUser;
+                clientName = business.getBusinessName();
+            }
+        }
+        
+        JLabel idLabel = new JLabel("RF: " + bill.getRfCode() + " | Bill #" + bill.getBillNumber());
         idLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        idLabel.setForeground(new Color(17, 24, 39));
+        idLabel.setForeground(Color.DARK_GRAY);
         
         JLabel amountLabel = new JLabel(String.format("€%.2f", bill.getAmount()));
         amountLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        amountLabel.setForeground(new Color(79, 70, 229));
+        amountLabel.setForeground(Color.BLUE);
         
-        JLabel payerLabel = new JLabel("Payer: " + bill.getPayerUserId());
+        JLabel payerLabel = new JLabel("Client: " + clientName);
         payerLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        payerLabel.setForeground(new Color(107, 114, 128));
+        payerLabel.setForeground(Color.GRAY);
         
         JLabel datesLabel = new JLabel("Issue: " + bill.getIssueDate() + " | Due: " + bill.getDueDate());
         datesLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        datesLabel.setForeground(new Color(107, 114, 128));
+        datesLabel.setForeground(Color.GRAY);
         
         left.add(idLabel);
         left.add(amountLabel);
@@ -473,17 +486,17 @@ public class BusinessDashboard extends JPanel {
         boolean isIssued = bill.getIssueDate().compareTo(currentDate) <= 0;
         
         if (!isIssued) {
-            status = "⏳ FUTURE";
-            statusColor = new Color(148, 163, 184); // Gray
+            status = "FUTURE";
+            statusColor = Color.GRAY;
         } else if (bill.isPaid()) {
-            status = "✓ PAID";
-            statusColor = new Color(34, 197, 94); // Green
+            status = "PAID";
+            statusColor = Color.GREEN;
         } else if (bill.isOverdue()) {
-            status = "⚠ OVERDUE";
-            statusColor = new Color(239, 68, 68); // Red
+            status = "OVERDUE";
+            statusColor = Color.RED;
         } else {
-            status = "● PENDING";
-            statusColor = new Color(234, 179, 8); // Yellow
+            status = "PENDING";
+            statusColor = Color.YELLOW.darker();
         }
         
         JLabel statusLabel = new JLabel(status);
@@ -505,10 +518,10 @@ public class BusinessDashboard extends JPanel {
         header.setBorder(new EmptyBorder(0, 0, 20, 0));
         JLabel title = new JLabel("Standing Orders");
         title.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        title.setForeground(new Color(17, 24, 39));
+        title.setForeground(Color.DARK_GRAY);
         JButton createBtn = new JButton("+ New Order");
         createBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        createBtn.setBackground(new Color(99, 102, 241));
+        createBtn.setBackground(Color.BLUE);
         createBtn.setForeground(Color.WHITE);
         createBtn.setFocusPainted(false);
         createBtn.setBorderPainted(false);
@@ -543,7 +556,7 @@ public class BusinessDashboard extends JPanel {
         if (orders.isEmpty()) {
             JLabel empty = new JLabel("No active standing orders.");
             empty.setFont(new Font("Segoe UI", Font.BOLD, 18));
-            empty.setForeground(new Color(107, 114, 128));
+            empty.setForeground(Color.GRAY);
             empty.setAlignmentX(Component.CENTER_ALIGNMENT);
             ordersPanel.add(Box.createVerticalGlue());
             ordersPanel.add(empty);
@@ -563,7 +576,7 @@ public class BusinessDashboard extends JPanel {
         item.setBackground(Color.WHITE);
         item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
         item.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1),
+            BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1),
             new EmptyBorder(15, 20, 15, 20)
         ));
 
@@ -583,11 +596,11 @@ public class BusinessDashboard extends JPanel {
         
         JLabel type = new JLabel(displayText);
         type.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        type.setForeground(new Color(17, 24, 39));
+        type.setForeground(Color.DARK_GRAY);
         
         JLabel desc = new JLabel(order.getDescription());
         desc.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        desc.setForeground(new Color(107, 114, 128));
+        desc.setForeground(Color.GRAY);
         
         // For bill payments, show max amount; for transfers, show fixed amount
         double displayAmount = (order.getAmount() == 0.0) ? order.getMaxAmount() : order.getAmount();
@@ -602,11 +615,11 @@ public class BusinessDashboard extends JPanel {
             calculateOrderFee(order));
         JLabel detail = new JLabel(freqText);
         detail.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        detail.setForeground(new Color(107, 114, 128));
+        detail.setForeground(Color.GRAY);
         
         JLabel next = new JLabel("Next: " + order.getNextExecutionDate());
         next.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        next.setForeground(new Color(79, 70, 229));
+        next.setForeground(Color.BLUE);
 
         left.add(type);
         left.add(desc);
@@ -619,13 +632,13 @@ public class BusinessDashboard extends JPanel {
             JButton cancelBtn = new JButton("Cancel");
             cancelBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
             cancelBtn.setBackground(Color.WHITE);
-            cancelBtn.setForeground(new Color(239, 68, 68));
+            cancelBtn.setForeground(Color.RED);
             cancelBtn.setFocusPainted(false);
             cancelBtn.setBorderPainted(true);
             cancelBtn.setOpaque(true);
             cancelBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
             cancelBtn.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(239, 68, 68)),
+                BorderFactory.createLineBorder(Color.RED),
                 new EmptyBorder(10, 20, 10, 20)
             ));
             cancelBtn.addActionListener(e -> cancelOrder(order));
@@ -633,7 +646,7 @@ public class BusinessDashboard extends JPanel {
         } 
         else {
             JLabel status = new JLabel("Inactive");
-            status.setForeground(new Color(107, 114, 128));
+            status.setForeground(Color.GRAY);
             item.add(status, BorderLayout.EAST);
         }
 
@@ -698,7 +711,7 @@ public class BusinessDashboard extends JPanel {
     }
 
     private void showStatements(Account account) {
-        JDialog dialog = new JDialog(controller.getMainFrame(), "Statements - " + account.getAccountNumber(), true);
+        JDialog dialog = new JDialog(controller.getMainPanel(), "Statements - " + account.getAccountNumber(), true);
         dialog.setSize(800, 500);
         dialog.setLocationRelativeTo(this);
         
@@ -719,7 +732,7 @@ public class BusinessDashboard extends JPanel {
         table.setIntercellSpacing(new Dimension(0, 0));
         
         javax.swing.table.JTableHeader header = table.getTableHeader();
-        header.setBackground(new Color(243, 244, 246));
+        header.setBackground(Color.LIGHT_GRAY);
         header.setFont(new Font("Segoe UI", Font.BOLD, 14));
         
         dialog.add(new JScrollPane(table));
@@ -915,7 +928,7 @@ public class BusinessDashboard extends JPanel {
         // Add fee information label
         JLabel feeInfoLabel = new JLabel("Fee: €0.10 (Simple), €1.20 (DU), €4.00 (US)");
         feeInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
-        feeInfoLabel.setForeground(new Color(107, 114, 128));
+        feeInfoLabel.setForeground(Color.GRAY);
         contentPanel.add(new JLabel("")); // Empty label for spacing
         contentPanel.add(feeInfoLabel);
         
@@ -1240,7 +1253,6 @@ public class BusinessDashboard extends JPanel {
         panel.add(amountField);
         panel.add(new JLabel("Description:"));
         panel.add(descField);
-        panel.add(new JLabel("Fee: 1.50 €"));
         
         int res = JOptionPane.showConfirmDialog(this, panel, "Interbank Transfer", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if(res == JOptionPane.OK_OPTION) {

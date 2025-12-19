@@ -15,7 +15,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1002",
-    "isPaid": false,
+    "isPaid": true,
     "isOverdue": false
   },
   {
@@ -34,7 +34,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1003",
-    "isPaid": false,
+    "isPaid": true,
     "isOverdue": false
   },
   {
@@ -54,7 +54,7 @@
     },
     "payerUserId": "1004",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-004",
@@ -72,7 +72,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1007",
-    "isPaid": false,
+    "isPaid": true,
     "isOverdue": false
   },
   {
@@ -92,7 +92,7 @@
     },
     "payerUserId": "1005",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-006",
@@ -111,7 +111,7 @@
     },
     "payerUserId": "1002",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-007",
@@ -130,7 +130,7 @@
     },
     "payerUserId": "1003",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-008",
@@ -149,7 +149,7 @@
     },
     "payerUserId": "1004",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-009",
@@ -168,7 +168,7 @@
     },
     "payerUserId": "1007",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-010",
@@ -187,7 +187,7 @@
     },
     "payerUserId": "1005",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-011",
@@ -205,7 +205,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1007",
-    "isPaid": false,
+    "isPaid": true,
     "isOverdue": false
   },
   {
@@ -225,7 +225,7 @@
     },
     "payerUserId": "1002",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-013",
@@ -244,7 +244,7 @@
     },
     "payerUserId": "1003",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-014",
@@ -263,7 +263,7 @@
     },
     "payerUserId": "1004",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-015",
@@ -282,7 +282,7 @@
     },
     "payerUserId": "1007",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
     "billId": "bill-016",
@@ -301,25 +301,25 @@
     },
     "payerUserId": "1005",
     "isPaid": false,
-    "isOverdue": false
+    "isOverdue": true
   },
   {
-    "billId": "bill-017",
-    "rfCode": "RF22075420",
-    "billNumber": "BILL-5425",
-    "amount": 150.0,
-    "issueDate": "2025-12-16",
-    "dueDate": "2026-01-15",
+    "billId": "bill-001",
+    "rfCode": "RF94518932",
+    "billNumber": "BILL-8932",
+    "amount": 100.0,
+    "issueDate": "2025-12-18",
+    "dueDate": "2026-01-17",
     "issuer": {
-      "businessName": "NOVA",
-      "userId": "1011",
-      "username": "nova",
-      "password": "nova",
-      "afm": "090800600",
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
       "userType": "BUSINESS"
     },
-    "payerUserId": "1003",
-    "isPaid": true,
-    "isOverdue": false
+    "payerUserId": "1002",
+    "isPaid": false,
+    "isOverdue": true
   }
 ]
