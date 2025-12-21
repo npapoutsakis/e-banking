@@ -734,7 +734,7 @@ public abstract class MainDashboardPanel extends JPanel {
                     JOptionPane.showMessageDialog(this, "Transfer Successful!");
                 } 
                 else {
-                    JOptionPane.showMessageDialog(this, "Transfer Failed - Insufficient funds", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Transfer Failed - Check Logs", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             } 
             catch (Exception e) { 

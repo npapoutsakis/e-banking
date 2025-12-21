@@ -54,13 +54,13 @@ public class InterBankTransfer extends Transaction {
     public boolean execute() {
         // make sure we have a gateway
         if (this.gateway == null) {
-            System.err.println("InterBank Transfer Failed: No gateway available");
+            System.out.println("InterBank Transfer Failed: No gateway available");
             return false;
         }
 
         // Validate amount is positive
         if (this.amount <= 0) {
-            System.err.println("InterBank Transfer Failed: Amount must be positive");
+            System.out.println("InterBank Transfer Failed: Amount must be positive");
             return false;
         }
         
@@ -69,7 +69,7 @@ public class InterBankTransfer extends Transaction {
 
         // check sufficient funds
         if (this.source.getBalance() < total) {
-            System.err.println("InterBank Transfer Failed: No money (Need " + total + ")");
+            System.out.println("InterBank Transfer Failed: No money (Need " + total + ")");
             return false;
         }
 
@@ -91,7 +91,6 @@ public class InterBankTransfer extends Transaction {
             ));
             return true;
         }
-        System.out.println("InterBank Transfer Failed: Gateway transfer failed");
         return false;
     }
 }

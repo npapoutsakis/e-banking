@@ -51,11 +51,6 @@ public class SimulationService {
         System.out.println("\tEnd Date:   " + endDate);
         System.out.println("\tDuration:   " + days + " days");
         System.out.println("\tOrders:     " + this.bankService.getStandingOrderDAO().getEntities().stream().filter(o -> o.isActive()).count() + " active");
-        for (StandingOrder order : this.bankService.getStandingOrderDAO().getEntities()) {
-            if (order.isActive()) {
-                System.out.println("\t\tOrder ID: " + order.getOrderId() + " | Type: " + order.getOrderType() + " | Next Execution: " + order.getNextExecutionDate());
-            }
-        }
 
         for (int i = 0; i < days; i++) {
             int ordersExecuted = 0; 

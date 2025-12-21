@@ -41,22 +41,22 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
         // --- StandingOrder Deserializer ---
         JsonDeserializer<StandingOrder> orderDeserializer = (json, typeOfT, context) -> {
             JsonObject obj = json.getAsJsonObject();
-            
-            String orderId = obj.get("orderId").getAsString();
-            String friendlyName = obj.get("friendlyName").getAsString();
-            OrderType orderType = OrderType.valueOf(obj.get("orderType").getAsString());
-            User owner = context.deserialize(obj.get("owner"), User.class);
-            String sourceAccountNumber = obj.get("sourceAccountNumber").getAsString();
-            String destinationIdentifier = obj.get("destinationIdentifier").getAsString();
-            double amount = obj.get("amount").getAsDouble();
-            String description = obj.get("description").getAsString();
-            LocalDate startDate = LocalDate.parse(obj.get("startDate").getAsString());
-            int frequencyInMonths = obj.get("frequencyInMonths").getAsInt();
-            int executionDay = obj.get("executionDay").getAsInt();
-            LocalDate endDate = obj.has("endDate") && !obj.get("endDate").isJsonNull() 
-                    ? LocalDate.parse(obj.get("endDate").getAsString()) 
+
+            String orderId = (obj.has("orderId") && !obj.get("orderId").isJsonNull()) ? obj.get("orderId").getAsString() : null;
+            String friendlyName = (obj.has("friendlyName") && !obj.get("friendlyName").isJsonNull()) ? obj.get("friendlyName").getAsString() : null;
+            OrderType orderType = (obj.has("orderType") && !obj.get("orderType").isJsonNull()) ? OrderType.valueOf(obj.get("orderType").getAsString()) : null;
+            User owner = (obj.has("owner") && !obj.get("owner").isJsonNull()) ? context.deserialize(obj.get("owner"), User.class) : null;
+            String sourceAccountNumber = (obj.has("sourceAccountNumber") && !obj.get("sourceAccountNumber").isJsonNull()) ? obj.get("sourceAccountNumber").getAsString() : null;
+            String destinationIdentifier = (obj.has("destinationIdentifier") && !obj.get("destinationIdentifier").isJsonNull()) ? obj.get("destinationIdentifier").getAsString() : null;
+            double amount = (obj.has("amount") && !obj.get("amount").isJsonNull()) ? obj.get("amount").getAsDouble() : 0.0;
+            String description = (obj.has("description") && !obj.get("description").isJsonNull()) ? obj.get("description").getAsString() : null;
+            LocalDate startDate = (obj.has("startDate") && !obj.get("startDate").isJsonNull()) ? LocalDate.parse(obj.get("startDate").getAsString()) : null;
+            int frequencyInMonths = (obj.has("frequencyInMonths") && !obj.get("frequencyInMonths").isJsonNull()) ? obj.get("frequencyInMonths").getAsInt() : 0;
+            int executionDay = (obj.has("executionDay") && !obj.get("executionDay").isJsonNull()) ? obj.get("executionDay").getAsInt() : 1;
+            LocalDate endDate = (obj.has("endDate") && !obj.get("endDate").isJsonNull())
+                    ? LocalDate.parse(obj.get("endDate").getAsString())
                     : null;
-            
+
             // Build using builder pattern
             StandingOrderBuilder builder = new StandingOrderBuilder(orderId)
                     .withOrderType(orderType)
@@ -70,17 +70,17 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
                     .everyMonths(frequencyInMonths)
                     .onDayOfMonth(executionDay)
                     .endingOn(endDate);
-            
+
             // Add optional fields if present
             if (obj.has("rfCode") && !obj.get("rfCode").isJsonNull()) {
                 builder.withRfCode(obj.get("rfCode").getAsString());
             }
-            if (obj.has("maxAmount")) {
+            if (obj.has("maxAmount") && !obj.get("maxAmount").isJsonNull()) {
                 builder.withMaxAmount(obj.get("maxAmount").getAsDouble());
             }
-            
+
             StandingOrder order = builder.build();
-            
+
             // Override calculated fields with saved state if present
             try {
                 if (obj.has("nextExecutionDate") && !obj.get("nextExecutionDate").isJsonNull()) {
@@ -88,14 +88,14 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
                     nextExecField.setAccessible(true);
                     nextExecField.set(order, LocalDate.parse(obj.get("nextExecutionDate").getAsString()));
                 }
-                
+
                 if (obj.has("lastExecutionDate") && !obj.get("lastExecutionDate").isJsonNull()) {
                     java.lang.reflect.Field lastExecField = StandingOrder.class.getDeclaredField("lastExecutionDate");
                     lastExecField.setAccessible(true);
                     lastExecField.set(order, LocalDate.parse(obj.get("lastExecutionDate").getAsString()));
                 }
-                
-                if (obj.has("isActive")) {
+
+                if (obj.has("isActive") && !obj.get("isActive").isJsonNull()) {
                     java.lang.reflect.Field activeField = StandingOrder.class.getDeclaredField("isActive");
                     activeField.setAccessible(true);
                     activeField.set(order, obj.get("isActive").getAsBoolean());
@@ -103,7 +103,7 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
             } catch (NoSuchFieldException | IllegalAccessException e) {
                 System.err.println("Error setting standing order fields via reflection: " + e.getMessage());
             }
-            
+
             return order;
         };
 

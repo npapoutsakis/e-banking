@@ -10,8 +10,8 @@ public class Main {
         
         // run only the first time to initialize sample data
         // comment out after first run
-        SampleDataInit dataInit = new SampleDataInit();
-        dataInit.setup();
+//        SampleDataInit dataInit = new SampleDataInit();
+//        dataInit.setup();
         
         Controller controller = new Controller();
         controller.start();

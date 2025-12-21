@@ -322,7 +322,7 @@ public class PersonDashboard extends MainDashboardPanel {
         fromBox.addActionListener(e -> {
             String selected = (String)typeBox.getSelectedItem();
             String fromAcc = (String)fromBox.getSelectedItem();
-            System.out.println("From changed: " + fromAcc);
+            // System.out.println("From changed: " + fromAcc);
             if(selected.contains("Simple")) {
                 toCombo.removeAllItems();
                 for (Account a : allAccounts) {
@@ -341,9 +341,11 @@ public class PersonDashboard extends MainDashboardPanel {
             
             if(selected.contains("Simple")) {
                 toCombo.removeAllItems();
-                allAccounts.stream()
-                    .filter(a -> fromAcc == null || !a.getAccountNumber().equals(fromAcc))
-                    .forEach(a -> toCombo.addItem(a.getAccountNumber() + " (€ " + String.format("%.2f", a.getBalance()) + ")"));
+                for (Account a : allAccounts) {
+                    if (!a.getAccountNumber().equals(fromAcc.split(" ")[0])) {
+                        toCombo.addItem(a.getAccountNumber() + " (€ " + String.format("%.2f", a.getBalance()) + ")");
+                    }
+                }
                 targetPanel.add(toCombo, BorderLayout.CENTER);
                 amountLabel.setText("Amount:");
             } 
@@ -418,7 +420,7 @@ public class PersonDashboard extends MainDashboardPanel {
             return;
         }
         try {
-            Account from = bankService.getUserAccountById((String)fromBox.getSelectedItem());
+            Account from = bankService.getUserAccountById(((String)fromBox.getSelectedItem()).split(" ")[0]);
             String type = (String)typeBox.getSelectedItem();
                 
                 LocalDate startDate = LocalDate.parse(startField.getText());

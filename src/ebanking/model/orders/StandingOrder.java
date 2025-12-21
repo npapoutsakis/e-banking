@@ -166,7 +166,14 @@ public class StandingOrder {
             // Create fresh transaction based on order type
             Transaction transaction = null;
             if (this.orderType == OrderType.SIMPLE_TRANSFER) {
-                transaction = TransactionFactory.createTransfer(sourceAccount, sourceAccount, amount, description);
+                Account destinationAccount = accountDAO.getEntity(this.destinationIdentifier);
+                if (destinationAccount != null) {
+                    transaction = TransactionFactory.createTransfer(sourceAccount, destinationAccount, amount, description);
+                } else {
+                    System.out.println("  → Order " + this.orderId + " FAILED (destination account not found) - Cancelled");
+                    this.cancelOrder();
+                    return 0;
+                }
             }
             else if (this.orderType == OrderType.INTERBANK_TRANSFER) {
                 transaction = TransactionFactory.createInterBankTransfer(sourceAccount, destinationIdentifier, amount, description);
@@ -184,7 +191,6 @@ public class StandingOrder {
             } 
             else {
                 System.out.println("  → Order " + this.orderId + " FAILED (transaction execution failed) - Cancelled");
-                this.cancelOrder();
                 return 0;
             }
         }

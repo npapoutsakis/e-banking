@@ -426,7 +426,7 @@ public class BusinessDashboard extends MainDashboardPanel {
         fromBox.addActionListener(e -> {
             String selected = (String)typeBox.getSelectedItem();
             String fromAcc = (String)fromBox.getSelectedItem();
-            System.out.println("From changed: " + fromAcc);
+            // System.out.println("From changed: " + fromAcc);
             if(selected.contains("Simple")) {
                 toCombo.removeAllItems();
                 for (Account a : allAccounts) {
@@ -542,7 +542,7 @@ public class BusinessDashboard extends MainDashboardPanel {
                         return;
                     }
                     String toAcc = selectedTo.split(" ")[0];
-                    System.out.println("Creating Simple Transfer to " + toAcc);
+                    // System.out.println("Creating Simple Transfer to " + toAcc);
                     Account to = bankService.getAccountDAO().getEntity(toAcc);
                     if(to == null) {
                         JOptionPane.showMessageDialog(this, "Destination account not found", "Error", JOptionPane.ERROR_MESSAGE);
