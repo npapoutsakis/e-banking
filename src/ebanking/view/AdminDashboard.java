@@ -4,13 +4,15 @@ import ebanking.controllers.Controller;
 import ebanking.model.services.BankService;
 import ebanking.model.users.User;
 import ebanking.model.enums.UserType;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
+/* 
+* Main Admin Dashboard View
+*/
 public class AdminDashboard extends JPanel {
 
     private Controller controller;
@@ -48,7 +50,7 @@ public class AdminDashboard extends JPanel {
         this.add(mainArea, BorderLayout.CENTER);
     }
     
-    private JPanel createSidebar() {
+    public JPanel createSidebar() {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new BorderLayout());
         sidebar.setBackground(Color.WHITE);
@@ -70,7 +72,6 @@ public class AdminDashboard extends JPanel {
         addTabButton(tabsPanel, "System Overview", "overview");
         addTabButton(tabsPanel, "User Management", "users");
         addTabButton(tabsPanel, "System Simulation", "simulation");
-        
         tabsPanel.add(Box.createVerticalStrut(20));
         
         JButton resetBtn = new JButton("Reset Data");
@@ -87,12 +88,10 @@ public class AdminDashboard extends JPanel {
         tabsPanel.add(resetBtn);
         
         sidebar.add(tabsPanel, BorderLayout.CENTER);
-
         JPanel logoutBox = new JPanel(new BorderLayout());
         logoutBox.setBackground(Color.LIGHT_GRAY);
         logoutBox.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.LIGHT_GRAY));
         logoutBox.setPreferredSize(new Dimension(0, 50));
-        
         JButton logoutBtn = new JButton("Logout");
         logoutBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         logoutBtn.setForeground(Color.RED);
@@ -106,11 +105,10 @@ public class AdminDashboard extends JPanel {
         logoutBtn.addActionListener(e -> controller.handleLogout());
         logoutBox.add(logoutBtn, BorderLayout.CENTER);
         sidebar.add(logoutBox, BorderLayout.SOUTH);
-        
         return sidebar;
     }
     
-    private void addTabButton(JPanel panel, String text, String viewName) {
+    public void addTabButton(JPanel panel, String text, String viewName) {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         btn.setForeground(viewName.equals("overview") ? new Color(79, 70, 229) : new Color(107, 114, 128));
@@ -133,7 +131,7 @@ public class AdminDashboard extends JPanel {
         panel.add(Box.createRigidArea(new Dimension(0, 5)));
     }
     
-    private void updateTabState(String activeView) {
+    public void updateTabState(String activeView) {
         tabs.forEach((view, btn) -> {
             if (view.equals(activeView)) {
                 btn.setForeground(new Color(79, 70, 229));
@@ -145,7 +143,7 @@ public class AdminDashboard extends JPanel {
         });
     }
 
-    private JPanel createHeader() {
+    public JPanel createHeader() {
         JPanel header = new JPanel(new BorderLayout());
         header.setBorder(new EmptyBorder(25, 30, 0, 30));
 
@@ -162,14 +160,12 @@ public class AdminDashboard extends JPanel {
         return header;
     }
     
-    // ================= OVERVIEW PANEL =================
-    
-    private void createOverviewPanel() {
+    public void createOverviewPanel() {
         overviewPanel = new JPanel(new BorderLayout());
         refreshOverview();
     }
     
-    private void refreshOverview() {
+    public void refreshOverview() {
         overviewPanel.removeAll();
         
         JPanel mainContainer = new JPanel();
@@ -203,7 +199,7 @@ public class AdminDashboard extends JPanel {
         overviewPanel.repaint();
     }
     
-    private JPanel createStatCard(String label, String value) {
+    public JPanel createStatCard(String label, String value) {
         JPanel card = new JPanel(new BorderLayout());
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
@@ -211,24 +207,21 @@ public class AdminDashboard extends JPanel {
             new EmptyBorder(20, 30, 20, 30)
         ));
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
-        
         JLabel titleLabel = new JLabel(label);
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
         titleLabel.setForeground(Color.DARK_GRAY);
-        
         JLabel valueLabel = new JLabel(value);
         valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 36));
         valueLabel.setForeground(Color.BLUE);
-        
         card.add(titleLabel, BorderLayout.WEST);
         card.add(valueLabel, BorderLayout.EAST);
         return card;
     }
     
-    private void handleResetData() {
+    public void handleResetData() {
         int confirm = JOptionPane.showConfirmDialog(
             this,
-            "This action CANNOT be undone!\n\n",
+            "Do you want to delete all data?\n\n",
             "Data Reset Confirmation",
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE
@@ -242,14 +235,12 @@ public class AdminDashboard extends JPanel {
         }
     }
     
-    // ================= USERS PANEL =================
-    
-    private void createUsersPanel() {
+    public void createUsersPanel() {
         usersPanel = new JPanel(new BorderLayout());
         refreshUsersPanel();
     }
     
-    private void refreshUsersPanel() {
+    public void refreshUsersPanel() {
         usersPanel.removeAll();
         
         JPanel header = new JPanel(new BorderLayout());
@@ -278,7 +269,7 @@ public class AdminDashboard extends JPanel {
         usersPanel.repaint();
     }
     
-    private JPanel createUserCard(User user) {
+    public JPanel createUserCard(User user) {
         JPanel card = new JPanel(new BorderLayout());
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
@@ -304,25 +295,11 @@ public class AdminDashboard extends JPanel {
         textPanel.add(typeLabel);
         
         JButton deleteBtn = new JButton("Delete");
-        deleteBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        deleteBtn.setForeground(Color.WHITE);
-        deleteBtn.setBackground(new Color(239, 68, 68));
-        deleteBtn.setBorder(new EmptyBorder(8, 15, 8, 15));
-        deleteBtn.setFocusPainted(false);
-        deleteBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         deleteBtn.addActionListener(e -> {
-            int confirm = JOptionPane.showConfirmDialog(this, 
-                "Are you sure you want to delete " + name + "?", 
-                "Confirm Delete", 
-                JOptionPane.YES_NO_OPTION);
-            if (confirm == JOptionPane.YES_OPTION) {
-                if (bankService.deleteUser(user.getUserId())) {
-                    JOptionPane.showMessageDialog(this, "User deleted successfully");
-                    refreshUsersPanel();
-                    refreshOverview();
-                } else {
-                    JOptionPane.showMessageDialog(this, "Cannot delete user. Check console for details.", "Error", JOptionPane.ERROR_MESSAGE);
-                }
+            if (bankService.deleteUser(user.getUserId())) {
+                JOptionPane.showMessageDialog(this, "User deleted successfully");
+                refreshUsersPanel();
+                refreshOverview();
             }
         });
         
@@ -331,9 +308,7 @@ public class AdminDashboard extends JPanel {
         return card;
     }
     
-    // ================= SIMULATION PANEL =================
-    
-    private void createSimulationPanel() {
+    public void createSimulationPanel() {
         simPanel = new JPanel(new BorderLayout());
         
         JPanel header = new JPanel(new BorderLayout());
@@ -371,13 +346,6 @@ public class AdminDashboard extends JPanel {
         daysField.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JButton runBtn = new JButton("Run Simulation");
-        runBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        runBtn.setForeground(Color.WHITE);
-        runBtn.setBackground(new Color(79, 70, 229));
-        runBtn.setBorder(new EmptyBorder(12, 24, 12, 24));
-        runBtn.setFocusPainted(false);
-        runBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        runBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         runBtn.addActionListener(e -> {
             try {
                 int days = Integer.parseInt(daysField.getText());
@@ -397,7 +365,6 @@ public class AdminDashboard extends JPanel {
         card.add(daysField);
         card.add(Box.createRigidArea(new Dimension(0, 20)));
         card.add(runBtn);
-        
         JPanel wrapper = new JPanel(new BorderLayout());
         wrapper.add(card, BorderLayout.NORTH);
         simPanel.add(header, BorderLayout.NORTH);

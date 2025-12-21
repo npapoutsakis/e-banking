@@ -209,13 +209,12 @@ public class PersonDashboard extends MainDashboardPanel {
         double displayAmount = (order.getAmount() == 0.0) ? order.getMaxAmount() : order.getAmount();
         String amountPrefix = (order.getAmount() == 0.0) ? "Max: €" : "€";
         
-        String freqText = String.format("%s%.2f every %d month%s on day %d (fee: €%.2f)", 
+        String freqText = String.format("%s%.2f every %d month%s on day %d", 
             amountPrefix,
             displayAmount, 
             order.getFrequencyInMonths(), 
             order.getFrequencyInMonths() == 1 ? "" : "s",
-            order.getExecutionDay(),
-            1.0);
+            order.getExecutionDay());
         JLabel detail = new JLabel(freqText);
         detail.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         detail.setForeground(Color.GRAY);
@@ -334,7 +333,7 @@ public class PersonDashboard extends MainDashboardPanel {
             }
         });
         
-        // Update target field based on type selection
+        // update target field based on type selection
         typeBox.addActionListener(e -> {
             String selected = (String)typeBox.getSelectedItem();
             String fromAcc = (String)fromBox.getSelectedItem();
@@ -387,21 +386,21 @@ public class PersonDashboard extends MainDashboardPanel {
         contentPanel.add(new JLabel("End Date:")); 
         contentPanel.add(endField);
         
-        // Add friendly name field for bill payments (hidden initially)
+        // friendly name field for bill payments
         JLabel friendlyNameLabel = new JLabel("Friendly Name:");
         contentPanel.add(friendlyNameLabel);
         contentPanel.add(friendlyNameField);
         friendlyNameLabel.setVisible(false);
         friendlyNameField.setVisible(false);
         
-        // Add fee information label
+        // fee label
         JLabel feeInfoLabel = new JLabel("Fee: €0.10 (Simple), €1.20 (DU), €4.00 (US), €0.30 (Bill)");
         feeInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
         feeInfoLabel.setForeground(new Color(107, 114, 128));
-        contentPanel.add(new JLabel("")); // Empty label for spacing
+        contentPanel.add(new JLabel(""));
         contentPanel.add(feeInfoLabel);
         
-        // Show/hide friendly name and frequency fields based on type
+        // friendly name and frequency fields based on type
         typeBox.addActionListener(e -> {
             boolean isBillPayment = ((String)typeBox.getSelectedItem()).contains("Bill");
             friendlyNameLabel.setVisible(isBillPayment);
@@ -413,13 +412,11 @@ public class PersonDashboard extends MainDashboardPanel {
             contentPanel.repaint();
         });
         
-        // Show dialog using JOptionPane for consistency with BusinessDashboard
-        int result = JOptionPane.showConfirmDialog(this, contentPanel, "New Standing Order", 
-            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+        int result = JOptionPane.showConfirmDialog(this, contentPanel, "New Standing Order", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (result != JOptionPane.OK_OPTION) {
             return;
         }
-        
         try {
             Account from = bankService.getUserAccountById((String)fromBox.getSelectedItem());
             String type = (String)typeBox.getSelectedItem();
@@ -458,14 +455,11 @@ public class PersonDashboard extends MainDashboardPanel {
                         JOptionPane.showMessageDialog(this, "Max amount must be positive", "Invalid Amount", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
-                    
-                    // Use default values for frequency and execution day
                     int frequencyInMonths = 1;
                     int executionDay = 1;
                     
                     order = bankService.createBillPaymentStandingOrder(from, rfCode, friendlyName, maxAmount, startDate, frequencyInMonths, executionDay, endDate);
                 } else {
-                    // Simple or Interbank Transfer - use amount
                     double amount = Double.parseDouble(amountField.getText());
                     if(amount <= 0) {
                         JOptionPane.showMessageDialog(this, "Amount must be positive", "Invalid Amount", JOptionPane.ERROR_MESSAGE);
@@ -473,13 +467,12 @@ public class PersonDashboard extends MainDashboardPanel {
                     }
                     
                     int frequencyInMonths = Integer.parseInt(freqMonthsField.getText());
-                    int executionDay = Integer.parseInt(execDayField.getText());
-                    
                     if(frequencyInMonths <= 0) {
                         JOptionPane.showMessageDialog(this, "Frequency must be at least 1 month", "Invalid Frequency", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
-                    
+
+                    int executionDay = Integer.parseInt(execDayField.getText());
                     if(executionDay < 1 || executionDay > 31) {
                         JOptionPane.showMessageDialog(this, "Execution day must be between 1 and 31", "Invalid Day", JOptionPane.ERROR_MESSAGE);
                         return;
@@ -488,7 +481,6 @@ public class PersonDashboard extends MainDashboardPanel {
                     String to = "";
                     String description = descField.getText();
                     String friendlyName = descField.getText();
-                    
                     if(type.contains("Simple")) {
                         String selected = ((String)toCombo.getSelectedItem()).split(" ")[0];
                         Account dest = bankService.getAccountDAO().getEntity(selected);

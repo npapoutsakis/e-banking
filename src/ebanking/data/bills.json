@@ -15,7 +15,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1002",
-    "isPaid": true,
+    "isPaid": false,
     "isOverdue": false
   },
   {
@@ -34,7 +34,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1003",
-    "isPaid": true,
+    "isPaid": false,
     "isOverdue": false
   },
   {
@@ -54,7 +54,7 @@
     },
     "payerUserId": "1004",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-004",
@@ -72,7 +72,7 @@
       "userType": "BUSINESS"
     },
     "payerUserId": "1007",
-    "isPaid": true,
+    "isPaid": false,
     "isOverdue": false
   },
   {
@@ -92,7 +92,7 @@
     },
     "payerUserId": "1005",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-006",
@@ -111,13 +111,13 @@
     },
     "payerUserId": "1002",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-007",
     "rfCode": "RF10203046",
     "billNumber": "VF20250415002",
-    "amount": 44.5,
+    "amount": 45.5,
     "issueDate": "2026-02-10",
     "dueDate": "2026-03-02",
     "issuer": {
@@ -130,7 +130,7 @@
     },
     "payerUserId": "1003",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-008",
@@ -149,7 +149,7 @@
     },
     "payerUserId": "1004",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-009",
@@ -168,7 +168,7 @@
     },
     "payerUserId": "1007",
     "isPaid": false,
-    "isOverdue": true
+    "isOverdue": false
   },
   {
     "billId": "bill-010",

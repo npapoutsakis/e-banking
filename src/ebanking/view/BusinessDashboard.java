@@ -220,7 +220,6 @@ public class BusinessDashboard extends MainDashboardPanel {
         String destination = order.getDestinationIdentifier();
         String displayText = typeStr + " → " + destination;
         
-        // Try to get the account owner name for display
         Account destAccount = bankService.getAccountDAO().getEntity(destination);
         if (destAccount != null && destAccount.getOwner() != null) {
             String ownerName = destAccount.getOwner().getUsername();
@@ -235,17 +234,15 @@ public class BusinessDashboard extends MainDashboardPanel {
         desc.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         desc.setForeground(Color.GRAY);
         
-        // For bill payments, show max amount; for transfers, show fixed amount
+        // for bill payments, show max amount; for transfers, show fixed amount
         double displayAmount = (order.getAmount() == 0.0) ? order.getMaxAmount() : order.getAmount();
         String amountPrefix = (order.getAmount() == 0.0) ? "Max: €" : "€";
-        
-        String freqText = String.format("%s%.2f every %d month%s on day %d (fee: €%.2f)", 
+        String freqText = String.format("%s%.2f every %d month%s on day %d", 
             amountPrefix,
             displayAmount, 
             order.getFrequencyInMonths(), 
             order.getFrequencyInMonths() == 1 ? "" : "s",
-            order.getExecutionDay(),
-            1.0);
+            order.getExecutionDay());
         JLabel detail = new JLabel(freqText);
         detail.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         detail.setForeground(Color.GRAY);
