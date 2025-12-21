@@ -92,6 +92,7 @@ public class SwiftTransfer implements TransferGateway {
             // check response status
             // System.out.println("Response Status Code: " + response.body());
             if (response.statusCode() == 400) {
+                System.out.println("Swift Transfer failed: Bad Request");
                 return false;
             }
             return true;

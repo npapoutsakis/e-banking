@@ -43,7 +43,7 @@ public class BankService {
         this.simulationService = new SimulationService();
         this.simulationService.setBankService(this);
 
-        // initialise system date
+        // initialize system date
         this.loadSystemDate();
     }
 
@@ -393,8 +393,13 @@ public class BankService {
 
         // check if current user is one of the owners
         String current_user_id = currentUser.getUserId();
-        boolean isOwner = account.getOwners().stream()
-            .anyMatch(owner -> owner.getUserId().equals(current_user_id));
+        boolean isOwner = false;
+        for (User owner : account.getOwners()) {
+            if (owner.getUserId().equals(current_user_id)) {
+                isOwner = true;
+                break;
+            }
+        }
         
         return isOwner ? account : null;
     }
@@ -634,20 +639,20 @@ public class BankService {
             return null;
         }
         
-        StandingOrder order = new StandingOrder(
-            getIdService().generateOrderID(),
-            friendlyName,
-            OrderType.SIMPLE_TRANSFER,
-            getCurrentUser(),
-            source.getAccountNumber(),
-            destination.getAccountNumber(),
-            amount, 
-            description,
-            startDate,
-            frequencyInMonths,
-            executionDay,
-            endDate
-        );
+        StandingOrder order = new ebanking.model.orders.StandingOrderBuilder(getIdService().generateOrderID())
+            .withOrderType(OrderType.SIMPLE_TRANSFER)
+            .ownedBy(getCurrentUser())
+            .fromAccount(source.getAccountNumber())
+            .toDestination(destination.getAccountNumber())
+            .withAmount(amount)
+            .withDescription(description)
+            .withFriendlyName(friendlyName)
+            .startingOn(startDate)
+            .everyMonths(frequencyInMonths)
+            .onDayOfMonth(executionDay)
+            .endingOn(endDate)
+            .build();
+            
         this.standingOrderDAO.insert(order);
         return order;
     }
@@ -655,20 +660,20 @@ public class BankService {
 
     // 5.2 Create Interbank Transfer Standing Order
     public StandingOrder createInterbankStandingOrder(Account source, String destinationIban, double amount, String description, String friendlyName, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
-        StandingOrder order = new StandingOrder(
-            getIdService().generateOrderID(),
-            friendlyName,
-            OrderType.INTERBANK_TRANSFER,
-            getCurrentUser(),
-            source.getAccountNumber(),
-            destinationIban,
-            amount,
-            description,
-            startDate,
-            frequencyInMonths,
-            executionDay,
-            endDate
-        );
+        StandingOrder order = new ebanking.model.orders.StandingOrderBuilder(getIdService().generateOrderID())
+            .withOrderType(OrderType.INTERBANK_TRANSFER)
+            .ownedBy(getCurrentUser())
+            .fromAccount(source.getAccountNumber())
+            .toDestination(destinationIban)
+            .withAmount(amount)
+            .withDescription(description)
+            .withFriendlyName(friendlyName)
+            .startingOn(startDate)
+            .everyMonths(frequencyInMonths)
+            .onDayOfMonth(executionDay)
+            .endingOn(endDate)
+            .build();
+            
         this.standingOrderDAO.insert(order);
         return order;
     }
@@ -682,55 +687,23 @@ public class BankService {
             return null;
         }
         
-        StandingOrder order = new StandingOrder(
-            getIdService().generateOrderID(),
-            rfCode,
-            friendlyName,
-            ebanking.model.enums.OrderType.BILL_PAYMENT,
-            getCurrentUser(),
-            source.getAccountNumber(),
-            null, // No specific destination - matched by RF code
-            0.0,  // No fixed amount - comes from bill
-            maxAmount,
-            "Auto-pay: " + friendlyName,
-            startDate,
-            frequencyInMonths,
-            executionDay,
-            endDate
-        );
+        StandingOrder order = new ebanking.model.orders.StandingOrderBuilder(getIdService().generateOrderID())
+            .withOrderType(ebanking.model.enums.OrderType.BILL_PAYMENT)
+            .ownedBy(getCurrentUser())
+            .fromAccount(source.getAccountNumber())
+            .withRfCode(rfCode)
+            .withFriendlyName(friendlyName)
+            .withMaxAmount(maxAmount)
+            .withDescription("Auto-pay: " + friendlyName)
+            .startingOn(startDate)
+            .everyMonths(frequencyInMonths)
+            .onDayOfMonth(executionDay)
+            .endingOn(endDate)
+            .build();
+            
         this.standingOrderDAO.insert(order);
         return order;
     }
-    
-    // 5.4 Create Recurring Bill Payment Standing Order (to business account) - DEPRECATED
-    // Use createBillPaymentStandingOrder instead
-    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
-
-        // only different accounts
-        if (source.getAccountNumber().equals(businessAccount.getAccountNumber())) {
-            System.out.println("Cannot create recurring payment to the same account.");
-            return null;
-        }
-        
-        String businessUserId = businessAccount.getOwner().getUserId();
-        StandingOrder order = new StandingOrder(
-            getIdService().generateOrderID(),
-            description,
-            ebanking.model.enums.OrderType.BILL_PAYMENT,
-            getCurrentUser(),
-            source.getAccountNumber(),
-            businessUserId,
-            amount,
-            description,
-            startDate,
-            frequencyInMonths,
-            executionDay,
-            endDate
-        );
-        this.standingOrderDAO.insert(order);
-        return order;
-    }
-
 
     // 5.5 Get user's standing orders
     public List<StandingOrder> getUserStandingOrders() {

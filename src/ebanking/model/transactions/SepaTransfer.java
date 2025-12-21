@@ -79,6 +79,7 @@ public class SepaTransfer implements TransferGateway {
             HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
             // check response status
             if (response.statusCode() == 400) {
+                System.out.println("SEPA Transfer failed: Bad Request");
                 return false;
             }
             return true;

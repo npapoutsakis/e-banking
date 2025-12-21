@@ -110,7 +110,6 @@ public class IdGenerator {
         return "GR" + String.format("%020d", lastAccountNumber);
     }
     
-    // Keep old methods for backward compatibility
     // updated after lookign at the sampledata
     public String generatePersonalAccountID() {
         return generateAccountID();
