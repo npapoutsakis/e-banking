@@ -3,6 +3,7 @@ package ebanking.model.dao;
 import com.google.gson.*;
 import ebanking.model.enums.OrderType;
 import ebanking.model.orders.StandingOrder;
+import ebanking.model.orders.StandingOrderBuilder;
 import ebanking.model.users.Business;
 import ebanking.model.users.Person;
 import ebanking.model.users.User;
@@ -56,20 +57,29 @@ public class StandingOrderDAO implements DAO<StandingOrder, String> {
                     ? LocalDate.parse(obj.get("endDate").getAsString()) 
                     : null;
             
-            StandingOrder order;
+            // Build using builder pattern
+            StandingOrderBuilder builder = new StandingOrderBuilder(orderId)
+                    .withOrderType(orderType)
+                    .ownedBy(owner)
+                    .fromAccount(sourceAccountNumber)
+                    .startingOn(startDate)
+                    .withFriendlyName(friendlyName)
+                    .toDestination(destinationIdentifier)
+                    .withAmount(amount)
+                    .withDescription(description)
+                    .everyMonths(frequencyInMonths)
+                    .onDayOfMonth(executionDay)
+                    .endingOn(endDate);
             
-            // Use appropriate constructor based on whether rfCode exists (bill payment)
+            // Add optional fields if present
             if (obj.has("rfCode") && !obj.get("rfCode").isJsonNull()) {
-                String rfCode = obj.get("rfCode").getAsString();
-                double maxAmount = obj.has("maxAmount") ? obj.get("maxAmount").getAsDouble() : amount;
-                order = new StandingOrder(orderId, rfCode, friendlyName, orderType, owner,
-                        sourceAccountNumber, destinationIdentifier, amount, maxAmount,
-                        description, startDate, frequencyInMonths, executionDay, endDate);
-            } else {
-                order = new StandingOrder(orderId, friendlyName, orderType, owner,
-                        sourceAccountNumber, destinationIdentifier, amount,
-                        description, startDate, frequencyInMonths, executionDay, endDate);
+                builder.withRfCode(obj.get("rfCode").getAsString());
             }
+            if (obj.has("maxAmount")) {
+                builder.withMaxAmount(obj.get("maxAmount").getAsDouble());
+            }
+            
+            StandingOrder order = builder.build();
             
             // Override calculated fields with saved state if present
             try {

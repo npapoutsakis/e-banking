@@ -228,15 +228,8 @@ public class AdminDashboard extends JPanel {
     private void handleResetData() {
         int confirm = JOptionPane.showConfirmDialog(
             this,
-            "This will permanently delete:\n\n" +
-            "• All non-admin users\n" +
-            "• All accounts\n" +
-            "• All bills\n" +
-            "• All standing orders\n" +
-            "• Reset system date to today\n\n" +
-            "This action CANNOT be undone!\n\n" +
-            "Are you absolutely sure?",
-            "Confirm Data Reset",
+            "This action CANNOT be undone!\n\n",
+            "Data Reset Confirmation",
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE
         );

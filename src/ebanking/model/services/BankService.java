@@ -43,7 +43,7 @@ public class BankService {
         this.simulationService = new SimulationService();
         this.simulationService.setBankService(this);
 
-        // initialise system date
+        // initialize system date
         this.loadSystemDate();
     }
 
@@ -393,8 +393,13 @@ public class BankService {
 
         // check if current user is one of the owners
         String current_user_id = currentUser.getUserId();
-        boolean isOwner = account.getOwners().stream()
-            .anyMatch(owner -> owner.getUserId().equals(current_user_id));
+        boolean isOwner = false;
+        for (User owner : account.getOwners()) {
+            if (owner.getUserId().equals(current_user_id)) {
+                isOwner = true;
+                break;
+            }
+        }
         
         return isOwner ? account : null;
     }
@@ -699,36 +704,6 @@ public class BankService {
         this.standingOrderDAO.insert(order);
         return order;
     }
-    
-    // 5.4 Create Recurring Bill Payment Standing Order (to business account) - DEPRECATED
-    // Use createBillPaymentStandingOrder instead
-    public StandingOrder createRecurringPaymentOrder(Account source, Account businessAccount, double amount, String description, LocalDate startDate, int frequencyInMonths, int executionDay, LocalDate endDate) {
-
-        // only different accounts
-        if (source.getAccountNumber().equals(businessAccount.getAccountNumber())) {
-            System.out.println("Cannot create recurring payment to the same account.");
-            return null;
-        }
-        
-        String businessUserId = businessAccount.getOwner().getUserId();
-        StandingOrder order = new ebanking.model.orders.StandingOrderBuilder(getIdService().generateOrderID())
-            .withOrderType(ebanking.model.enums.OrderType.BILL_PAYMENT)
-            .ownedBy(getCurrentUser())
-            .fromAccount(source.getAccountNumber())
-            .toDestination(businessUserId)
-            .withAmount(amount)
-            .withDescription(description)
-            .withFriendlyName(description)
-            .startingOn(startDate)
-            .everyMonths(frequencyInMonths)
-            .onDayOfMonth(executionDay)
-            .endingOn(endDate)
-            .build();
-            
-        this.standingOrderDAO.insert(order);
-        return order;
-    }
-
 
     // 5.5 Get user's standing orders
     public List<StandingOrder> getUserStandingOrders() {

@@ -1,1 +1,306 @@
-[]
+[
+  {
+    "billId": "bill-001",
+    "rfCode": "RF10203040",
+    "billNumber": "CO20250501001",
+    "amount": 29.46,
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-21",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": true,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-002",
+    "rfCode": "RF10203041",
+    "billNumber": "CO20250501002",
+    "amount": 37.45,
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-21",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1003",
+    "isPaid": true,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-003",
+    "rfCode": "RF10203042",
+    "billNumber": "CO20250501003",
+    "amount": 52.0,
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-21",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1004",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-004",
+    "rfCode": "RF10203043",
+    "billNumber": "CO20250501004",
+    "amount": 35.99,
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-21",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1007",
+    "isPaid": true,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-005",
+    "rfCode": "RF10203044",
+    "billNumber": "CO20250501005",
+    "amount": 42.11,
+    "issueDate": "2026-02-01",
+    "dueDate": "2026-02-21",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1005",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-006",
+    "rfCode": "RF10263045",
+    "billNumber": "VF20250415001",
+    "amount": 45.5,
+    "issueDate": "2026-02-10",
+    "dueDate": "2026-03-02",
+    "issuer": {
+      "businessName": "VODAFONE GR",
+      "userId": "1008",
+      "username": "vodafone",
+      "password": "vodafone",
+      "afm": "090800700",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-007",
+    "rfCode": "RF10203046",
+    "billNumber": "VF20250415002",
+    "amount": 44.5,
+    "issueDate": "2026-02-10",
+    "dueDate": "2026-03-02",
+    "issuer": {
+      "businessName": "VODAFONE GR",
+      "userId": "1008",
+      "username": "vodafone",
+      "password": "vodafone",
+      "afm": "090800700",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1003",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-008",
+    "rfCode": "RF10203047",
+    "billNumber": "VF20250415003",
+    "amount": 35.6,
+    "issueDate": "2026-02-10",
+    "dueDate": "2026-03-02",
+    "issuer": {
+      "businessName": "VODAFONE GR",
+      "userId": "1008",
+      "username": "vodafone",
+      "password": "vodafone",
+      "afm": "090800700",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1004",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-009",
+    "rfCode": "RF10203048",
+    "billNumber": "VF20250415004",
+    "amount": 35.0,
+    "issueDate": "2026-02-10",
+    "dueDate": "2026-03-02",
+    "issuer": {
+      "businessName": "VODAFONE GR",
+      "userId": "1008",
+      "username": "vodafone",
+      "password": "vodafone",
+      "afm": "090800700",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1007",
+    "isPaid": false,
+    "isOverdue": true
+  },
+  {
+    "billId": "bill-010",
+    "rfCode": "RF10203049",
+    "billNumber": "NV20250425001",
+    "amount": 102.0,
+    "issueDate": "2026-03-01",
+    "dueDate": "2026-03-21",
+    "issuer": {
+      "businessName": "NOVA",
+      "userId": "1011",
+      "username": "nova",
+      "password": "nova",
+      "afm": "090800600",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1005",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-011",
+    "rfCode": "RF10203050",
+    "billNumber": "NV20250425002",
+    "amount": 37.8,
+    "issueDate": "2026-03-01",
+    "dueDate": "2026-03-21",
+    "issuer": {
+      "businessName": "NOVA",
+      "userId": "1011",
+      "username": "nova",
+      "password": "nova",
+      "afm": "090800600",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1007",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-012",
+    "rfCode": "RF10203040",
+    "billNumber": "CO20250601001",
+    "amount": 29.3,
+    "issueDate": "2026-03-15",
+    "dueDate": "2026-04-04",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1002",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-013",
+    "rfCode": "RF10203041",
+    "billNumber": "CO20250601002",
+    "amount": 36.8,
+    "issueDate": "2026-03-15",
+    "dueDate": "2026-04-04",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1003",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-014",
+    "rfCode": "RF10203042",
+    "billNumber": "CO20250601003",
+    "amount": 52.0,
+    "issueDate": "2026-03-15",
+    "dueDate": "2026-04-04",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1004",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-015",
+    "rfCode": "RF10203043",
+    "billNumber": "CO20250601004",
+    "amount": 32.1,
+    "issueDate": "2026-03-15",
+    "dueDate": "2026-04-04",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1007",
+    "isPaid": false,
+    "isOverdue": false
+  },
+  {
+    "billId": "bill-016",
+    "rfCode": "RF10203044",
+    "billNumber": "CO20250601005",
+    "amount": 40.0,
+    "issueDate": "2026-03-15",
+    "dueDate": "2026-04-04",
+    "issuer": {
+      "businessName": "COSMOTE",
+      "userId": "1009",
+      "username": "cosmote",
+      "password": "cosmote",
+      "afm": "090800800",
+      "userType": "BUSINESS"
+    },
+    "payerUserId": "1005",
+    "isPaid": false,
+    "isOverdue": false
+  }
+]

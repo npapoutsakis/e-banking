@@ -11,6 +11,7 @@ import ebanking.model.dao.StandingOrderDAO;
 import ebanking.model.dao.UserDAO;
 import ebanking.model.enums.OrderType;
 import ebanking.model.orders.StandingOrder;
+import ebanking.model.orders.StandingOrderBuilder;
 import ebanking.model.users.*;
 import java.time.LocalDate;
 
@@ -31,7 +32,7 @@ public class SampleDataInit {
     public void initializeSampleUsers() {
         userDAO.getEntities().clear();
         
-        // Create Admin
+        // create Admin
         Admin admin = new Admin("1001", "admin", "admin", "admin");
         userDAO.insert(admin);
         
@@ -208,85 +209,81 @@ public class SampleDataInit {
         
         // Standing Order 1: ΝΕΚΤΑΡΙΟΣ ΓΙΟΛΔΑΣΗΣ - ΚΙΝΗΤΟ (Mobile Bill) - COSMOTE
         if (ngioldasisAccount != null && cosmote != null) {
-            StandingOrder order1 = new StandingOrder(
-                "so-001",
-                "RF10203040",
-                "ΚΙΝΗΤΟ",
-                OrderType.BILL_PAYMENT,
-                ngioldasis,
-                ngioldasisAccount.getAccountNumber(),
-                cosmote.getUserId(),
-                0.0,
-                60.00,
-                "Mobile Bill",
-                LocalDate.of(2026, 1, 1),
-                1,
-                1,
-                LocalDate.of(2026, 12, 31)
-            );
+            StandingOrder order1 = new StandingOrderBuilder("so-001")
+                    .withOrderType(OrderType.BILL_PAYMENT)
+                    .ownedBy(ngioldasis)
+                    .fromAccount(ngioldasisAccount.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withRfCode("RF10203040")
+                    .withFriendlyName("ΚΙΝΗΤΟ")
+                    .toDestination(cosmote.getUserId())
+                    .withAmount(0.0)
+                    .withMaxAmount(60.00)
+                    .withDescription("Mobile Bill")
+                    .monthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 12, 31))
+                    .build();
             standingOrderDAO.insert(order1);
         }
         
         // Standing Order 2: ΕΛΕΝΗ ΔΗΜΗΤΡΙΟΥ - MOBILE - COSMOTE
         if (edimitriouAccount != null && cosmote != null) {
-            StandingOrder order2 = new StandingOrder(
-                "so-002",
-                "RF10203043",
-                "MOBILE",
-                OrderType.BILL_PAYMENT,
-                edimitriou,
-                edimitriouAccount.getAccountNumber(),
-                cosmote.getUserId(),
-                0.0,
-                50.00,
-                "067688307",
-                LocalDate.of(2026, 1, 1),
-                1,
-                1,
-                LocalDate.of(2026, 12, 31)
-            );
+            StandingOrder order2 = new StandingOrderBuilder("so-002")
+                    .withOrderType(OrderType.BILL_PAYMENT)
+                    .ownedBy(edimitriou)
+                    .fromAccount(edimitriouAccount.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withRfCode("RF10203043")
+                    .withFriendlyName("MOBILE")
+                    .toDestination(cosmote.getUserId())
+                    .withAmount(0.0)
+                    .withMaxAmount(50.00)
+                    .withDescription("067688307")
+                    .monthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 12, 31))
+                    .build();
             standingOrderDAO.insert(order2);
         }
         
         // Standing Order 3: ΝΙΚΟΣ ΠΑΠΠΑΣ - ΣΤΑΘΕΡΗ (Landline) - COSMOTE
         if (pappasAccount != null && cosmote != null) {
-            StandingOrder order3 = new StandingOrder(
-                "so-003",
-                "RF10203041",
-                "ΣΤΑΘΕΡΗ",
-                OrderType.BILL_PAYMENT,
-                pappas,
-                pappasAccount.getAccountNumber(),
-                cosmote.getUserId(),
-                0.0,
-                60.00,
-                "Σταθερη",
-                LocalDate.of(2026, 1, 1),
-                1,
-                1,
-                LocalDate.of(2026, 12, 31)
-            );
+            StandingOrder order3 = new StandingOrderBuilder("so-003")
+                    .withOrderType(OrderType.BILL_PAYMENT)
+                    .ownedBy(pappas)
+                    .fromAccount(pappasAccount.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withRfCode("RF10203041")
+                    .withFriendlyName("ΣΤΑΘΕΡΗ")
+                    .toDestination(cosmote.getUserId())
+                    .withAmount(0.0)
+                    .withMaxAmount(60.00)
+                    .withDescription("Σταθερη")
+                    .monthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 12, 31))
+                    .build();
             standingOrderDAO.insert(order3);
         }
         
         // Standing Order 4: ΕΛΕΝΗ ΔΗΜΗΤΡΙΟΥ - Nova TV - NOVA
         if (edimitriouAccount != null && nova != null) {
-            StandingOrder order4 = new StandingOrder(
-                "so-004",
-                "RF10203050",
-                "Nova TV",
-                OrderType.BILL_PAYMENT,
-                edimitriou,
-                edimitriouAccount.getAccountNumber(),
-                nova.getUserId(),
-                0.0,
-                45.00,
-                "Δημητριου Ελενη",
-                LocalDate.of(2026, 1, 1),
-                1,
-                1,
-                LocalDate.of(2026, 12, 31)
-            );
+            StandingOrder order4 = new StandingOrderBuilder("so-004")
+                    .withOrderType(OrderType.BILL_PAYMENT)
+                    .ownedBy(edimitriou)
+                    .fromAccount(edimitriouAccount.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withRfCode("RF10203050")
+                    .withFriendlyName("Nova TV")
+                    .toDestination(nova.getUserId())
+                    .withAmount(0.0)
+                    .withMaxAmount(45.00)
+                    .withDescription("Δημητριου Ελενη")
+                    .monthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 12, 31))
+                    .build();
             standingOrderDAO.insert(order4);
         }
         
@@ -313,96 +310,91 @@ public class SampleDataInit {
         
         // Transfer Order 1: RENT
         if (ngioldasisAcc4 != null && gchalkiadakisAcc3 != null) {
-            StandingOrder rent = new StandingOrder(
-                "so-005",
-                "RENT",
-                OrderType.SIMPLE_TRANSFER,
-                ngioldasis,
-                ngioldasisAcc4.getAccountNumber(),
-                gchalkiadakisAcc3.getAccountNumber(),
-                450.00,
-                "GIOLDASIS RENT",
-                LocalDate.of(2026, 1, 1),
-                1,
-                1,
-                LocalDate.of(2026, 6, 30)
-            );
+            StandingOrder rent = new StandingOrderBuilder("so-005")
+                    .withOrderType(OrderType.SIMPLE_TRANSFER)
+                    .ownedBy(ngioldasis)
+                    .fromAccount(ngioldasisAcc4.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withFriendlyName("RENT")
+                    .toDestination(gchalkiadakisAcc3.getAccountNumber())
+                    .withAmount(450.00)
+                    .withDescription("GIOLDASIS RENT")
+                    .monthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 6, 30))
+                    .build();
             standingOrderDAO.insert(rent);
         }
         
         // Transfer Order 2: ENGLISH
         if (mteranovaAcc6 != null && pappasAcc2 != null) {
-            StandingOrder english = new StandingOrder(
-                "so-006",
-                "ENGLISH",
-                OrderType.SIMPLE_TRANSFER,
-                mteranova,
-                pappasAcc2.getAccountNumber(),
-                mteranovaAcc6.getAccountNumber(),
-                180.00,
-                "ΑΓΓΛΙΚΑ Α",
-                LocalDate.of(2026, 1, 1),
-                2,
-                1,
-                LocalDate.of(2026, 6, 30)
-            );
+            StandingOrder english = new StandingOrderBuilder("so-006")
+                    .withOrderType(OrderType.SIMPLE_TRANSFER)
+                    .ownedBy(mteranova)
+                    .fromAccount(pappasAcc2.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withFriendlyName("ENGLISH")
+                    .toDestination(mteranovaAcc6.getAccountNumber())
+                    .withAmount(180.00)
+                    .withDescription("ΑΓΓΛΙΚΑ Α")
+                    .bimonthly()
+                    .onDayOfMonth(1)
+                    .endingOn(LocalDate.of(2026, 6, 30))
+                    .build();
             standingOrderDAO.insert(english);
         }
         
         // Transfer Order 3: TUDELF FEE
         if (pappasAcc2 != null) {
-            StandingOrder tudelf = new StandingOrder(
-                "so-007",
-                "TUDELF FEE",
-                OrderType.INTERBANK_TRANSFER,
-                pappas,
-                pappasAcc2.getAccountNumber(),
-                "DU552202603111549009",
-                120.00,
-                "DIDAKTRA K",
-                LocalDate.of(2026, 1, 1),
-                1,
-                15,
-                LocalDate.of(2026, 7, 31)
-            );
+            StandingOrder tudelf = new StandingOrderBuilder("so-007")
+                    .withOrderType(OrderType.INTERBANK_TRANSFER)
+                    .ownedBy(pappas)
+                    .fromAccount(pappasAcc2.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withFriendlyName("TUDELF FEE")
+                    .toDestination("DU552202603111549009")
+                    .withAmount(120.00)
+                    .withDescription("DIDAKTRA K")
+                    .monthly()
+                    .onDayOfMonth(15)
+                    .endingOn(LocalDate.of(2026, 7, 31))
+                    .build();
             standingOrderDAO.insert(tudelf);
         }
         
         // Transfer Order 4: FRENCH
         if (gchalkiadakisAcc3 != null && edimitriouAcc5 != null) {
-            StandingOrder french = new StandingOrder(
-                "so-008",
-                "FRENCH",
-                OrderType.SIMPLE_TRANSFER,
-                gchalkiadakis,
-                gchalkiadakisAcc3.getAccountNumber(),
-                edimitriouAcc5.getAccountNumber(),
-                100.00,
-                "ΓΑΛΛΙΚΑ ΕΙΡΗΝΗΣ",
-                LocalDate.of(2026, 1, 1),
-                1,
-                10,
-                LocalDate.of(2026, 6, 30)
-            );
+            StandingOrder french = new StandingOrderBuilder("so-008")
+                    .withOrderType(OrderType.SIMPLE_TRANSFER)
+                    .ownedBy(gchalkiadakis)
+                    .fromAccount(gchalkiadakisAcc3.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withFriendlyName("FRENCH")
+                    .toDestination(edimitriouAcc5.getAccountNumber())
+                    .withAmount(100.00)
+                    .withDescription("ΓΑΛΛΙΚΑ ΕΙΡΗΝΗΣ")
+                    .monthly()
+                    .onDayOfMonth(10)
+                    .endingOn(LocalDate.of(2026, 6, 30))
+                    .build();
             standingOrderDAO.insert(french);
         }
         
         // Transfer Order 5: ΑΠΟΤΑΜΙΕΥΣΗ
         if (ngioldasisAcc4 != null) {
-            StandingOrder savings = new StandingOrder(
-                "so-009",
-                "ΑΠΟΤΑΜΙΕΥΣΗ",
-                OrderType.INTERBANK_TRANSFER,
-                gchalkiadakis,
-                ngioldasisAcc4.getAccountNumber(),
-                "US860202604132546006",
-                100.00,
-                "ΓΕΏΡΓΙΟΣ ΧΑΛΚΙΑΔΑΚΗΣ",
-                LocalDate.of(2026, 1, 1),
-                1,
-                28,
-                LocalDate.of(2026, 6, 30)
-            );
+            StandingOrder savings = new StandingOrderBuilder("so-009")
+                    .withOrderType(OrderType.INTERBANK_TRANSFER)
+                    .ownedBy(gchalkiadakis)
+                    .fromAccount(ngioldasisAcc4.getAccountNumber())
+                    .startingOn(LocalDate.of(2026, 1, 1))
+                    .withFriendlyName("ΑΠΟΤΑΜΙΕΥΣΗ")
+                    .toDestination("US860202604132546006")
+                    .withAmount(100.00)
+                    .withDescription("ΓΕΏΡΓΙΟΣ ΧΑΛΚΙΑΔΑΚΗΣ")
+                    .monthly()
+                    .onDayOfMonth(28)
+                    .endingOn(LocalDate.of(2026, 6, 30))
+                    .build();
             standingOrderDAO.insert(savings);
         }
         

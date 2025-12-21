@@ -4,25 +4,22 @@ import ebanking.model.enums.OrderType;
 import ebanking.model.users.User;
 import java.time.LocalDate;
 
-
 public class StandingOrderBuilder {
     // Required fields
-    private String orderId;
-    private OrderType orderType;
-    private User owner;
-    private String sourceAccountNumber;
-    private LocalDate startDate;
-    
-    // Optional fields with defaults
-    private String rfCode = null;
-    private String friendlyName = "Standing Order";
-    private String destinationIdentifier = null;
-    private double amount = 0.0;
-    private double maxAmount = 0.0;
-    private String description = "";
-    private int frequencyInMonths = 1;
-    private int executionDay = 1;
-    private LocalDate endDate = null;
+    public String orderId;
+    public OrderType orderType;
+    public User owner;
+    public String sourceAccountNumber;
+    public LocalDate startDate;
+    public String rfCode = null;
+    public String friendlyName = "Standing Order";
+    public String destinationIdentifier = null;
+    public double amount = 0.0;
+    public double maxAmount = 0.0;
+    public String description = "";
+    public int frequencyInMonths = 1;
+    public int executionDay = 1;
+    public LocalDate endDate = null;
     
     public StandingOrderBuilder(String orderId) {
         this.orderId = orderId;
@@ -113,77 +110,6 @@ public class StandingOrderBuilder {
     
     // Build method
     public StandingOrder build() {
-        // Validation
-        if (orderId == null || orderId.trim().isEmpty()) {
-            throw new IllegalStateException("Order ID is required");
-        }
-        if (orderType == null) {
-            throw new IllegalStateException("Order type is required");
-        }
-        if (owner == null) {
-            throw new IllegalStateException("Owner is required");
-        }
-        if (sourceAccountNumber == null || sourceAccountNumber.trim().isEmpty()) {
-            throw new IllegalStateException("Source account is required");
-        }
-        if (startDate == null) {
-            throw new IllegalStateException("Start date is required");
-        }
-        
-        // Type-specific validation
-        switch (orderType) {
-            case SIMPLE_TRANSFER:
-            case INTERBANK_TRANSFER:
-                if (destinationIdentifier == null || destinationIdentifier.trim().isEmpty()) {
-                    throw new IllegalStateException("Destination is required for transfers");
-                }
-                if (amount <= 0) {
-                    throw new IllegalStateException("Amount must be positive for transfers");
-                }
-                break;
-            case BILL_PAYMENT:
-                if (rfCode == null || rfCode.trim().isEmpty()) {
-                    throw new IllegalStateException("RF Code is required for bill payments");
-                }
-                if (maxAmount <= 0) {
-                    throw new IllegalStateException("Max amount must be positive for bill payments");
-                }
-                break;
-        }
-        
-        // Create the appropriate StandingOrder based on type
-        if (orderType == OrderType.BILL_PAYMENT) {
-            return new StandingOrder(
-                orderId, 
-                rfCode, 
-                friendlyName, 
-                orderType, 
-                owner,
-                sourceAccountNumber, 
-                destinationIdentifier,
-                amount, 
-                maxAmount, 
-                description,
-                startDate, 
-                frequencyInMonths, 
-                executionDay, 
-                endDate
-            );
-        } else {
-            return new StandingOrder(
-                orderId, 
-                friendlyName, 
-                orderType, 
-                owner,
-                sourceAccountNumber, 
-                destinationIdentifier,
-                amount, 
-                description,
-                startDate, 
-                frequencyInMonths, 
-                executionDay, 
-                endDate
-            );
-        }
+        return new StandingOrder(this);
     }
 }

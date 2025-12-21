@@ -21,16 +21,13 @@ public class Controller {
     
     public Controller() {
         this.model = BankService.getInstance();
-        initializeFrame();
-    }
-    
-    private void initializeFrame() {
+
         mainPanel = new JFrame("Bank Of TUC - E-Banking System");
         mainPanel.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainPanel.setSize(1200, 800);
         mainPanel.setLocationRelativeTo(null);
         
-        // window listeenr to handle shutdown
+        // window listener to handle shutdown
         mainPanel.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent windowEvent) {
@@ -51,7 +48,7 @@ public class Controller {
         mainPanel.revalidate();
         mainPanel.repaint();
     }
-    
+
     public void handleLogin(String username, String password) {
         boolean success = model.login(username, password);
         if (success) {

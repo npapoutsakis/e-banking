@@ -1,15 +1,16 @@
 package ebanking.model.services;
 
 import ebanking.model.accounts.Account;
+import ebanking.model.bill.Bill;
 import ebanking.model.orders.StandingOrder;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SimulationService {
-
     private BankService bankService;
     
-    // Statistics
+    // statistics
     private int totalInterestApplications;
     private int totalStandingOrdersExecuted;
     private int totalStandingOrdersFailed;
@@ -35,14 +36,12 @@ public class SimulationService {
     }
 
     public void runSimulation(LocalDate startDate, int days) {
-        
         if (days <= 0) {
             System.out.println("ERROR: Days to run must be greater than 0");
             return;
         }
         
         resetStatistics();
-        
         this.bankService.setSystemDate(startDate);
         LocalDate currentDate = startDate;
         LocalDate endDate = startDate.plusDays(days);
@@ -51,8 +50,12 @@ public class SimulationService {
         System.out.println("\tStart Date: " + startDate);
         System.out.println("\tEnd Date:   " + endDate);
         System.out.println("\tDuration:   " + days + " days");
-        System.out.println("\tAccounts:   " + this.bankService.getAccountDAO().getEntities().size());
         System.out.println("\tOrders:     " + this.bankService.getStandingOrderDAO().getEntities().stream().filter(o -> o.isActive()).count() + " active");
+        for (StandingOrder order : this.bankService.getStandingOrderDAO().getEntities()) {
+            if (order.isActive()) {
+                System.out.println("\t\tOrder ID: " + order.getOrderId() + " | Type: " + order.getOrderType() + " | Next Execution: " + order.getNextExecutionDate());
+            }
+        }
 
         for (int i = 0; i < days; i++) {
             int ordersExecuted = 0; 
@@ -63,7 +66,7 @@ public class SimulationService {
             int billsIssued = 0;
             int billsMarkedOverdue = 0;
             
-            // Issue new bills if their issue date has arrived
+            // issue new bills if their issue date has arrived
             billsIssued = issueBillsForDate(currentDate);
             totalBillsIssued += billsIssued;
             
@@ -73,14 +76,22 @@ public class SimulationService {
 
             // Process standing orders (all types now follow scheduled execution)
             List<StandingOrder> allOrders = this.bankService.getStandingOrderDAO().getEntities();
-            List<StandingOrder> activeOrders = allOrders.stream()
-                    .filter(StandingOrder::isActive)
-                    .toList();
+            List<StandingOrder> activeOrders = new ArrayList<>();
+            for (StandingOrder order : allOrders) {
+                if (order.isActive()) {
+                    activeOrders.add(order);
+                }
+            }
             
             for (StandingOrder order : activeOrders) {
                 boolean wasActive = order.isActive();
                 
-                int result = order.checkAndExecute(currentDate);
+                int result = 0;
+                try {
+                    result = order.checkAndExecute(currentDate);
+                } catch (Exception e) {
+                    System.out.println("    [ERROR] Executing Standing Order ID " + order.getOrderId() + ": " + e.getMessage());
+                }
                 
                 if (result > 0) {
                     // Track bill payments separately (result = number of bills paid)
@@ -92,8 +103,8 @@ public class SimulationService {
                         ordersExecuted++;
                         totalStandingOrdersExecuted++;
                     }
-                } else if (wasActive && !order.isActive()) {
-                    // Order was active but is now cancelled (failed)
+                } 
+                else if (wasActive && !order.isActive()) {
                     ordersFailed++;
                     totalStandingOrdersFailed++;
                 }
@@ -116,8 +127,7 @@ public class SimulationService {
 
             if (billsIssued > 0 || billsPaid > 0 || billsMarkedOverdue > 0 || ordersExecuted > 0 || ordersFailed > 0 || accountsWithInterest > 0) {
                 StringBuilder summary = new StringBuilder();
-                summary.append("Day ").append(String.format("%4d", (i + 1))).append("/").append(days)
-                       .append(" | ").append(currentDate);
+                summary.append("Day ").append(String.format("%4d", (i + 1))).append("/").append(days).append(" | ").append(currentDate);
                 
                 if (billsIssued > 0) {
                     summary.append(" | Bills: ").append(billsIssued).append(" issued");
@@ -135,13 +145,10 @@ public class SimulationService {
                     }
                 }
                 if (accountsWithInterest > 0) {
-                    summary.append(" | Interest: ").append(accountsWithInterest)
-                           .append(" accounts (€").append(String.format("%.2f", dayInterestTotal)).append(")");
+                    summary.append(" | Interest: ").append(accountsWithInterest).append(" accounts (€").append(String.format("%.2f", dayInterestTotal)).append(")");
                 }
-                
                 System.out.println(summary.toString());
             }
-
             currentDate = currentDate.plusDays(1);
             bankService.setSystemDate(currentDate);
         }
@@ -154,20 +161,34 @@ public class SimulationService {
         return;
     }
 
-
-
-    
+    // Print a summary of the simulation statistics
     private void printSimulationSummary() {
-        List<Account> accounts = this.bankService.getAccountDAO().getEntities();
-        double totalBalance = accounts.stream().mapToDouble(Account::getBalance).sum();
         System.out.println("SIMULATION SUMMARY");
         System.out.println();
         System.out.println("Bills:");
         System.out.println("  - Total issued:          " + totalBillsIssued);
-        System.out.println("  - Total paid:            " + this.bankService.getBillDAO().getEntities().stream().filter(ebanking.model.bill.Bill::isPaid).count());
+        int billsPaid = 0;
+        for (Bill bill : this.bankService.getBillDAO().getEntities()) {
+            if (bill.isPaid()) {
+                billsPaid++;
+            }
+        }
+        System.out.println("  - Total paid:            " + billsPaid);
         System.out.println("  - Marked overdue:        " + totalBillsOverdue);
-        System.out.println("  - Currently overdue:     " + this.bankService.getBillDAO().getEntities().stream().filter(ebanking.model.bill.Bill::isOverdue).count());
-        System.out.println("  - Unpaid remaining:      " + this.bankService.getBillDAO().getEntities().stream().filter(b -> !b.isPaid()).count());
+        int currentlyOverdue = 0;
+        for (Bill bill : this.bankService.getBillDAO().getEntities()) {
+            if (bill.isOverdue()) {
+                currentlyOverdue++;
+            }
+        }
+        System.out.println("  - Currently overdue:     " + currentlyOverdue);
+        int unpaid = 0;
+        for (Bill bill : this.bankService.getBillDAO().getEntities()) {
+            if (!bill.isPaid()) {
+                unpaid++;
+            }
+        }
+        System.out.println("  - Unpaid remaining:      " + unpaid);
         System.out.println();
         System.out.println("Interest Calculation:");
         System.out.println("  - Total applications:    " + totalInterestApplications);
@@ -176,84 +197,63 @@ public class SimulationService {
         System.out.println("Standing Orders:");
         System.out.println("  - Successfully executed: " + totalStandingOrdersExecuted);
         System.out.println("  - Failed/Cancelled:      " + totalStandingOrdersFailed);
-        System.out.println("  - Active remaining:      " + this.bankService.getStandingOrderDAO().getEntities().stream().filter(StandingOrder::isActive).count());
-        System.out.println();
-        System.out.println("Account Status:");
-        System.out.println("  - Total accounts:        " + accounts.size());
-        System.out.println("  - Total balance:         " + String.format("%.2f", totalBalance));
+        int activeOrders = 0;
+        for (StandingOrder order : this.bankService.getStandingOrderDAO().getEntities()) {
+            if (order.isActive()) {
+                activeOrders++;
+            }
+        }
+        System.out.println("  - Active remaining:      " + activeOrders);
         System.out.println();
         System.out.println("SIMULATION COMPLETED");
     }
     
-    /**
-     * Issues bills whose issue date matches the given date.
-     * This simulates businesses creating new bills on scheduled dates.
-     * Bills that have issue dates in the future are considered "templates" that 
-     * become active when the simulation reaches their issue date.
-     * @param currentDate The current simulation date
-     * @return Number of bills issued
-     */
+
+    // Count the number of bills issued on the current date
     private int issueBillsForDate(LocalDate currentDate) {
         int count = 0;
-        List<ebanking.model.bill.Bill> allBills = this.bankService.getBillDAO().getEntities();
-        
-        // Count bills whose issue date is today
-        // These bills are now "active" and available for payment
-        for (ebanking.model.bill.Bill bill : allBills) {
+        List<Bill> allBills = this.bankService.getBillDAO().getEntities();
+        for (Bill bill : allBills) {
             String billIssueDate = bill.getIssueDate();
             if (billIssueDate != null && billIssueDate.equals(currentDate.toString())) {
                 count++;
             }
         }
-        
         return count;
     }
     
-    /**
-     * Marks bills as overdue if their due date has passed and they remain unpaid.
-     * This tracks bills that were not paid by their due date.
-     * @param currentDate The current simulation date
-     * @return Number of bills marked as overdue
-     */
+    // Overude marking here
     private int markOverdueBills(LocalDate currentDate) {
         int count = 0;
-        List<ebanking.model.bill.Bill> allBills = this.bankService.getBillDAO().getEntities();
-        
-        for (ebanking.model.bill.Bill bill : allBills) {
-            // Skip already paid bills
+        List<Bill> allBills = this.bankService.getBillDAO().getEntities();
+        for (Bill bill : allBills) {
+            // skip paid bills
             if (bill.isPaid()) {
                 continue;
             }
-            
-            // Skip bills already marked as overdue
+            // skip overdue bills
             if (bill.isOverdue()) {
                 continue;
             }
-            
-            // Check if bill's due date has passed
             try {
                 LocalDate dueDate = LocalDate.parse(bill.getDueDate());
                 LocalDate issueDate = LocalDate.parse(bill.getIssueDate());
                 
-                // Only check bills that have been issued
+                // only check bills that have been issued
                 if (currentDate.isBefore(issueDate)) {
                     continue;
                 }
                 
-                // Mark as overdue if current date is after due date
                 if (currentDate.isAfter(dueDate)) {
                     bill.setOverdue(true);
                     count++;
-                    System.out.println("    [OVERDUE] Bill " + bill.getBillId() + 
-                                     " (RF: " + bill.getRfCode() + ") - Due: " + dueDate + 
-                                     " | Amount: €" + String.format("%.2f", bill.getAmount()));
+                    System.out.println("    [OVERDUE] Bill " + bill.getBillId() + " (RF: " + bill.getRfCode() + ") - Due: " + dueDate + " | Amount: €" + String.format("%.2f", bill.getAmount()));
                 }
-            } catch (Exception e) {
-                // Invalid date format, skip this bill
+            } 
+            catch (Exception e) {
                 continue;
             }
         }
-        
         return count;
     }
 }
